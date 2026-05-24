@@ -1,0 +1,55 @@
+name: Tilebreak
+options:
+  bundleIdPrefix: com.blainemiller
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEVELOPMENT_TEAM: 8ZVSPZYSVF
+    CODE_SIGN_STYLE: Automatic
+targets:
+
+  Tilebreak:
+    type: application
+    platform: iOS
+    sources:
+      - path: Tilebreak
+        excludes:
+          - "Resources/Info.plist"
+      - path: Tilebreak/Resources/Assets.xcassets
+    resources:
+      - path: Tilebreak/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.Tilebreak
+        PRODUCT_NAME: Tilebreak
+        INFOPLIST_FILE: Tilebreak/Resources/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Tilebreak
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "15"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+        SUPPORTED_INTERFACE_ORIENTATIONS: UIInterfaceOrientationPortrait
+        SUPPORTED_INTERFACE_ORIENTATIONS__IPAD: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CODE_SIGN_ENTITLEMENTS: Tilebreak/Resources/Tilebreak.entitlements
+
+  TilebreakTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TilebreakTests
+    dependencies:
+      - target: Tilebreak
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.TilebreakTests
+        GENERATE_INFOPLIST_FILE: YES

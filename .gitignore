@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Xcode user-specific
+xcuserdata/
+*.xcuserstate
+
+# Build / archive output
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Screenshot capture scratch dirs
+.build-screenshots-*/
+
+# Local log/scratch
+*.log
+
+# Xcodegen leftovers — iCloud sync sometimes spawns "Name 2.xcodeproj" etc.
+"* [0-9].xcodeproj/"
+
+# Swift PM
+.swiftpm/
+Packages/
+Package.resolved
+.build/

@@ -1,0 +1,291 @@
+import SwiftUI
+
+struct HomeView: View {
+    let hasSavedGame: Bool
+    let onNavigate: (HomeDestination) -> Void
+
+    @Bindable private var settings = GameSettings.shared
+    @State private var titleAppeared = false
+
+    var body: some View {
+        ZStack {
+            // Layered theme-aware background.
+            settings.theme.backgroundGradient.ignoresSafeArea()
+
+            // Big radial accent from the top — adds depth.
+            RadialGradient(
+                colors: [settings.theme.accentColor.opacity(0.18), .clear],
+                center: UnitPoint(x: 0.5, y: 0.18),
+                startRadius: 0, endRadius: 360
+            )
+            .ignoresSafeArea()
+            .blendMode(.plusLighter)
+
+            FloatingMotes(tint: settings.theme.accentColor)
+                .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                Spacer(minLength: 32)
+                TitleHero()
+                    .padding(.bottom, 8)
+                ShimmerTitle(accent: settings.theme.accentColor)
+                    .opacity(titleAppeared ? 1 : 0)
+                    .offset(y: titleAppeared ? 0 : 12)
+                    .animation(.spring(response: 0.7, dampingFraction: 0.85)
+                        .delay(0.2), value: titleAppeared)
+                AnimatedTagline()
+                    .opacity(titleAppeared ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.4),
+                               value: titleAppeared)
+                Spacer()
+                buttonsBlock
+                    .padding(.horizontal, 28)
+                    .opacity(titleAppeared ? 1 : 0)
+                    .offset(y: titleAppeared ? 0 : 18)
+                    .animation(.spring(response: 0.7, dampingFraction: 0.85)
+                        .delay(0.55), value: titleAppeared)
+                FooterPrivacy()
+                    .padding(.bottom, 22)
+                    .padding(.top, 14)
+                    .opacity(titleAppeared ? 1 : 0)
+                    .animation(.easeOut(duration: 0.5).delay(0.7),
+                               value: titleAppeared)
+            }
+        }
+        .navigationBarHidden(true)
+        .onAppear {
+            Haptics.shared.prepare()
+            titleAppeared = true
+        }
+    }
+
+    @ViewBuilder
+    private var buttonsBlock: some View {
+        VStack(spacing: 12) {
+            if hasSavedGame {
+                BreathingButton(
+                    title: "Resume", systemImage: "play.fill",
+                    accent: settings.theme.accentColor
+                ) {
+                    Haptics.shared.tileTap()
+                    onNavigate(.game(resume: true))
+                }
+                Button {
+                    Haptics.shared.tileTap()
+                    PersistenceStore.clearSavedGame()
+                    onNavigate(.game(resume: false))
+                } label: {
+                    SecondaryLabel(title: "New game",
+                                   systemImage: "plus.circle.fill")
+                }
+                .buttonStyle(.plain)
+            } else {
+                BreathingButton(
+                    title: "Play", systemImage: "play.fill",
+                    accent: settings.theme.accentColor
+                ) {
+                    Haptics.shared.tileTap()
+                    onNavigate(.game(resume: false))
+                }
+            }
+            HStack(spacing: 10) {
+                CompactButton(title: "Scores", systemImage: "trophy.fill") {
+                    if GameCenterService.shared.isAuthenticated {
+                        GameCenterService.shared.showDashboard()
+                    } else {
+                        onNavigate(.highScores)
+                    }
+                }
+                CompactButton(title: "How to", systemImage: "questionmark.circle.fill") {
+                    onNavigate(.tutorial(thenStartGame: false))
+                }
+                CompactButton(title: "Settings", systemImage: "gearshape.fill") {
+                    onNavigate(.settings)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Title
+
+/// Big gradient title with an animated diagonal shimmer that sweeps
+/// across every ~5 seconds.
+private struct ShimmerTitle: View {
+    let accent: Color
+    @State private var shimmerX: CGFloat = -1
+
+    var body: some View {
+        Text("Tilebreak")
+            .font(.system(size: 56, weight: .heavy, design: .rounded))
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [.yellow, accent, Color(red: 1.0, green: 0.6, blue: 0.2)],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+            )
+            .overlay(
+                // Diagonal white shimmer wipe.
+                GeometryReader { geo in
+                    let bandWidth: CGFloat = geo.size.width * 0.30
+                    let travel = geo.size.width + bandWidth
+                    LinearGradient(
+                        colors: [.clear, .white.opacity(0.65), .clear],
+                        startPoint: .leading, endPoint: .trailing
+                    )
+                    .frame(width: bandWidth, height: geo.size.height * 1.4)
+                    .rotationEffect(.degrees(20))
+                    .offset(x: shimmerX * travel - bandWidth / 2)
+                }
+                .mask(
+                    Text("Tilebreak")
+                        .font(.system(size: 56, weight: .heavy, design: .rounded))
+                )
+                .blendMode(.plusLighter)
+                .allowsHitTesting(false)
+            )
+            .shadow(color: .black.opacity(0.55), radius: 8, x: 0, y: 4)
+            .shadow(color: accent.opacity(0.35), radius: 20, x: 0, y: 0)
+            .onAppear {
+                withAnimation(.linear(duration: 2.8)
+                    .delay(0.8).repeatForever(autoreverses: false)) {
+                    shimmerX = 1.0
+                }
+            }
+    }
+}
+
+/// "Match. Combo. Clear." with a subtle reveal of each word.
+private struct AnimatedTagline: View {
+    @State private var revealed = false
+    private let words = ["Match.", "Combo.", "Clear."]
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(Array(words.enumerated()), id: \.offset) { idx, word in
+                Text(word)
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.78))
+                    .opacity(revealed ? 1 : 0)
+                    .offset(y: revealed ? 0 : 6)
+                    .animation(
+                        .spring(response: 0.5, dampingFraction: 0.8)
+                            .delay(0.55 + Double(idx) * 0.10),
+                        value: revealed
+                    )
+            }
+        }
+        .onAppear { revealed = true }
+    }
+}
+
+// MARK: - Buttons
+
+/// Primary CTA with a gentle breathing scale + glow pulse.
+private struct BreathingButton: View {
+    let title: String
+    let systemImage: String
+    let accent: Color
+    let action: () -> Void
+    @State private var pulse = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: systemImage)
+                Text(title)
+            }
+            .font(.system(size: 24, weight: .heavy, design: .rounded))
+            .foregroundStyle(.black)
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(LinearGradient(
+                        colors: [accent, accent.opacity(0.75)],
+                        startPoint: .top, endPoint: .bottom
+                    ))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.5), lineWidth: 1)
+            )
+            .shadow(color: accent.opacity(pulse ? 0.75 : 0.35),
+                    radius: pulse ? 22 : 12, x: 0, y: 6)
+            .scaleEffect(pulse ? 1.025 : 1.0)
+        }
+        .buttonStyle(.plain)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
+                pulse = true
+            }
+        }
+    }
+}
+
+private struct SecondaryLabel: View {
+    let title: String
+    let systemImage: String
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: systemImage)
+            Text(title)
+        }
+        .font(.system(size: 18, weight: .semibold, design: .rounded))
+        .foregroundStyle(.white.opacity(0.9))
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color.white.opacity(0.10))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(.white.opacity(0.15), lineWidth: 1)
+                )
+        )
+    }
+}
+
+private struct CompactButton: View {
+    let title: String
+    let systemImage: String
+    let action: () -> Void
+    var body: some View {
+        Button {
+            Haptics.shared.tileTap()
+            action()
+        } label: {
+            VStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 19, weight: .semibold))
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, minHeight: 62)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.white.opacity(0.10))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(.white.opacity(0.15), lineWidth: 1)
+                    )
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct FooterPrivacy: View {
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "lock.shield.fill")
+                .font(.system(size: 11, weight: .semibold))
+            Text("No ads · No tracking · Plays offline")
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+        }
+        .foregroundStyle(.white.opacity(0.5))
+    }
+}
+
+#Preview {
+    NavigationStack { HomeView(hasSavedGame: false) { _ in } }
+}
