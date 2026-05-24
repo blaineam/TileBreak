@@ -1,0 +1,52 @@
+import SwiftUI
+
+struct HUDView: View {
+    @Bindable var game: GameState
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Stat(label: "Time", value: formattedTime(game.elapsed), accent: .white)
+            Stat(label: "Score", value: "\(game.score)", accent: .yellow)
+            Stat(label: "Combo",
+                 value: game.combo > 0 ? "x\(game.combo)" : "—",
+                 accent: game.combo >= 3 ? .orange : .white)
+            Stat(label: "Left", value: "\(game.remainingTiles)", accent: .white)
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, 12)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(.black.opacity(0.45))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(.white.opacity(0.08), lineWidth: 1)
+                )
+        )
+    }
+
+    private func formattedTime(_ t: TimeInterval) -> String {
+        let s = Int(t.rounded())
+        return String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+private struct Stat: View {
+    let label: String
+    let value: String
+    let accent: Color
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(label.uppercased())
+                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.5))
+                .tracking(0.8)
+            Text(value)
+                .font(.system(size: 18, weight: .heavy, design: .rounded))
+                .foregroundStyle(accent)
+                .monospacedDigit()
+                .contentTransition(.numericText())
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
