@@ -100,14 +100,15 @@ final class BoardScene: SKScene {
         // shape just to fill pixels.
         let aspect: CGFloat = 0.78
 
-        // Each stack layer lifts a tile this fraction of its own height.
-        // iPhone uses a chunkier lift for snappy depth in tight space;
-        // iPad's tiles are much bigger, so the same ratio produced a
-        // very large absolute lift that made upper tiles "hover" with
-        // a long shadow and hide the face of any free tile below
-        // them. A lower iPad ratio keeps upper tiles seated on top of
-        // the layer below so lower faces stay readable.
-        let liftRatio: CGFloat = isPad ? 0.18 : 0.32
+        // Each stack layer lifts a tile this fraction of its own
+        // height. Identical on both devices — keeping the same ratio
+        // makes the brick-stacked layers read as a true 3D stack
+        // (clear depth, lower layers obviously underneath upper
+        // ones). A reduced iPad ratio flattened the stack and the
+        // layer-0 tiles visible between layer-1 brick offsets
+        // started reading as missing-tile gaps instead of "the
+        // base layer poking through from below".
+        let liftRatio: CGFloat = 0.32
 
         let effectiveRows = rows + zMax * liftRatio
 
@@ -163,8 +164,15 @@ final class BoardScene: SKScene {
     }
 
     private func stackZ(for position: Position) -> CGFloat {
+        // Bottom-of-screen tiles cover top-of-screen tiles (and right
+        // covers left). This way a tile's downward-extending side
+        // wall is hidden behind the face of the tile beneath it
+        // instead of rendering in front of it as a dark band — what
+        // visually read as "gaps between rows" on iPad. position.y
+        // increases going down the board in source coords, so larger
+        // y == lower on screen == should render on top of upper rows.
         CGFloat(position.z) * 100
-            + CGFloat(-position.y) * 0.1
+            + CGFloat(position.y) * 0.1
             + CGFloat(position.x) * 0.01
     }
 
