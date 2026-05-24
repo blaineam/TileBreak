@@ -19,8 +19,8 @@ DerivedData/
 # Local log/scratch
 *.log
 
-# Xcodegen leftovers — iCloud sync sometimes spawns "Name 2.xcodeproj" etc.
-"* [0-9].xcodeproj/"
+# Xcodegen leftovers — iCloud sync spawns "Name 2.xcodeproj" etc.
+Tilebreak[[:space:]]*.xcodeproj/
 
 # Swift PM
 .swiftpm/
