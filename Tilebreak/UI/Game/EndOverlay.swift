@@ -6,6 +6,10 @@ struct EndOverlay: View {
     let onPlayAgain: () -> Void
     let onHome: () -> Void
 
+    /// Personal bests pulled from Game Center after the view appears.
+    /// Nil while loading or when GC isn't authenticated.
+    @State private var bests: GameCenterService.PlayerBests?
+
     var isWin: Bool { game.didWin }
 
     var body: some View {
@@ -25,15 +29,27 @@ struct EndOverlay: View {
                 }
 
                 VStack(spacing: 8) {
-                    StatRow(label: "Score", value: "\(game.score)")
-                    StatRow(label: "Time", value: formatted(game.elapsed))
-                    StatRow(label: "Best combo", value: "x\(max(1, game.bestCombo))")
+                    StatRow(label: "Score",
+                            value: "\(game.score)",
+                            best: bests?.bestScore.map { "\($0)" },
+                            beatBest: bests?.bestScore.map { game.score > $0 } ?? false)
+                    StatRow(label: "Time",
+                            value: formatted(game.elapsed),
+                            best: bests?.bestTimeSeconds.map { formatted($0) },
+                            beatBest: isWin
+                                && (bests?.bestTimeSeconds.map { game.elapsed < $0 } ?? false))
+                    StatRow(label: "Best combo",
+                            value: "x\(max(1, game.bestCombo))",
+                            best: bests?.bestCombo.map { "x\($0)" },
+                            beatBest: bests?.bestCombo.map { game.bestCombo > $0 } ?? false)
                     StatRow(label: "Matches",
-                            value: "\(game.matches) of \(game.matches + game.remainingTiles / 2)")
+                            value: "\(game.matches) of \(game.matches + game.remainingTiles / 2)",
+                            best: nil, beatBest: false)
                     if game.undosUsed + game.hintsUsed + game.shufflesUsed > 0 {
                         StatRow(
                             label: "Tools used",
-                            value: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S"
+                            value: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S",
+                            best: nil, beatBest: false
                         )
                     }
                 }
@@ -69,6 +85,10 @@ struct EndOverlay: View {
             .padding(.horizontal, 32)
         }
         .transition(.opacity.combined(with: .scale(scale: 0.95)))
+        .task {
+            // Async fetch — the StatRow handles the nil-while-loading case.
+            bests = await GameCenterService.shared.loadPlayerBests()
+        }
     }
 
     private func formatted(_ t: TimeInterval) -> String {
@@ -98,17 +118,32 @@ private struct HighScoreBadge: View {
 private struct StatRow: View {
     let label: String
     let value: String
+    /// Game Center personal best for this stat, formatted. Nil hides
+    /// the comparison (loading, unauthenticated, or stat has no best).
+    let best: String?
+    /// True when the current game beat the player's personal best —
+    /// the row gets a gold tint so a new record is unmistakable.
+    let beatBest: Bool
+
     var body: some View {
-        HStack {
+        HStack(alignment: .firstTextBaseline) {
             Text(label.uppercased())
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .tracking(0.8)
                 .foregroundStyle(.white.opacity(0.55))
             Spacer()
-            Text(value)
-                .font(.system(size: 17, weight: .heavy, design: .rounded))
-                .foregroundStyle(.white)
-                .monospacedDigit()
+            VStack(alignment: .trailing, spacing: 1) {
+                Text(value)
+                    .font(.system(size: 17, weight: .heavy, design: .rounded))
+                    .foregroundStyle(beatBest ? Color.yellow : .white)
+                    .monospacedDigit()
+                if let best {
+                    Text(beatBest ? "new best (was \(best))" : "best \(best)")
+                        .font(.system(size: 10, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.45))
+                        .monospacedDigit()
+                }
+            }
         }
     }
 }

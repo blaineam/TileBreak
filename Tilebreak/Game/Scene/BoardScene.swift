@@ -15,6 +15,12 @@ final class BoardScene: SKScene {
     private var tileNodes: [Int: TileNode] = [:]
     private var nodesByPosition: [Position: TileNode] = [:]
     private var layout: Layout?
+    /// Last board we populated. Held so we can rebuild tile nodes at
+    /// the right tileSize when the SKView's actual size differs from
+    /// the size we initially populated at — this is the iPad case,
+    /// since the SwiftUI host populates before the SKView has its
+    /// real frame and then .resizeFill triggers a scene resize.
+    private var currentBoard: Board?
     private var tileSize: CGSize = .zero
     private var origin: CGPoint = .zero
     private var stackLift: CGFloat = 0
@@ -36,6 +42,7 @@ final class BoardScene: SKScene {
         self.theme = theme
         self.faceSet = faceSet
         self.layout = board.layout
+        self.currentBoard = board
         removeAllChildren()
         tileNodes.removeAll(keepingCapacity: true)
         nodesByPosition.removeAll(keepingCapacity: true)
@@ -63,11 +70,18 @@ final class BoardScene: SKScene {
     }
 
     override func didChangeSize(_ oldSize: CGSize) {
-        guard let layout else { return }
-        computeMetrics(for: layout)
-        for (pos, node) in nodesByPosition {
-            node.position = point(for: pos)
-        }
+        guard let board = currentBoard else { return }
+        // Critical: we must REBUILD the tile nodes, not just
+        // reposition them. populate() runs while the scene is still
+        // at its placeholder iPhone-default size (390x844 set in
+        // GameView before mount); the resulting TileNodes are sized
+        // for that. When the SKView mounts and .resizeFill triggers
+        // didChangeSize with the real (iPad) size, computeMetrics
+        // produces a much bigger tileSize. If we only reposition
+        // the old nodes, the position spacing is iPad-sized but the
+        // tile rendering is still iPhone-sized — that's the visible
+        // gap between same-layer tiles on iPad.
+        populate(with: board, theme: theme, faceSet: faceSet)
     }
 
     private func computeMetrics(for layout: Layout) {
@@ -101,31 +115,22 @@ final class BoardScene: SKScene {
         let aspect: CGFloat = 0.78
 
         // Each stack layer lifts a tile this fraction of its own
-        // height. Identical on both devices — keeping the same ratio
-        // makes the brick-stacked layers read as a true 3D stack
-        // (clear depth, lower layers obviously underneath upper
-        // ones). A reduced iPad ratio flattened the stack and the
-        // layer-0 tiles visible between layer-1 brick offsets
-        // started reading as missing-tile gaps instead of "the
-        // base layer poking through from below".
-        let liftRatio: CGFloat = 0.32
+        // height. MUST match TileNode.bevelDepth ratio (0.12). When
+        // lift > bevel, upper tiles "hover" above the layer below.
+        // When lift = bevel, the side wall meets the layer below
+        // cleanly. 0.12 keeps the stack readable as 3D depth
+        // without the heaviness the older 0.16 / 0.32 caused.
+        let liftRatio: CGFloat = 0.12
 
         let effectiveRows = rows + zMax * liftRatio
 
         let tileHByWidth  = (availableW / cols) / aspect
         let tileHByHeight = availableH / effectiveRows
-        // iPhone: fit both dimensions strictly. iPad: scale up to fill
-        // the wider screen — bias toward width-limited so tiles read
-        // big and the board hugs both edges, even if the layout
-        // overflows the available height a touch on tall stacks.
-        // (Capped at 1.2× the strict height-fit to keep the tallest
-        // layouts from going off-screen catastrophically.)
-        let tileH: CGFloat = {
-            if isPad {
-                return min(tileHByWidth, tileHByHeight * 1.2)
-            }
-            return min(tileHByWidth, tileHByHeight)
-        }()
+        // Strict fit on both axes. The old iPad scale-up cap (1.2×
+        // height-fit) was a workaround for tile nodes being sized
+        // too small on iPad — that root cause is fixed now (didChangeSize
+        // rebuilds nodes at the correct size), so we can fit cleanly.
+        let tileH = min(tileHByWidth, tileHByHeight)
         let tileW = tileH * aspect
         tileSize = CGSize(width: tileW, height: tileH)
         stackLift = tileH * liftRatio

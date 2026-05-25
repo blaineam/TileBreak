@@ -35,8 +35,10 @@ final class TileNode: SKNode {
         self.tileId = tile.id
         self.tileWidth = size.width
         self.tileHeight = size.height
-        // Side-wall thickness. Bigger reads as a chunkier tile.
-        self.bevelDepth = size.height * 0.20
+        // Side-wall thickness. MUST match the BoardScene's lift
+        // ratio (0.12) so the side wall reaches exactly down to the
+        // top of the layer-below face. Mismatch = hovering effect.
+        self.bevelDepth = size.height * 0.12
         self.theme = theme
 
         let corner = size.width * 0.18
@@ -77,12 +79,17 @@ final class TileNode: SKNode {
         sideBody.lineWidth = 0
         sideBody.zPosition = -2
 
-        // Deeper shadow on upper layers — they sit higher and cast more.
-        let shadowAlpha: CGFloat = min(0.65, 0.40 + CGFloat(layer) * 0.05)
-        let shadowScale: CGFloat = 1.0 + CGFloat(layer) * 0.18
+        // Tight, low-spread shadow so upper tiles don't cast a long
+        // bar of darkness onto the lower tiles (which obscured the
+        // playable faces beneath). Scales modestly with layer for a
+        // touch of extra depth on the top of the stack, but the
+        // offset is locked to bevelDepth so the shadow tracks the
+        // actual lift instead of trailing way past it.
+        let shadowAlpha: CGFloat = min(0.45, 0.30 + CGFloat(layer) * 0.03)
+        let shadowScale: CGFloat = 1.0 + CGFloat(layer) * 0.08
         let shadowRect = rect.offsetBy(
-            dx: bevelDepth * 0.8 * shadowScale,
-            dy: -bevelDepth * 2.3 * shadowScale
+            dx: bevelDepth * 0.45 * shadowScale,
+            dy: -bevelDepth * 0.85 * shadowScale
         )
         self.shadow = SKShapeNode(rect: shadowRect, cornerRadius: corner)
         shadow.fillColor = UIColor(white: 0, alpha: shadowAlpha)
@@ -92,10 +99,14 @@ final class TileNode: SKNode {
         shadow.blendMode = .alpha
 
         // Slightly brighten the face of upper-layer tiles so they "pop".
+        // Subtle dark stroke — low alpha so adjacent tiles' shared
+        // borders don't sum into a thick "gap line" the way the old
+        // 1.2px/0.7-alpha stroke did, but enough definition that tiles
+        // don't blur into a single field of beige.
         self.face = SKShapeNode(rect: rect, cornerRadius: corner)
         face.fillColor = theme.tileFace.shifted(brightness: CGFloat(layer) * 0.035)
-        face.strokeColor = theme.tileStroke
-        face.lineWidth = 1.2
+        face.strokeColor = theme.tileStroke.withAlphaComponent(0.22)
+        face.lineWidth = 1
         face.zPosition = 0
 
         let hlRect = CGRect(x: rect.minX + corner * 0.4,
