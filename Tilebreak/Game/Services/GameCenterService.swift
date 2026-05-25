@@ -77,6 +77,54 @@ final class GameCenterService: NSObject {
         }
     }
 
+    // MARK: - Personal bests
+
+    /// Snapshot of the local player's best across all three leaderboards.
+    /// Fields are nil when the leaderboard has no entry for this player
+    /// yet (fresh install) or when GC is unauthenticated.
+    struct PlayerBests: Sendable {
+        let bestScore: Int?
+        /// Stored in centiseconds on the leaderboard; we return seconds
+        /// here so the end screen can format with the same helper it
+        /// uses for the live game time.
+        let bestTimeSeconds: TimeInterval?
+        let bestCombo: Int?
+    }
+
+    /// Loads the local player's best on all three leaderboards in
+    /// parallel. Returns nil if GC is unauthenticated. Used by the
+    /// end-of-game overlay to show "your best" alongside each stat.
+    func loadPlayerBests() async -> PlayerBests? {
+        guard isAuthenticated else { return nil }
+        async let score = bestScore(for: .bestScore)
+        async let timeCenti = bestScore(for: .bestTime)
+        async let combo = bestScore(for: .bestCombo)
+        let (s, t, c) = await (score, timeCenti, combo)
+        return PlayerBests(
+            bestScore: s,
+            bestTimeSeconds: t.map { TimeInterval($0) / 100.0 },
+            bestCombo: c
+        )
+    }
+
+    /// Loads the integer score from the local player's entry on one
+    /// leaderboard. Returns the raw Int rather than the Entry struct
+    /// so we don't have to ship a non-Sendable GameKit type across
+    /// actor boundaries.
+    private func bestScore(for board: LeaderboardID) async -> Int? {
+        do {
+            let boards = try await GKLeaderboard.loadLeaderboards(IDs: [board.rawValue])
+            guard let leaderboard = boards.first else { return nil }
+            let (entry, _) = try await leaderboard.loadEntries(
+                for: [GKLocalPlayer.local], timeScope: .allTime
+            )
+            return entry?.score
+        } catch {
+            lastError = error
+            return nil
+        }
+    }
+
     // MARK: - Presenting the native dashboard
 
     /// Shows the system Game Center sheet — leaderboards, achievements,
