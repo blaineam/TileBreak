@@ -138,9 +138,9 @@ private struct StatRow: View {
                     .foregroundStyle(beatBest ? Color.yellow : .white)
                     .monospacedDigit()
                 if let best {
-                    Text(beatBest ? "new best (was \(best))" : "best \(best)")
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.45))
+                    Text(beatBest ? "new best · was \(best)" : "best \(best)")
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundStyle(beatBest ? Color.yellow.opacity(0.95) : .white.opacity(0.78))
                         .monospacedDigit()
                 }
             }
