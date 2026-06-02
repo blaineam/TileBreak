@@ -70,7 +70,7 @@ struct SettingsView: View {
                     Text(TileFaceCatalog.set(for: settings.faceSetId).subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    FacePreviewRow(faceSetId: settings.faceSetId)
+                    FacePreviewRow(faceSetId: settings.faceSetId, theme: settings.theme)
                 }
 
                 Section("Feedback") {
@@ -120,9 +120,11 @@ struct SettingsView: View {
     }
 }
 
-/// Preview of a few representative tile faces for the chosen face set.
+/// Preview of a few representative tile faces for the chosen face set,
+/// rendered on the currently selected theme so it matches the board.
 private struct FacePreviewRow: View {
     let faceSetId: TileFaceSet.ID
+    let theme: Theme
 
     /// A small representative sample across suits.
     private let samples: [Tile] = [
@@ -137,7 +139,7 @@ private struct FacePreviewRow: View {
         let set = TileFaceCatalog.set(for: faceSetId)
         HStack(spacing: 8) {
             ForEach(Array(samples.enumerated()), id: \.offset) { _, tile in
-                TileFacePreview(face: set.face(for: tile))
+                TileFacePreview(face: set.face(for: tile), theme: theme)
             }
         }
         .frame(maxWidth: .infinity, alignment: .center)
@@ -147,6 +149,7 @@ private struct FacePreviewRow: View {
 
 private struct TileFacePreview: View {
     let face: TileFace
+    let theme: Theme
 
     var body: some View {
         let w: CGFloat = 40
@@ -155,40 +158,52 @@ private struct TileFacePreview: View {
         let bevel: CGFloat = h * 0.10
         ZStack(alignment: .top) {
             // Chamfered side wall so settings face-set chips read as
-            // real tiles, not flat icons.
+            // real tiles, not flat icons. Colors follow the active theme.
             TileSideShape(depth: bevel, corner: corner)
-                .fill(Color(red: 0.78, green: 0.74, blue: 0.65))
+                .fill(Color(theme.tileBevel))
                 .frame(width: w + bevel * TileSideShape.dxRatio,
                        height: h + bevel)
                 .offset(x: bevel * TileSideShape.dxRatio / 2)
             ZStack {
                 RoundedRectangle(cornerRadius: corner, style: .continuous)
-                    .fill(Color(red: 0.97, green: 0.95, blue: 0.88))
+                    .fill(Color(theme.tileFace))
                     .frame(width: w, height: h)
                     .overlay(
                         RoundedRectangle(cornerRadius: corner, style: .continuous)
-                            .strokeBorder(.black.opacity(0.25), lineWidth: 1)
+                            .strokeBorder(Color(theme.tileStroke), lineWidth: 1)
                     )
-                switch face.kind {
-                case .text(let s):
-                    Text(s)
-                        .font(.system(size: 28))
-                        .foregroundStyle(Color(face.color))
-                case .symbol(let name):
-                    Image(systemName: name)
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundStyle(Color(face.color))
-                case .classic(let tile):
-                    Image(uiImage: ClassicTileRenderer.image(for: tile, height: 44))
-                        .interpolation(.high)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 30, height: 38)
-                }
+                glyph(faceHeight: h)
             }
             .frame(width: w, height: h)
         }
         .frame(width: w + bevel * TileSideShape.dxRatio, height: h + bevel)
+    }
+
+    /// Renders the glyph via the same path as the board so the preview is
+    /// accurate: emoji are drawn as a theme-tinted label; SF Symbol and
+    /// Classic faces reuse ``TileNode``'s baked image (multicolor +
+    /// theme-aware contour).
+    @ViewBuilder private func glyph(faceHeight h: CGFloat) -> some View {
+        switch face.kind {
+        case .text(let s):
+            Text(s)
+                .font(.system(size: h * 0.54))
+                .foregroundStyle(Color(TileNode.glyphColor(face.color, theme: theme)))
+        case .symbol:
+            previewImage(scale: 0.60, faceHeight: h)
+        case .classic:
+            previewImage(scale: 0.85, faceHeight: h)
+        }
+    }
+
+    @ViewBuilder private func previewImage(scale: CGFloat, faceHeight h: CGFloat) -> some View {
+        if let img = TileNode.glyphImage(for: face, theme: theme, faceHeight: h) {
+            Image(uiImage: img)
+                .interpolation(.high)
+                .resizable()
+                .scaledToFit()
+                .frame(height: h * scale)
+        }
     }
 }
 

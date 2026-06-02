@@ -18,7 +18,7 @@ A clean, ad-free, offline Mahjong solitaire that respects your time and your bat
 
 - **7 layouts** — Garden, Pyramid, Turtle, Cross, Diamond, Tower, Bricks
 - **6 themes** — Ivory, Jade, Midnight, Cherry, Lantern, Cyber. Each ships with its own non-repetitive procedural soundtrack
-- **4 face sets** — Classic Mahjong (procedural, not Unicode), Icons (SF Symbols), Garden (nature), Animals (full-color emoji)
+- **4 face sets** — Classic Mahjong (procedural, not Unicode), Icons (SF Symbols), Garden (nature), Animals (full-color emoji). The SF Symbol sets render in full multicolor with a theme-aware contour so glyphs stay legible on every tile face
 - **2 rule variants** — American (any flower matches any flower, any season any season) and Strict (exact identity only, with flowers/seasons removed from the pool to keep boards solvable)
 - **Time + combo scoring** — fast clears multiply your score, missed taps break the streak
 - **Tools** — Hint, Undo, Shuffle; each costs score so they're a real trade-off
