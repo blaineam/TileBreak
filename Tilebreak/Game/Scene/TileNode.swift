@@ -269,12 +269,10 @@ final class TileNode: SKNode {
             label.position = CGPoint(x: 0, y: tileSize.height * 0.02)
             return label
         case .symbol(let name):
-            let pointSize = tileSize.height * 0.50
-            let cfg = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
-                .applying(UIImage.SymbolConfiguration(paletteColors: [tintedColor]))
-            let image = UIImage(systemName: name, withConfiguration: cfg)?
-                .withTintColor(tintedColor, renderingMode: .alwaysOriginal)
-                ?? UIImage(systemName: "questionmark.square") ?? UIImage()
+            let image = TileNode.symbolImage(name: name,
+                                             pointSize: tileSize.height * 0.50,
+                                             tinted: tintedColor,
+                                             theme: theme)
             let texture = SKTexture(image: image)
             let sprite = SKSpriteNode(texture: texture)
             sprite.size = CGSize(
@@ -295,6 +293,94 @@ final class TileNode: SKNode {
             sprite.colorBlendFactor = 0
             return sprite
         }
+    }
+
+    /// Builds the rendered SF Symbol face image (intrinsic multicolor +
+    /// theme-aware contour). Shared by the board and the Settings preview
+    /// so the two render identically.
+    ///
+    /// Prefers SF Symbols' built-in multicolor variants so faces render in
+    /// full color (a ladybug is red+black, the sun is yellow, a bolt is
+    /// gold) rather than one flat tint. The per-suit `tinted` color is the
+    /// palette fallback, so symbols without a multicolor variant still pick
+    /// up their suit color (and stay lifted on Midnight).
+    static func symbolImage(name: String, pointSize: CGFloat,
+                            tinted: UIColor, theme: Theme) -> UIImage {
+        let cfg = UIImage.SymbolConfiguration(pointSize: pointSize, weight: .semibold)
+            .applying(UIImage.SymbolConfiguration.preferringMulticolor())
+        // Apply the per-suit color with `.automatic` rendering: template
+        // (non-multicolor) symbols — most of the Icons set — get tinted to
+        // their suit color, while true multicolor symbols keep their
+        // intrinsic palette. Baking the tint as a palette color instead
+        // would override multicolor for *every* symbol (the two color
+        // configs are mutually exclusive, last-applied-wins), which is
+        // what made the Icons set collapse to a single color.
+        let symbol = (UIImage(systemName: name, withConfiguration: cfg)
+            ?? UIImage(systemName: "questionmark.square") ?? UIImage())
+            .withTintColor(tinted, renderingMode: .automatic)
+        return bakedSymbol(symbol, theme: theme)
+    }
+
+    /// The glyph for a face rendered as a bitmap, for the Settings preview
+    /// so it matches the board exactly. Returns nil for text (emoji)
+    /// faces — render those with a label tinted via ``glyphColor``.
+    static func glyphImage(for face: TileFace, theme: Theme,
+                           faceHeight: CGFloat) -> UIImage? {
+        switch face.kind {
+        case .text:
+            return nil
+        case .symbol(let name):
+            return symbolImage(name: name, pointSize: faceHeight * 0.50,
+                               tinted: tint(face.color, forTheme: theme),
+                               theme: theme)
+        case .classic(let t):
+            return ClassicTileRenderer.image(for: t, height: faceHeight, theme: theme)
+        }
+    }
+
+    /// Theme-adjusted color for a face's glyph (applies the Midnight lift),
+    /// for callers that render the glyph themselves (e.g. emoji labels).
+    static func glyphColor(_ base: UIColor, theme: Theme) -> UIColor {
+        tint(base, forTheme: theme)
+    }
+
+    /// Rasterizes a (possibly multicolor) SF Symbol into a bitmap with a
+    /// solid contour outline around the whole glyph, so light multicolor
+    /// fills (clouds, snowflake, moon) stay legible on the tile face. The
+    /// contour contrasts the active theme's face — dark on light themes,
+    /// light on dark themes — so the same path works everywhere.
+    private static func bakedSymbol(_ symbol: UIImage, theme: Theme) -> UIImage {
+        let faceLuma = luminance(of: theme.tileFace)
+        let contour: UIColor = faceLuma > 0.5
+            ? UIColor.black.withAlphaComponent(0.70)
+            : UIColor.white.withAlphaComponent(0.85)
+        let silhouette = symbol.withTintColor(contour, renderingMode: .alwaysTemplate)
+
+        let radius = max(1.5, symbol.size.height * 0.05)
+        let pad = ceil(radius) + 1
+        let canvas = CGSize(width: symbol.size.width + pad * 2,
+                            height: symbol.size.height + pad * 2)
+        let origin = CGPoint(x: pad, y: pad)
+
+        return UIGraphicsImageRenderer(size: canvas).image { _ in
+            // Dilate the silhouette by stamping it around a ring, then
+            // lay the colored glyph on top.
+            let steps = 12
+            for i in 0..<steps {
+                let a = (CGFloat(i) / CGFloat(steps)) * 2 * .pi
+                silhouette.draw(at: CGPoint(x: origin.x + cos(a) * radius,
+                                            y: origin.y + sin(a) * radius))
+            }
+            symbol.draw(at: origin)
+        }
+    }
+
+    /// Perceptual luminance (0…1) of a color, for picking a contrasting
+    /// contour against the tile face.
+    private static func luminance(of color: UIColor) -> CGFloat {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        color.getRed(&r, green: &g, blue: &b, alpha: &a)
+        return 0.299 * r + 0.587 * g + 0.114 * b
     }
 
     /// Lifts brightness on the Midnight theme so colored glyphs stay
