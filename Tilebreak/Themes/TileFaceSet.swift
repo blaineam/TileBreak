@@ -187,8 +187,11 @@ private enum SymbolFaces {
     }
 
     private static let bambooNames = [
-        "leaf.fill", "camera.macro", "tree.fill", "laurel.leading",
-        "laurel.trailing", "ant.fill", "ladybug.fill", "fish.fill", "bird.fill"
+        // laurel.leading + laurel.trailing are mirror images of the same branch —
+        // at tile size they read as identical, so the suit had two indistinguishable
+        // green pairs. Replaced with distinct garden symbols.
+        "leaf.fill", "camera.macro", "tree.fill", "carrot.fill",
+        "tortoise.fill", "ant.fill", "ladybug.fill", "fish.fill", "bird.fill"
     ]
     private static let dotsNames = [
         "circle.fill", "circlebadge.2.fill", "triangle.fill",
