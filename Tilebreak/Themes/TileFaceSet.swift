@@ -166,7 +166,9 @@ private enum SymbolFaces {
         case .dragons:
             let pairs: [(String, UIColor)] = [
                 ("flame.fill",      UIColor(red: 0.85, green: 0.30, blue: 0.20, alpha: 1.0)),
-                ("leaf.fill",       UIColor(red: 0.25, green: 0.65, blue: 0.35, alpha: 1.0)),
+                // Was leaf.fill (green) — identical to the green bamboo leaf.fill on
+                // the same board. Distinct green emblem so the pairs aren't confusable.
+                ("circle.hexagongrid.fill", UIColor(red: 0.25, green: 0.65, blue: 0.35, alpha: 1.0)),
                 ("snowflake",       UIColor(red: 0.85, green: 0.88, blue: 0.92, alpha: 1.0))
             ]
             let i = safeIdx(tile.rank - 1, in: pairs)
@@ -187,11 +189,8 @@ private enum SymbolFaces {
     }
 
     private static let bambooNames = [
-        // laurel.leading + laurel.trailing are mirror images of the same branch —
-        // at tile size they read as identical, so the suit had two indistinguishable
-        // green pairs. Replaced with distinct garden symbols.
-        "leaf.fill", "camera.macro", "tree.fill", "carrot.fill",
-        "tortoise.fill", "ant.fill", "ladybug.fill", "fish.fill", "bird.fill"
+        "leaf.fill", "camera.macro", "tree.fill", "laurel.leading",
+        "laurel.trailing", "ant.fill", "ladybug.fill", "fish.fill", "bird.fill"
     ]
     private static let dotsNames = [
         "circle.fill", "circlebadge.2.fill", "triangle.fill",
@@ -269,7 +268,9 @@ private enum GardenFaces {
     }
 
     private static let bambooNames = [
-        "leaf", "leaf.fill", "tree", "tree.fill", "tortoise.fill",
+        // Was [leaf, leaf.fill, tree, tree.fill, …] — the outline+filled variants
+        // render as identical green pairs at tile size. All distinct now.
+        "leaf.fill", "camera.macro", "tree.fill", "carrot.fill", "tortoise.fill",
         "hare.fill", "ant.fill", "ladybug.fill", "fish.fill"
     ]
     private static let dotsNames = [
