@@ -63,15 +63,10 @@ struct RootView: View {
         path.append(HomeDestination.tutorial(thenStartGame: false))
     }
 
-    /// Honors a `-TilebreakLaunchRoute <name>` argument so the
-    /// screenshot capture script can land on a specific screen.
-    /// Values: home (default), game, settings, scores, tutorial.
+    /// Honors `ScreenshotMode` so the screenshot capture pipeline can land on a
+    /// specific screen. Values: home (default), game, settings, scores, tutorial.
     private func applyLaunchRouteIfPresent() {
-        let args = ProcessInfo.processInfo.arguments
-        guard let idx = args.firstIndex(of: "-TilebreakLaunchRoute"),
-              idx + 1 < args.count
-        else { return }
-        let route = args[idx + 1]
+        guard let route = ScreenshotMode.scene else { return }
         switch route {
         case "game":
             path = NavigationPath([HomeDestination.game(resume: false)])
@@ -84,6 +79,21 @@ struct RootView: View {
         default:
             break
         }
+    }
+}
+
+/// Gated screenshot-capture flow. The capture pipeline launches the app with
+/// `-TilebreakLaunchRoute <scene>` to land on a specific App Store screen.
+/// Reading only a launch argument keeps this side-effect-free: it touches no
+/// keychain, network, or real user state.
+enum ScreenshotMode {
+    static let launchFlag = "-TilebreakLaunchRoute"
+    static var isActive: Bool { scene != nil }
+    /// The requested ScreenshotScene (home/game/settings/scores/tutorial), if any.
+    static var scene: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let idx = args.firstIndex(of: launchFlag), idx + 1 < args.count else { return nil }
+        return args[idx + 1]
     }
 }
 
