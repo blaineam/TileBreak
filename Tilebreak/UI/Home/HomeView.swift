@@ -46,7 +46,13 @@ struct HomeView: View {
         VStack(spacing: 0) {
             if spaced { Spacer(minLength: 32) }
             TitleHero()
-                .padding(.bottom, 8)
+                // Compact (scrolling) variant: rein the hero in further so
+                // the buttons and footer fit on screen in tiny windows.
+                .frame(maxHeight: spaced ? .infinity : 130)
+                // The cluster's tile offsets/shadows bleed a little below
+                // its layout box — extra gap in compact keeps it off the
+                // title.
+                .padding(.bottom, spaced ? 8 : 18)
                 .padding(.top, spaced ? 0 : 20)
             ShimmerTitle(accent: settings.theme.accentColor)
                 .opacity(titleAppeared ? 1 : 0)

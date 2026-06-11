@@ -33,19 +33,48 @@ struct TitleHero: View {
                      bobPhase: 1.33, scale: 0.95)
     ]
 
-    /// Base tile size — bumped up on iPad so the hero fills more of the
-    /// big screen.
+    /// Ideal base tile size — bumped up on iPad so the hero fills more of
+    /// the big screen. Small resizable windows scale this down (see body).
     private var baseTileSize: (CGFloat, CGFloat) {
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
         return isPad ? (130, 165) : (95, 120)
     }
 
+    /// Cluster footprint in multiples of the base tile size — the layout
+    /// box the hero claims. The glow halo intentionally bleeds past it.
+    private static let widthFactor: CGFloat = 3.4
+    private static let heightFactor: CGFloat = 1.7
+
     var body: some View {
+        let (idealW, idealH) = baseTileSize
+        // Claim at most the idiom's ideal footprint, but shrink (keeping
+        // aspect) when the window is narrower — iPadOS resizable windows
+        // can be far smaller than the device idiom implies. A fixed frame
+        // here used to force a >600pt minimum width that pushed the whole
+        // home column past small window edges.
+        Color.clear
+            .aspectRatio((idealW * Self.widthFactor) / (idealH * Self.heightFactor),
+                         contentMode: .fit)
+            .frame(maxWidth: idealW * Self.widthFactor,
+                   maxHeight: idealH * Self.heightFactor)
+            .overlay {
+                GeometryReader { geo in
+                    let scale = min(1, geo.size.width / (idealW * Self.widthFactor))
+                    heroCluster(baseW: idealW * scale, baseH: idealH * scale)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                }
+            }
+            .scaleEffect(didAppear ? 1 : 0.6)
+            .opacity(didAppear ? 1 : 0)
+            .animation(.spring(response: 0.7, dampingFraction: 0.65), value: didAppear)
+            .onAppear { didAppear = true }
+    }
+
+    private func heroCluster(baseW: CGFloat, baseH: CGFloat) -> some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: false)) { context in
             let t = context.date.timeIntervalSinceReferenceDate
             let theme = settings.theme
             let faceSet = settings.faceSet
-            let (baseW, baseH) = baseTileSize
             let haloRadius = baseW * 3.0
             ZStack {
                 Circle()
@@ -73,11 +102,6 @@ struct TitleHero: View {
                 }
             }
         }
-        .frame(height: baseTileSize.1 * 1.7)
-        .scaleEffect(didAppear ? 1 : 0.6)
-        .opacity(didAppear ? 1 : 0)
-        .animation(.spring(response: 0.7, dampingFraction: 0.65), value: didAppear)
-        .onAppear { didAppear = true }
     }
 
     private func face(_ tile: Tile, in faceSet: TileFaceSet) -> TileFace {
