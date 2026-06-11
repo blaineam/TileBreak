@@ -24,38 +24,53 @@ struct HomeView: View {
             FloatingMotes(tint: settings.theme.accentColor)
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                Spacer(minLength: 32)
-                TitleHero()
-                    .padding(.bottom, 8)
-                ShimmerTitle(accent: settings.theme.accentColor)
-                    .opacity(titleAppeared ? 1 : 0)
-                    .offset(y: titleAppeared ? 0 : 12)
-                    .animation(.spring(response: 0.7, dampingFraction: 0.85)
-                        .delay(0.2), value: titleAppeared)
-                AnimatedTagline()
-                    .opacity(titleAppeared ? 1 : 0)
-                    .animation(.easeOut(duration: 0.5).delay(0.4),
-                               value: titleAppeared)
-                Spacer()
-                buttonsBlock
-                    .padding(.horizontal, 28)
-                    .opacity(titleAppeared ? 1 : 0)
-                    .offset(y: titleAppeared ? 0 : 18)
-                    .animation(.spring(response: 0.7, dampingFraction: 0.85)
-                        .delay(0.55), value: titleAppeared)
-                FooterPrivacy()
-                    .padding(.bottom, 22)
-                    .padding(.top, 14)
-                    .opacity(titleAppeared ? 1 : 0)
-                    .animation(.easeOut(duration: 0.5).delay(0.7),
-                               value: titleAppeared)
+            // Small resizable windows (iPadOS) can be shorter than the home
+            // screen's fixed content — fall back to scrolling instead of
+            // clipping.
+            ViewThatFits(in: .vertical) {
+                homeStack(spaced: true)
+                ScrollView(showsIndicators: false) { homeStack(spaced: false) }
             }
         }
         .navigationBarHidden(true)
         .onAppear {
             Haptics.shared.prepare()
             titleAppeared = true
+        }
+    }
+
+    /// `spaced: true` centers with Spacers (normal full-size layout);
+    /// `spaced: false` is the compact scrolling variant where Spacers would
+    /// collapse anyway — fixed spacing keeps it tidy.
+    private func homeStack(spaced: Bool) -> some View {
+        VStack(spacing: 0) {
+            if spaced { Spacer(minLength: 32) }
+            TitleHero()
+                .padding(.bottom, 8)
+                .padding(.top, spaced ? 0 : 20)
+            ShimmerTitle(accent: settings.theme.accentColor)
+                .opacity(titleAppeared ? 1 : 0)
+                .offset(y: titleAppeared ? 0 : 12)
+                .animation(.spring(response: 0.7, dampingFraction: 0.85)
+                    .delay(0.2), value: titleAppeared)
+            AnimatedTagline()
+                .opacity(titleAppeared ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(0.4),
+                           value: titleAppeared)
+            if spaced { Spacer() }
+            buttonsBlock
+                .padding(.horizontal, 28)
+                .padding(.top, spaced ? 0 : 20)
+                .opacity(titleAppeared ? 1 : 0)
+                .offset(y: titleAppeared ? 0 : 18)
+                .animation(.spring(response: 0.7, dampingFraction: 0.85)
+                    .delay(0.55), value: titleAppeared)
+            FooterPrivacy()
+                .padding(.bottom, 22)
+                .padding(.top, 14)
+                .opacity(titleAppeared ? 1 : 0)
+                .animation(.easeOut(duration: 0.5).delay(0.7),
+                           value: titleAppeared)
         }
     }
 
