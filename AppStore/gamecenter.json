@@ -1,0 +1,18 @@
+{
+  "locale": "en-US",
+  "leaderboards": [
+    { "id": "tilebreak.best_score", "referenceName": "Best Score",   "name": "Best Score",   "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.best_time",  "referenceName": "Fastest Time", "name": "Fastest Time", "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC" },
+    { "id": "tilebreak.best_combo", "referenceName": "Best Combo",   "name": "Best Combo",   "formatter": "INTEGER",                  "sort": "DESC" }
+  ],
+  "challenges": [
+    {
+      "id": "tilebreak.challenge.best_score",
+      "referenceName": "Best Score Challenge",
+      "leaderboard": "tilebreak.best_score",
+      "repeatable": true,
+      "name": "Beat My Score",
+      "description": "I cleared the board — top my Tilebreak score before time runs out!"
+    }
+  ]
+}
