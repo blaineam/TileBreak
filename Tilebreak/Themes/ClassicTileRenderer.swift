@@ -15,7 +15,8 @@ enum ClassicTileRenderer {
     /// NSCache is internally thread-safe and the cache itself is owned by
     /// a `static let`, so this is safe but the compiler can't prove it.
     nonisolated(unsafe) private static let cache = NSCache<NSString, UIImage>()
-    nonisolated(unsafe) private static let lock = NSLock()
+    // NSLock is Sendable, so no isolation annotation is needed.
+    private static let lock = NSLock()
 
     static func image(for tile: Tile, height: CGFloat,
                       theme: Theme = ThemeCatalog.ivory) -> UIImage {

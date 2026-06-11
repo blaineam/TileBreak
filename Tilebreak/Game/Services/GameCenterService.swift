@@ -129,23 +129,23 @@ final class GameCenterService: NSObject {
 
     /// Shows the system Game Center sheet — leaderboards, achievements,
     /// the player's profile, friends.
+    ///
+    /// Uses `GKAccessPoint.trigger`, the iOS 26 replacement for the
+    /// deprecated `GKGameCenterViewController`; the system handles
+    /// presentation and dismissal (no delegate needed).
     func showDashboard() {
         guard isAuthenticated else { return }
-        let vc = GKGameCenterViewController(state: .leaderboards)
-        vc.gameCenterDelegate = self
-        Self.present(vc)
+        GKAccessPoint.shared.trigger(state: .leaderboards) {}
     }
 
     /// Shows the leaderboard sheet focused on one specific board.
     func showLeaderboard(_ board: LeaderboardID) {
         guard isAuthenticated else { return }
-        let vc = GKGameCenterViewController(
+        GKAccessPoint.shared.trigger(
             leaderboardID: board.rawValue,
             playerScope: .global,
             timeScope: .allTime
-        )
-        vc.gameCenterDelegate = self
-        Self.present(vc)
+        ) {}
     }
 
     // MARK: - Challenges
@@ -157,8 +157,11 @@ final class GameCenterService: NSObject {
     ///   2. Wait briefly for Apple's servers to materialize the entry.
     ///   3. Reload the player's local entry on that leaderboard.
     ///   4. Present `challengeComposeController` from that entry —
-    ///      the deprecated-but-still-functional API. The modern
-    ///      replacement (an async overload) has the same behavior.
+    ///      deprecated in iOS 26 but still functional. The true iOS 26
+    ///      replacement is the new Challenges system
+    ///      (`GKChallengeDefinition`), which requires challenge
+    ///      definitions configured in App Store Connect — a separate
+    ///      migration, tracked for a future release.
     ///   5. On any failure, fall back to the friends-scope
     ///      leaderboard so the player at least sees standings.
     func issueChallenge(score: Int, timeSeconds: TimeInterval, bestCombo: Int) {
@@ -216,13 +219,11 @@ final class GameCenterService: NSObject {
     /// player's leaderboard entry hasn't materialized yet, or
     /// loadEntries failed). Lets the player at least see standings.
     private func fallbackToFriendsLeaderboard() {
-        let vc = GKGameCenterViewController(
+        GKAccessPoint.shared.trigger(
             leaderboardID: LeaderboardID.bestScore.rawValue,
             playerScope: .friendsOnly,
             timeScope: .allTime
-        )
-        vc.gameCenterDelegate = self
-        Self.present(vc)
+        ) {}
     }
 
     private func formattedTime(_ t: TimeInterval) -> String {
@@ -243,15 +244,5 @@ final class GameCenterService: NSObject {
         var top = root
         while let presented = top.presentedViewController { top = presented }
         top.present(vc, animated: true)
-    }
-}
-
-extension GameCenterService: GKGameCenterControllerDelegate {
-    nonisolated func gameCenterViewControllerDidFinish(
-        _ gameCenterViewController: GKGameCenterViewController
-    ) {
-        Task { @MainActor in
-            gameCenterViewController.dismiss(animated: true)
-        }
     }
 }
