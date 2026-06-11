@@ -2,6 +2,33 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.2.0] — Unreleased
+
+OS 26 adoption pass.
+
+### Changed
+- **Game Center dashboard/leaderboards now use `GKAccessPoint.trigger`** —
+  the iOS 26 replacement for the deprecated `GKGameCenterViewController` +
+  `GKGameCenterControllerDelegate` (the system now owns presentation and
+  dismissal). Same sheets, no deprecated API.
+- Removed an unnecessary `nonisolated(unsafe)` on `ClassicTileRenderer`'s
+  `NSLock` (it is `Sendable`); clears a Swift 6 concurrency warning.
+
+### Known
+- The score-challenge composer (`challengeComposeController`) is deprecated
+  in iOS 26 but still functional. The replacement — the new Challenges
+  system (`GKChallengeDefinition`) — requires challenge definitions
+  configured in App Store Connect; tracked as a separate migration.
+
+### Notes
+- **PermissionKit not needed: no custom communication surface.** Tilebreak
+  is single-player; Game Center surfaces are the system dashboard and the
+  system challenge composer. There is no in-app chat or custom invite UI.
+- **Liquid Glass**: no `UIDesignRequiresCompatibility` opt-out has ever
+  been set; the app adopts the system appearance as built with the 26 SDK.
+- **Age rating**: content audit (solitaire layouts, themes, face sets) found
+  nothing age-sensitive — no Declared Age Range gate required.
+
 ## [1.1.0] — 2026-06-10 (build 22)
 
 ### Changed

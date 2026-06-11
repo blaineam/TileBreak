@@ -33,8 +33,8 @@ targets:
         PRODUCT_NAME: Tilebreak
         INFOPLIST_FILE: Tilebreak/Resources/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Tilebreak
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "22"
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "23"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         ENABLE_PREVIEWS: YES
