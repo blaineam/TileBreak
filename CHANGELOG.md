@@ -2,7 +2,7 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [Unreleased]
+## [1.1.0] — 2026-06-10 (build 22)
 
 ### Changed
 - **iPad free resizing** (build 22). Dropped `UIRequiresFullScreen` so the

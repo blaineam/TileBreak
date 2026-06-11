@@ -39,7 +39,13 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. The Mahjong solitaire where every board is provably solvable — seven layouts, procedural music per theme, zero ads. Pure puzzle.
 
 ## whats_new
-* Fix issue where the same symbol in icon patterns were used to represent 2 separate tile pairs.
+Tile Break, any size you like.
+
+• Freely resizable on iPadOS — Split View, Stage Manager, and windowing
+• The home screen and tutorial adapt to small windows instead of clipping
+• Face sets render in full color with theme-aware outlines
+• The Settings face-set preview now matches the in-game board exactly
+
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
