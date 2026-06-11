@@ -10,6 +10,11 @@ All notable changes to Tilebreak are documented here.
 - **Home screen scrolls in short windows.** Small resizable windows can be
   shorter than the home screen's fixed content — it now falls back to
   scrolling (`ViewThatFits`) instead of clipping.
+- **Tutorial sizes by window, not device.** The How-to illustrations and
+  mini tiles previously picked their iPad sizes from the device idiom, so a
+  small iPadOS window still got 110×142pt tiles that overflowed its edges.
+  They now key off the horizontal size class (compact windows get the
+  iPhone-tuned sizes).
 - **Title hero adapts to the window.** The tile cluster previously sized by
   device idiom with a fixed >600pt glow frame, pushing the whole home column
   past the edges of small iPadOS windows (Scores/Settings buttons cut off).

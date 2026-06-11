@@ -121,12 +121,15 @@ struct TutorialView: View {
 private struct StepContent: View {
     let step: TutorialStep
     let theme: Theme
+    // Size class, not device idiom — an iPad window resized small reports
+    // .compact and gets the iPhone-tuned sizes; idiom would stay "pad" and
+    // overflow the window.
+    @Environment(\.horizontalSizeClass) private var hSize
 
     var body: some View {
         VStack(spacing: 22) {
             TutorialIllustration(kind: step.illustration, theme: theme)
-                .frame(height: UIDevice.current.userInterfaceIdiom == .pad
-                       ? 260 : 200)
+                .frame(height: hSize == .regular ? 260 : 200)
                 .padding(.horizontal, 32)
             VStack(spacing: 10) {
                 Image(systemName: step.icon)
@@ -295,9 +298,13 @@ private struct MiniTile: View {
     var dimmed: Bool = false
     var label: String? = nil
 
+    // Size class, not device idiom — small iPadOS windows are .compact and
+    // need the iPhone-tuned tile sizes or a row of tiles overflows the
+    // window edges.
+    @Environment(\.horizontalSizeClass) private var hSize
+
     private var sizing: (width: CGFloat, height: CGFloat, glyph: CGFloat, glyphH: CGFloat) {
-        let isPad = UIDevice.current.userInterfaceIdiom == .pad
-        return isPad
+        hSize == .regular
             ? (width: 110, height: 142, glyph: 80, glyphH: 110)
             : (width: 78, height: 100, glyph: 56, glyphH: 76)
     }
