@@ -11,19 +11,27 @@ OS 26 adoption pass.
   the iOS 26 replacement for the deprecated `GKGameCenterViewController` +
   `GKGameCenterControllerDelegate` (the system now owns presentation and
   dismissal). Same sheets, no deprecated API.
+- **Score challenges migrated to the iOS 26 Challenges system.** The
+  deprecated `challengeComposeController` flow (submit → wait → reload
+  entry → compose) is replaced by `GKChallengeDefinition` + the system
+  challenge-creation sheet (`GKAccessPoint.trigger(challengeDefinitionID:)`).
+  The "Beat My Score" definition (`tilebreak.challenge.best_score`, backed
+  by the Best Score leaderboard, repeatable) is configured in App Store
+  Connect — synced from the new `AppStore/gamecenter.json` via
+  `rocket gc Tilebreak` — and goes live with this version's submission.
+  If no definition is available at runtime, the app falls back to the
+  friends-scope Best Score leaderboard. This was the last GameKit
+  deprecation; the build is now warning-free.
+- New `AppStore/gamecenter.json` captures the full Game Center config
+  (3 leaderboards + the challenge) so `rocket gc` manages it idempotently
+  (previously leaderboards only, via `Tools/setup_game_center.sh`).
 - Removed an unnecessary `nonisolated(unsafe)` on `ClassicTileRenderer`'s
   `NSLock` (it is `Sendable`); clears a Swift 6 concurrency warning.
-
-### Known
-- The score-challenge composer (`challengeComposeController`) is deprecated
-  in iOS 26 but still functional. The replacement — the new Challenges
-  system (`GKChallengeDefinition`) — requires challenge definitions
-  configured in App Store Connect; tracked as a separate migration.
 
 ### Notes
 - **PermissionKit not needed: no custom communication surface.** Tilebreak
   is single-player; Game Center surfaces are the system dashboard and the
-  system challenge composer. There is no in-app chat or custom invite UI.
+  system challenge sheet. There is no in-app chat or custom invite UI.
 - **Liquid Glass**: no `UIDesignRequiresCompatibility` opt-out has ever
   been set; the app adopts the system appearance as built with the 26 SDK.
 - **Age rating**: content audit (solitaire layouts, themes, face sets) found

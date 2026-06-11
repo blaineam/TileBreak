@@ -4,7 +4,7 @@ import UIKit
 
 /// Game Center integration. Handles silent player authentication on app
 /// launch, score submission to global leaderboards, and presenting the
-/// native Game Center dashboard / challenge composer.
+/// native Game Center dashboard / challenge sheet (iOS 26 Challenges).
 ///
 /// Leaderboard IDs (created in App Store Connect via Tools/setup_game_center.sh):
 /// - tilebreak.best_score    — highest single-game score
@@ -150,48 +150,49 @@ final class GameCenterService: NSObject {
 
     // MARK: - Challenges
 
-    /// Sends a real Game Center score challenge for this win. Friend
-    /// receives an in-game notification + banner in their Game Center
-    /// tied to the actual leaderboard entry. Flow:
-    ///   1. Submit the score to the Best Score leaderboard.
-    ///   2. Wait briefly for Apple's servers to materialize the entry.
-    ///   3. Reload the player's local entry on that leaderboard.
-    ///   4. Present `challengeComposeController` from that entry —
-    ///      deprecated in iOS 26 but still functional. The true iOS 26
-    ///      replacement is the new Challenges system
-    ///      (`GKChallengeDefinition`), which requires challenge
-    ///      definitions configured in App Store Connect — a separate
-    ///      migration, tracked for a future release.
-    ///   5. On any failure, fall back to the friends-scope
-    ///      leaderboard so the player at least sees standings.
+    /// Challenge-definition vendor IDs configured in App Store Connect
+    /// (synced from AppStore/gamecenter.json via `rocket gc Tilebreak`).
+    enum ChallengeID: String {
+        case bestScore = "tilebreak.challenge.best_score"
+    }
+
+    /// Starts a Game Center score challenge for this win using the
+    /// iOS 26 Challenges system (`GKChallengeDefinition`) — the
+    /// replacement for the deprecated `challengeComposeController`.
+    /// Flow:
+    ///   1. Submit the score so the Best Score leaderboard (which
+    ///      backs the challenge) reflects this win.
+    ///   2. Load the app's challenge definitions and find the one
+    ///      tied to the Best Score leaderboard.
+    ///   3. Trigger the system challenge-creation sheet for it —
+    ///      the system owns compose, invitees, and duration.
+    ///   4. If no definition is available on this environment yet
+    ///      (ASC config not propagated) or loading fails, fall back
+    ///      to the friends-scope leaderboard so the player at least
+    ///      sees standings.
     func issueChallenge(score: Int, timeSeconds: TimeInterval, bestCombo: Int) {
         guard isAuthenticated else { return }
-        let message = "Beat my Tilebreak score: \(score) in \(formattedTime(timeSeconds))!"
         Task {
-            // 1. Submit the score so the leaderboard has an entry
-            //    to attach the challenge to.
+            // 1. Submit the score; challenge attempts score against
+            //    the same leaderboard.
             submit(score: score, timeSeconds: timeSeconds, bestCombo: bestCombo)
-            // 2. Apple's score-write isn't instantaneous on the
-            //    leaderboard read side; a brief settle helps the
-            //    subsequent loadEntries see the new value.
-            try? await Task.sleep(for: .seconds(1.0))
-            // 3. Reload the local player's entry.
+            // 2. Find our Best Score challenge definition. Match by
+            //    vendor ID first, then by backing leaderboard as a
+            //    belt-and-suspenders fallback.
             do {
-                let boards = try await GKLeaderboard.loadLeaderboards(
-                    IDs: [LeaderboardID.bestScore.rawValue]
-                )
-                guard let leaderboard = boards.first else {
+                let definitions = try await GKChallengeDefinition.all
+                guard let definition = definitions.first(where: {
+                    $0.identifier == ChallengeID.bestScore.rawValue
+                }) ?? definitions.first(where: {
+                    $0.leaderboard?.baseLeaderboardID == LeaderboardID.bestScore.rawValue
+                }) else {
                     fallbackToFriendsLeaderboard()
                     return
                 }
-                let (localEntry, _) = try await leaderboard.loadEntries(
-                    for: [GKLocalPlayer.local], timeScope: .allTime
+                // 3. System sheet: pick friends, send the challenge.
+                await GKAccessPoint.shared.trigger(
+                    challengeDefinitionID: definition.identifier
                 )
-                guard let entry = localEntry else {
-                    fallbackToFriendsLeaderboard()
-                    return
-                }
-                presentChallengeComposer(for: entry, message: message)
             } catch {
                 lastError = error
                 fallbackToFriendsLeaderboard()
@@ -199,36 +200,16 @@ final class GameCenterService: NSObject {
         }
     }
 
-    /// Wraps the still-functional callback-style composer call. The
-    /// async overload exists but produces type-inference ambiguity
-    /// at the call site; this signature is unambiguous.
-    private func presentChallengeComposer(for entry: GKLeaderboard.Entry,
-                                          message: String) {
-        let composer = entry.challengeComposeController(
-            withMessage: message,
-            players: nil,
-            completion: { vc, _, _ in
-                vc.dismiss(animated: true)
-            }
-        )
-        Self.present(composer)
-    }
-
     /// Friends-scope Best Score leaderboard. Used as a graceful
-    /// fallback when the challenge flow can't complete (e.g. the
-    /// player's leaderboard entry hasn't materialized yet, or
-    /// loadEntries failed). Lets the player at least see standings.
+    /// fallback when the challenge flow can't complete (e.g. no
+    /// challenge definition is live for this build yet). Lets the
+    /// player at least see standings.
     private func fallbackToFriendsLeaderboard() {
         GKAccessPoint.shared.trigger(
             leaderboardID: LeaderboardID.bestScore.rawValue,
             playerScope: .friendsOnly,
             timeScope: .allTime
         ) {}
-    }
-
-    private func formattedTime(_ t: TimeInterval) -> String {
-        let s = Int(t.rounded())
-        return String(format: "%d:%02d", s / 60, s % 60)
     }
 
     // MARK: - Presentation helper
