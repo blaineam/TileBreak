@@ -6,6 +6,22 @@ All notable changes to Tilebreak are documented here.
 
 OS 26 adoption pass.
 
+### Added
+- **Code-coverage gate**: `scripts/coverage-check.sh` (wired into local CI
+  via `.local-ci.conf` `PREBUILD_CMD`) regenerates the project with
+  xcodegen, runs the hermetic TilebreakTests suite with coverage, and
+  fails the pipeline if app-logic line coverage drops below 75% (measured
+  77.1-77.2%; ratchet -- raise as coverage grows, never lower). UI view
+  bodies, SpriteKit scene nodes, theme renderers, and device-framework
+  service wrappers are explicitly excluded; Game/Model, Game/Rules,
+  Game/Scoring, and Persistence all count. Skips cleanly when no iOS
+  simulator runtime is available.
+- **GameState + ScoreEngine tests**: 6 hermetic tests covering the full
+  tap/select/match/score state machine, combo breaks on invalid pairs,
+  undo restore + penalties, hint highlighting + cost, snapshot/restore
+  roundtrip, and the ScoreEngine multiplier/award math (GameState 0% ->
+  73%, ScoreEngine 0% -> 100%; app-logic 55.6% -> 77.1%).
+
 ### Changed
 - **Game Center dashboard/leaderboards now use `GKAccessPoint.trigger`** —
   the iOS 26 replacement for the deprecated `GKGameCenterViewController` +
