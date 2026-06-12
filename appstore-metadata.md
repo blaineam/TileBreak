@@ -39,12 +39,10 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. The Mahjong solitaire where every board is provably solvable — seven layouts, procedural music per theme, zero ads. Pure puzzle.
 
 ## whats_new
-Tile Break, any size you like.
-
-• Freely resizable on iPadOS — Split View, Stage Manager, and windowing
-• The home screen and tutorial adapt to small windows instead of clipping
-• Face sets render in full color with theme-aware outlines
-• The Settings face-set preview now matches the in-game board exactly
+• New Game Center challenge: Beat My Score — challenge friends right from your best games
+• Modernized Game Center experience (faster dashboard and leaderboards)
+• Fresh leaderboard artwork
+• Under-the-hood cleanup for smoother play
 
 
 ## marketing_url
