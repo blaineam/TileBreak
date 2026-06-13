@@ -15,6 +15,8 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEVELOPMENT_TEAM: 8ZVSPZYSVF
     CODE_SIGN_STYLE: Automatic
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
 targets:
 
   Tilebreak:
@@ -24,6 +26,9 @@ targets:
       - path: Tilebreak
         excludes:
           - "Resources/Info.plist"
+          # Stale Finder-duplicate left on disk (untracked); it redeclares
+          # TitleHero and breaks the build. Keep it off the source glob.
+          - "UI/Home/TitleHero 2.swift"
       - path: Tilebreak/Resources/Assets.xcassets
     resources:
       - path: Tilebreak/Resources/Assets.xcassets
