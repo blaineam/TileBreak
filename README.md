@@ -16,14 +16,16 @@ A polished modern Mahjong solitaire for iPhone and iPad. Tap two matching free t
 
 A clean, ad-free, offline Mahjong solitaire that respects your time and your battery. Every board is **provably solvable** (generated via reverse-removal, not random shuffle), so the only thing between you and a clear is reading the stack.
 
-- **7 layouts** — Garden, Pyramid, Turtle, Cross, Diamond, Tower, Bricks
+- **2 modes** — Classic (the full 144-tile board) and **Arcade** (48-72 tiles on a tighter grid, so tiles render much larger). Scores, bests and achievements are tracked separately per mode
+- **11 layouts** — Classic: Garden, Pyramid, Turtle, Cross, Diamond, Tower, Bricks. Arcade: Blossom, Lantern, Kite, Bridge
 - **6 themes** — Ivory, Jade, Midnight, Cherry, Lantern, Cyber. Each ships with its own non-repetitive procedural soundtrack
 - **4 face sets** — Classic Mahjong (procedural, not Unicode), Icons (SF Symbols), Garden (nature), Animals (full-color emoji). The SF Symbol sets render in full multicolor with a theme-aware contour so glyphs stay legible on every tile face
 - **2 rule variants** — American (any flower matches any flower, any season any season) and Strict (exact identity only, with flowers/seasons removed from the pool to keep boards solvable)
 - **Time + combo scoring** — fast clears multiply your score, missed taps break the streak
 - **Tools** — Hint, Undo, Shuffle; each costs score so they're a real trade-off
 - **Game Center** — three global leaderboards (best score, best time, best combo) and native challenges to friends
-- **Personal-best comparison** — the end screen shows your record next to each stat and highlights a new best
+- **Personal-best comparison** — the end screen shows your record next to each stat, *when* you set it, and highlights a new best
+- **19 achievements** — speed, precision, combo, exploration and persistence goals, with a gallery showing what's still locked. Tracked locally, works offline
 
 ## Built with
 

@@ -2,6 +2,55 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [Unreleased]
+
+Variety pass: a new mode, achievements, and a timer correctness fix.
+
+### Added
+- **Arcade mode** — four layouts at 48-72 tiles (Blossom 72, Lantern 60,
+  Kite 52, Bridge 48) on grids no wider than 6 columns, so tiles render
+  considerably larger than Classic's 144. Selectable from the home screen
+  or Settings. Scores, bests and achievements are tracked separately per
+  mode, and each mode remembers its own layout choice.
+- **Tile count is now a layout parameter.** `Layout` carries `tileCount`
+  and `mode`, and `SolvableGenerator` deals to whatever a layout declares
+  instead of requiring exactly 144. A new board is now a handful of
+  numbers via the new `LayoutCatalog.stack(_:)` builder.
+- **Achievements** — 19 local achievements across speed, precision,
+  combos, exploration, score and persistence, with a gallery showing
+  locked goals and unlock dates. Local only; see `docs/ACHIEVEMENTS.md`
+  for why, and what wiring them to Game Center would involve.
+- **Previous-best dates on the game-over screen** — stat rows now read
+  "best 12,340 · Jun 3, 2026", and "new best · was 12,340 (Jun 3, 2026)"
+  when beaten.
+- **`docs/VARIETY.md`** — proposals for further replayability (daily
+  seeded challenges, rotating modifiers, unlockable sets, procedural
+  layouts, progression), each with an effort estimate and a
+  recommendation. A menu, not a commitment.
+
+### Fixed
+- **The game clock no longer counts time spent away from the game.**
+  Backgrounding a game at 0:04 and returning a minute later showed 1:04
+  with the Paused overlay up the whole time. Two causes: `isPaused`'s
+  `didSet` re-stamped the pause start on every assignment (and iOS
+  delivers `.inactive` on the way *into* the foreground as well as out
+  of it, so returning banked the whole background interval as play
+  time), and elapsed time was derived from a single start date so any
+  unobserved wall-clock gap leaked in. Elapsed is now an explicit
+  accumulated model with idempotent transitions, and pausing is driven
+  by `willResignActiveNotification` rather than `scenePhase` alone —
+  `scenePhase` can arrive up to ~30s late, and never fires at all on a
+  background launch. Navigating away now stops the clock too.
+- **The speed bonus is no longer eroded by paused time** — match timing
+  is measured in elapsed game time rather than wall clock.
+
+### Changed
+- The game-over screen's best-comparison now comes from the local
+  high-score ledger rather than Game Center. Game Center's leaderboard
+  fetch returns a score with no date, so it cannot answer "when"; local
+  records have carried a date since the initial commit and work offline.
+  Game Center submission, leaderboards and challenges are unchanged.
+
 ## [1.2.0] — Unreleased
 
 OS 26 adoption pass.
