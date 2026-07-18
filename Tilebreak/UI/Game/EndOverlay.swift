@@ -15,6 +15,8 @@ struct EndOverlay: View {
     @Bindable var game: GameState
     let newHighScoreRank: Int?
     let previousBests: PreviousBests?
+    /// Unlocked by the game that just finished, if any.
+    let newAchievements: [Achievement]
     let onPlayAgain: () -> Void
     let onHome: () -> Void
 
@@ -69,6 +71,10 @@ struct EndOverlay: View {
                 }
                 .padding(.vertical, 6)
 
+                if !newAchievements.isEmpty {
+                    UnlockedBanner(achievements: newAchievements)
+                }
+
                 BigButton(title: "Play again",
                           systemImage: "arrow.clockwise.circle.fill",
                           prominent: true, action: onPlayAgain)
@@ -104,6 +110,44 @@ struct EndOverlay: View {
     private func formatted(_ t: TimeInterval) -> String {
         let s = Int(t.rounded())
         return String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+/// Announces achievements unlocked by the game just finished.
+private struct UnlockedBanner: View {
+    let achievements: [Achievement]
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(achievements.count == 1 ? "Achievement unlocked" : "Achievements unlocked")
+                .font(.system(size: 11, weight: .bold, design: .rounded))
+                .tracking(0.8)
+                .foregroundStyle(.white.opacity(0.55))
+            ForEach(achievements) { achievement in
+                HStack(spacing: 8) {
+                    Image(systemName: achievement.systemImage)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(.yellow)
+                    Text(achievement.title)
+                        .font(.system(size: 14, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                    Spacer(minLength: 0)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Achievement unlocked: \(achievement.title)")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(.yellow.opacity(0.12))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(.yellow.opacity(0.35), lineWidth: 1)
+                )
+        )
     }
 }
 

@@ -118,6 +118,9 @@ struct HomeView: View {
                         onNavigate(.highScores)
                     }
                 }
+                CompactButton(title: "Goals", systemImage: "rosette") {
+                    onNavigate(.achievements)
+                }
                 CompactButton(title: "How to", systemImage: "questionmark.circle.fill") {
                     onNavigate(.tutorial(thenStartGame: false))
                 }

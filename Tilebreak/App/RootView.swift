@@ -42,6 +42,8 @@ struct RootView: View {
                     }
                 case .highScores:
                     HighScoresView()
+                case .achievements:
+                    AchievementsView()
                 }
             }
         }
@@ -74,6 +76,8 @@ struct RootView: View {
             path = NavigationPath([HomeDestination.settings])
         case "scores":
             path = NavigationPath([HomeDestination.highScores])
+        case "achievements":
+            path = NavigationPath([HomeDestination.achievements])
         case "tutorial":
             path = NavigationPath([HomeDestination.tutorial(thenStartGame: false)])
         default:
@@ -102,4 +106,5 @@ enum HomeDestination: Hashable {
     case settings
     case tutorial(thenStartGame: Bool)
     case highScores
+    case achievements
 }

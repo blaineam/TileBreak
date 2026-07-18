@@ -12,6 +12,11 @@ struct GameView: View {
     @State private var newHighScoreRank: Int?
     /// Local personal bests as they stood *before* this game was recorded.
     @State private var previousBests: EndOverlay.PreviousBests?
+    /// Achievements unlocked by the game that just finished.
+    @State private var newAchievements: [Achievement] = []
+    /// Guards against recording the same finished game twice — both the
+    /// win and the deadlock-confirm paths can reach the end screen.
+    @State private var didRecordResult: Bool = false
     /// When true we show the deadlock overlay offering a shuffle rescue
     /// instead of ending the game outright. Cleared on shuffle accept.
     @State private var showDeadlockPrompt: Bool = false
@@ -78,6 +83,7 @@ struct GameView: View {
                     game: game,
                     newHighScoreRank: newHighScoreRank,
                     previousBests: previousBests,
+                    newAchievements: newAchievements,
                     onPlayAgain: { restart() },
                     onHome: { onQuit() }
                 )
@@ -87,6 +93,10 @@ struct GameView: View {
                     onEndGame: {
                         didConfirmGameOver = true
                         showDeadlockPrompt = false
+                        // A board that ended in a dead end still counts
+                        // toward games played and breaks tool-free runs.
+                        recordAchievements()
+                        PersistenceStore.clearSavedGame()
                     }
                 )
             }
@@ -155,6 +165,7 @@ struct GameView: View {
                 }
                 scene.inputEnabled = false
                 recordHighScore()
+                recordAchievements()
                 PersistenceStore.clearSavedGame()
             }
         }
@@ -264,6 +275,8 @@ struct GameView: View {
         winConfettiPlayed = false
         newHighScoreRank = nil
         previousBests = nil
+        newAchievements = []
+        didRecordResult = false
         showDeadlockPrompt = false
         didConfirmGameOver = false
         PersistenceStore.clearSavedGame()
@@ -318,6 +331,17 @@ struct GameView: View {
             timeSeconds: game.elapsed,
             bestCombo: max(1, game.bestCombo)
         )
+    }
+
+    /// Folds the finished game into the achievement record. Called for
+    /// wins *and* dead ends, since streak and games-played counters
+    /// should reflect boards that didn't go the player's way too.
+    private func recordAchievements() {
+        guard !didRecordResult else { return }
+        didRecordResult = true
+        var progress = PersistenceStore.loadAchievements()
+        newAchievements = progress.record(game.result())
+        PersistenceStore.saveAchievements(progress)
     }
 }
 
