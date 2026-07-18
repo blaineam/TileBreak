@@ -80,7 +80,7 @@ private struct ScoreRow: View {
                 .foregroundStyle(.white.opacity(0.6))
             }
             Spacer()
-            Text(entry.date.formatted(date: .abbreviated, time: .omitted))
+            Text(entry.formattedDate ?? "—")
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(.white.opacity(0.4))
         }

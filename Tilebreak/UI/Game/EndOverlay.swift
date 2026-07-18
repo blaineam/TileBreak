@@ -1,14 +1,22 @@
 import SwiftUI
 
 struct EndOverlay: View {
+    /// The player's local personal bests as they stood *before* this
+    /// game. Local rather than Game Center because these records carry
+    /// the date the best was set, which is what lets the end screen say
+    /// *when* a record was set and not just what it was. They also work
+    /// offline and for players who never sign in to Game Center.
+    struct PreviousBests: Equatable {
+        var score: HighScoreEntry?
+        var time: HighScoreEntry?
+        var combo: HighScoreEntry?
+    }
+
     @Bindable var game: GameState
     let newHighScoreRank: Int?
+    let previousBests: PreviousBests?
     let onPlayAgain: () -> Void
     let onHome: () -> Void
-
-    /// Personal bests pulled from Game Center after the view appears.
-    /// Nil while loading or when GC isn't authenticated.
-    @State private var bests: GameCenterService.PlayerBests?
 
     var isWin: Bool { game.didWin }
 
@@ -31,25 +39,31 @@ struct EndOverlay: View {
                 VStack(spacing: 8) {
                     StatRow(label: "Score",
                             value: "\(game.score)",
-                            best: bests?.bestScore.map { "\($0)" },
-                            beatBest: bests?.bestScore.map { game.score > $0 } ?? false)
+                            best: previousBests?.score.map { "\($0.score)" },
+                            bestSetOn: previousBests?.score?.whenDescription,
+                            beatBest: previousBests?.score.map { game.score > $0.score } ?? false)
                     StatRow(label: "Time",
                             value: formatted(game.elapsed),
-                            best: bests?.bestTimeSeconds.map { formatted($0) },
-                            beatBest: isWin
-                                && (bests?.bestTimeSeconds.map { game.elapsed < $0 } ?? false))
+                            best: previousBests?.time.map { formatted($0.elapsedSeconds) },
+                            bestSetOn: previousBests?.time?.whenDescription,
+                            beatBest: isWin && (previousBests?.time.map {
+                                game.elapsed < $0.elapsedSeconds
+                            } ?? false))
                     StatRow(label: "Best combo",
                             value: "x\(max(1, game.bestCombo))",
-                            best: bests?.bestCombo.map { "x\($0)" },
-                            beatBest: bests?.bestCombo.map { game.bestCombo > $0 } ?? false)
+                            best: previousBests?.combo.map { "x\($0.bestCombo)" },
+                            bestSetOn: previousBests?.combo?.whenDescription,
+                            beatBest: previousBests?.combo.map {
+                                game.bestCombo > $0.bestCombo
+                            } ?? false)
                     StatRow(label: "Matches",
                             value: "\(game.matches) of \(game.matches + game.remainingTiles / 2)",
-                            best: nil, beatBest: false)
+                            best: nil, bestSetOn: nil, beatBest: false)
                     if game.undosUsed + game.hintsUsed + game.shufflesUsed > 0 {
                         StatRow(
                             label: "Tools used",
                             value: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S",
-                            best: nil, beatBest: false
+                            best: nil, bestSetOn: nil, beatBest: false
                         )
                     }
                 }
@@ -85,10 +99,6 @@ struct EndOverlay: View {
             .padding(.horizontal, 32)
         }
         .transition(.opacity.combined(with: .scale(scale: 0.95)))
-        .task {
-            // Async fetch — the StatRow handles the nil-while-loading case.
-            bests = await GameCenterService.shared.loadPlayerBests()
-        }
     }
 
     private func formatted(_ t: TimeInterval) -> String {
@@ -118,12 +128,24 @@ private struct HighScoreBadge: View {
 private struct StatRow: View {
     let label: String
     let value: String
-    /// Game Center personal best for this stat, formatted. Nil hides
-    /// the comparison (loading, unauthenticated, or stat has no best).
+    /// Personal best for this stat, formatted. Nil hides the comparison
+    /// (no previous record for this stat yet).
     let best: String?
+    /// When that best was set — a locale-formatted date, or "previously"
+    /// for a record with no stored date. Never a fabricated date.
+    let bestSetOn: String?
     /// True when the current game beat the player's personal best —
     /// the row gets a gold tint so a new record is unmistakable.
     let beatBest: Bool
+
+    /// "best 12,340 · Jun 3, 2026" / "new best · was 12,340 (Jun 3, 2026)"
+    private var comparisonText: String? {
+        guard let best else { return nil }
+        let when = bestSetOn.map { " (\($0))" } ?? ""
+        if beatBest { return "new best · was \(best)\(when)" }
+        let suffix = bestSetOn.map { " · \($0)" } ?? ""
+        return "best \(best)\(suffix)"
+    }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
@@ -137,11 +159,11 @@ private struct StatRow: View {
                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                     .foregroundStyle(beatBest ? Color.yellow : .white)
                     .monospacedDigit()
-                if let best {
-                    Text(beatBest ? "new best · was \(best)" : "best \(best)")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                if let comparisonText {
+                    Text(comparisonText)
+                        .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .foregroundStyle(beatBest ? Color.yellow.opacity(0.95) : .white.opacity(0.78))
-                        .monospacedDigit()
+                        .multilineTextAlignment(.trailing)
                 }
             }
         }

@@ -10,6 +10,8 @@ struct GameView: View {
     @State private var showTutorial: Bool = false
     @State private var winConfettiPlayed: Bool = false
     @State private var newHighScoreRank: Int?
+    /// Local personal bests as they stood *before* this game was recorded.
+    @State private var previousBests: EndOverlay.PreviousBests?
     /// When true we show the deadlock overlay offering a shuffle rescue
     /// instead of ending the game outright. Cleared on shuffle accept.
     @State private var showDeadlockPrompt: Bool = false
@@ -75,6 +77,7 @@ struct GameView: View {
                 EndOverlay(
                     game: game,
                     newHighScoreRank: newHighScoreRank,
+                    previousBests: previousBests,
                     onPlayAgain: { restart() },
                     onHome: { onQuit() }
                 )
@@ -293,6 +296,14 @@ struct GameView: View {
             matches: game.matches
         )
         var list = PersistenceStore.loadHighScores()
+        // Capture the standing bests *before* inserting this game, so the
+        // end screen reports the record this game was measured against
+        // rather than comparing the new score with itself.
+        previousBests = EndOverlay.PreviousBests(
+            score: list.bestEntry(for: game.layoutId),
+            time: list.bestTimeEntry(for: game.layoutId),
+            combo: list.bestComboEntry(for: game.layoutId)
+        )
         newHighScoreRank = list.insert(entry)
         PersistenceStore.saveHighScores(list)
         // Mirror to Game Center if the player is signed in.
