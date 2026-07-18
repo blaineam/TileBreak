@@ -2,21 +2,39 @@ import SwiftUI
 
 struct HighScoresView: View {
     @State private var scores: HighScoreList = PersistenceStore.loadHighScores()
-    @State private var selectedLayout: Layout.ID = GameSettings.shared.layoutId
+    @State private var selectedMode: GameMode = GameSettings.shared.mode
+    @State private var selectedLayout: Layout.ID = GameSettings.shared.activeLayoutId
     @Bindable private var settings = GameSettings.shared
 
     var body: some View {
         ZStack {
             settings.theme.backgroundGradient.ignoresSafeArea()
             VStack(spacing: 0) {
+                // Modes are ranked separately — a 48-tile Arcade clear
+                // and a 144-tile Classic clear aren't comparable.
+                Picker("Mode", selection: $selectedMode) {
+                    ForEach(GameMode.allCases, id: \.self) { mode in
+                        Text(mode.displayName).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .onChange(of: selectedMode) { _, newMode in
+                    // Keep the layout picker inside the selected mode.
+                    if LayoutCatalog.mode(for: selectedLayout) != newMode {
+                        selectedLayout = newMode.layouts.first?.id ?? .garden
+                    }
+                }
+
                 Picker("Layout", selection: $selectedLayout) {
-                    ForEach(LayoutCatalog.concrete, id: \.id) { layout in
+                    ForEach(selectedMode.layouts, id: \.id) { layout in
                         Text(layout.displayName).tag(layout.id)
                     }
                 }
                 .pickerStyle(.menu)
                 .padding(.horizontal, 16)
-                .padding(.top, 12)
+                .padding(.top, 4)
 
                 let entries = scores.entries(for: selectedLayout)
 
@@ -50,6 +68,15 @@ struct HighScoresView: View {
         }
         .navigationTitle("High scores")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            // The player's active choice may be a `.random` selector,
+            // which has no score table of its own — land on a concrete
+            // layout of the same mode instead of an empty selection.
+            if LayoutCatalog.mode(for: selectedLayout) != selectedMode
+                || selectedLayout == selectedMode.randomLayoutId {
+                selectedLayout = selectedMode.layouts.first?.id ?? .garden
+            }
+        }
     }
 }
 

@@ -8,6 +8,11 @@ final class GameState {
     private(set) var board: Board
     let layoutName: String
     let layoutId: Layout.ID
+    /// Which mode this game belongs to. Drives which score table and
+    /// achievement counters the result lands in.
+    let mode: GameMode
+    /// Tiles this board started with — not assumed to be 144.
+    let startingTileCount: Int
 
     /// Currently selected tile id, if any.
     private(set) var selectedTileId: Int?
@@ -112,6 +117,8 @@ final class GameState {
         self.board = SolvableGenerator.makeBoard(layout: layout, rules: rules)
         self.layoutName = layout.displayName
         self.layoutId = layout.id
+        self.mode = layout.mode
+        self.startingTileCount = layout.tileCount
         self.rules = rules
         self.clock = clock
         let start = clock()

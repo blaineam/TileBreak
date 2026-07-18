@@ -7,6 +7,10 @@ struct HighScoreEntry: Codable, Sendable, Hashable, Identifiable {
     let elapsedSeconds: Double
     let bestCombo: Int
     let matches: Int
+    /// Which mode produced this score. Legacy records decode as
+    /// `.classic`, which is correct — Arcade did not exist when they
+    /// were written.
+    let mode: GameMode
     /// When this score was set.
     ///
     /// Optional purely for decode resilience. Every entry this app has
@@ -19,13 +23,15 @@ struct HighScoreEntry: Codable, Sendable, Hashable, Identifiable {
     let date: Date?
 
     init(id: UUID = UUID(), layoutId: Layout.ID, score: Int,
-         elapsedSeconds: Double, bestCombo: Int, matches: Int, date: Date? = Date()) {
+         elapsedSeconds: Double, bestCombo: Int, matches: Int,
+         mode: GameMode? = nil, date: Date? = Date()) {
         self.id = id
         self.layoutId = layoutId
         self.score = score
         self.elapsedSeconds = elapsedSeconds
         self.bestCombo = bestCombo
         self.matches = matches
+        self.mode = mode ?? LayoutCatalog.mode(for: layoutId)
         self.date = date
     }
 
@@ -38,6 +44,11 @@ struct HighScoreEntry: Codable, Sendable, Hashable, Identifiable {
         bestCombo = try c.decode(Int.self, forKey: .bestCombo)
         matches = try c.decode(Int.self, forKey: .matches)
         date = try c.decodeIfPresent(Date.self, forKey: .date)
+        // Records written before Arcade existed carry no mode; infer it
+        // from the layout, which is unambiguous because layout IDs are
+        // unique across modes.
+        mode = try c.decodeIfPresent(GameMode.self, forKey: .mode)
+            ?? LayoutCatalog.mode(for: layoutId)
     }
 
     /// Locale-aware, e.g. "3 Jun 2026" / "Jun 3, 2026". Nil when the
@@ -81,6 +92,31 @@ struct HighScoreList: Codable, Sendable {
     /// Highest combo reached on a layout.
     func bestComboEntry(for layout: Layout.ID) -> HighScoreEntry? {
         entries(for: layout).max { $0.bestCombo < $1.bestCombo }
+    }
+
+    // MARK: - Per-mode
+
+    /// Every entry recorded in a mode, best score first. Modes are kept
+    /// apart so a 48-tile Arcade clear never outranks a 144-tile Classic
+    /// one in the same table.
+    func entries(for mode: GameMode) -> [HighScoreEntry] {
+        mode.layouts
+            .flatMap { entries(for: $0.id) }
+            .sorted { $0.score > $1.score }
+    }
+
+    func bestEntry(for mode: GameMode) -> HighScoreEntry? {
+        entries(for: mode).first
+    }
+
+    /// Total completed games in a mode.
+    func gamesPlayed(in mode: GameMode) -> Int {
+        entries(for: mode).count
+    }
+
+    /// Distinct layouts of a mode the player has cleared at least once.
+    func layoutsCleared(in mode: GameMode) -> Set<Layout.ID> {
+        Set(mode.layouts.map(\.id).filter { !entries(for: $0).isEmpty })
     }
 
     /// Inserts an entry, keeping only the top ``maxPerLayout`` per layout.

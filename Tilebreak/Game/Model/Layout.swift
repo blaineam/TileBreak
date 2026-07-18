@@ -6,24 +6,40 @@ import Foundation
 /// Grid units: each tile occupies a 2x2 block. A ``Position`` names the
 /// upper-left grid cell of the tile. ``z`` is the stacking layer (0 = bottom).
 struct Layout: Sendable, Identifiable, Hashable {
-    /// Concrete layout identifiers + a meta `random` selector that picks
-    /// one of the concrete layouts each game.
+    /// Concrete layout identifiers + per-mode `random` selectors that
+    /// pick one of that mode's concrete layouts each game.
     enum ID: String, Sendable, Hashable, CaseIterable, Codable {
         case random
         case garden, pyramid, turtle, cross, diamond, tower, bricks
+        // Arcade — reduced tile counts, smaller grids, bigger tiles.
+        case arcadeRandom
+        case blossom, lantern, bridge, kite
     }
 
     let id: ID
     let displayName: String
     let positions: [Position]
+    /// Which mode offers this layout.
+    let mode: GameMode
 
-    init(id: ID, displayName: String, positions: [Position]) {
+    /// How many tiles this layout holds. Nothing in the game assumes
+    /// 144: the tile pool is dealt to fit whatever a layout declares.
+    var tileCount: Int { positions.count }
+
+    init(id: ID, displayName: String, mode: GameMode = .classic, positions: [Position]) {
         precondition(positions.count.isMultiple(of: 2),
                      "Layout must have an even number of positions (got \(positions.count))")
+        precondition(positions.count <= Layout.maxTileCount,
+                     "Layout needs \(positions.count) tiles but the pool caps at \(Layout.maxTileCount)")
         self.id = id
         self.displayName = displayName
+        self.mode = mode
         self.positions = positions
     }
+
+    /// Upper bound on tiles a layout may declare — the size of the
+    /// smallest tile pool (`TileSet.strict`/`.standard`, both 144).
+    static let maxTileCount = 144
 
     /// Grid bounds used by the renderer to size the board.
     var bounds: (xRange: ClosedRange<Int>, yRange: ClosedRange<Int>, zMax: Int) {
@@ -39,6 +55,62 @@ struct Layout: Sendable, Identifiable, Hashable {
 }
 
 enum LayoutCatalog {
+
+    // MARK: - Building blocks
+    //
+    // Most layouts are a stack of rectangular layers, so that pattern is
+    // factored out here. Adding a layout is then a handful of numbers
+    // rather than a fresh set of nested loops — which is the whole point
+    // of making tile count a parameter instead of a constant.
+
+    /// One rectangular layer of a stacked layout.
+    /// `xOff`/`yOff` are in grid units; offsetting by an odd number
+    /// brick-stacks the layer onto the seams of the one below.
+    struct Layer: Sendable {
+        let cols: Int
+        let rows: Int
+        let xOff: Int
+        let yOff: Int
+
+        init(_ cols: Int, _ rows: Int, x xOff: Int = 0, y yOff: Int = 0) {
+            self.cols = cols
+            self.rows = rows
+            self.xOff = xOff
+            self.yOff = yOff
+        }
+
+        var tileCount: Int { cols * rows }
+    }
+
+    /// Expands stacked rectangular layers into positions, z ascending.
+    static func stack(_ layers: [Layer]) -> [Position] {
+        var positions: [Position] = []
+        positions.reserveCapacity(layers.reduce(0) { $0 + $1.tileCount })
+        for (z, layer) in layers.enumerated() {
+            for r in 0..<layer.rows {
+                for c in 0..<layer.cols {
+                    positions.append(Position(
+                        x: layer.xOff + c * 2,
+                        y: layer.yOff + r * 2,
+                        z: z
+                    ))
+                }
+            }
+        }
+        return positions
+    }
+
+    /// A diamond (rotated square) of tiles centred on `centerX`/`centerY`.
+    static func diamondLayer(radius: Int, z: Int, centerX: Int, centerY: Int) -> [Position] {
+        var result: [Position] = []
+        for dy in -radius...radius {
+            let span = radius - abs(dy)
+            for dx in -span...span {
+                result.append(Position(x: (centerX + dx) * 2, y: (centerY + dy) * 2, z: z))
+            }
+        }
+        return result
+    }
 
     // MARK: - Existing portrait layouts
 
@@ -300,16 +372,110 @@ enum LayoutCatalog {
         return Layout(id: .tower, displayName: "Tower", positions: positions)
     }()
 
-    /// All concrete layouts (excludes the `random` selector).
-    static let concrete: [Layout] = [garden, pyramid, turtle, cross, diamond, tower, bricks]
+    // MARK: - Arcade layouts
+    //
+    // Fewer tiles on a tighter grid. BoardScene sizes tiles to fit the
+    // layout's grid bounds, so shrinking the footprint is what makes the
+    // tiles render larger — the reduced count follows from the smaller
+    // grid rather than being imposed separately.
+    //
+    // Each is ≤ 6 columns and ≤ 7 rows, against Classic's 7×8 base.
 
-    /// Resolves a possibly-`.random` ID into a concrete layout.
-    /// `.random` picks one of the concrete layouts each call, so calling
-    /// this at game start gives the player variety.
+    /// 72 tiles — a compact stacked block, the arcade counterpart to Garden.
+    /// - Z 0: 6 × 6 = 36
+    /// - Z 1: 5 × 4 = 20 (bricked onto the seams below)
+    /// - Z 2: 4 × 4 = 16
+    static let blossom = Layout(
+        id: .blossom, displayName: "Blossom", mode: .arcade,
+        positions: stack([
+            Layer(6, 6),
+            Layer(5, 4, x: 1, y: 2),
+            Layer(4, 4, x: 2, y: 2)
+        ])
+    )
+
+    /// 60 tiles — tall and narrow with a two-column crown.
+    /// - Z 0: 6 × 6 = 36
+    /// - Z 1: 4 × 4 = 16
+    /// - Z 2: 2 × 4 =  8
+    static let lantern = Layout(
+        id: .lantern, displayName: "Lantern", mode: .arcade,
+        positions: stack([
+            Layer(6, 6),
+            Layer(4, 4, x: 2, y: 2),
+            Layer(2, 4, x: 4, y: 2)
+        ])
+    )
+
+    /// 48 tiles — wide and shallow, the quickest board in the game.
+    /// - Z 0: 6 × 4 = 24
+    /// - Z 1: 5 × 2 = 10 (bricked)
+    /// - Z 2: 4 × 2 =  8
+    /// - Z 3: 3 × 2 =  6 (bricked)
+    static let bridge = Layout(
+        id: .bridge, displayName: "Bridge", mode: .arcade,
+        positions: stack([
+            Layer(6, 4),
+            Layer(5, 2, x: 1, y: 2),
+            Layer(4, 2, x: 2, y: 2),
+            Layer(3, 2, x: 3, y: 2)
+        ])
+    )
+
+    /// 52 tiles — a chamfered block, so the silhouette reads differently
+    /// from the squared-off arcade boards without growing the footprint.
+    ///
+    /// A true concentric diamond was the obvious choice here, but a
+    /// diamond of radius r spans 2r+1 columns, so any diamond big enough
+    /// to hold a reasonable base is wider than the narrowest Classic
+    /// board — which would render *smaller* tiles than Classic and
+    /// defeat the whole point of Arcade. Cutting the corners off a 6×6
+    /// block gets the tapered look inside a 6-column budget.
+    /// - Z 0: 6 × 6 less 4 corners = 32
+    /// - Z 1: 4 × 4 = 16
+    /// - Z 2: 2 × 2 =  4
+    static let kite: Layout = {
+        var positions: [Position] = []
+        let corners: Set<[Int]> = [[0, 0], [5, 0], [0, 5], [5, 5]]
+        for r in 0..<6 {
+            for c in 0..<6 where !corners.contains([c, r]) {
+                positions.append(Position(x: c * 2, y: r * 2, z: 0))
+            }
+        }
+        positions += stack([Layer(4, 4, x: 2, y: 2)]).map {
+            Position(x: $0.x, y: $0.y, z: 1)
+        }
+        positions += stack([Layer(2, 2, x: 4, y: 4)]).map {
+            Position(x: $0.x, y: $0.y, z: 2)
+        }
+        return Layout(id: .kite, displayName: "Kite", mode: .arcade, positions: positions)
+    }()
+
+    // MARK: - Catalog
+
+    /// Classic (144-tile) layouts, excluding the `.random` selector.
+    static let classicLayouts: [Layout] = [
+        garden, pyramid, turtle, cross, diamond, tower, bricks
+    ]
+
+    /// Arcade (reduced-count) layouts, excluding `.arcadeRandom`.
+    static let arcadeLayouts: [Layout] = [blossom, lantern, bridge, kite]
+
+    /// Every concrete layout across all modes.
+    static let allLayouts: [Layout] = classicLayouts + arcadeLayouts
+
+    /// Back-compat alias — `concrete` historically meant "the playable
+    /// classic layouts", which is still what callers iterating the
+    /// Classic picker want.
+    static let concrete: [Layout] = classicLayouts
+
+    /// Resolves a possibly-random ID into a concrete layout. Each mode's
+    /// random selector only ever picks from that mode's own layouts, so
+    /// Arcade can't hand back a 144-tile board.
     static func layout(for id: Layout.ID) -> Layout {
         switch id {
-        case .random:
-            return concrete.randomElement() ?? garden
+        case .random:       return classicLayouts.randomElement() ?? garden
+        case .arcadeRandom: return arcadeLayouts.randomElement() ?? blossom
         case .garden:  return garden
         case .pyramid: return pyramid
         case .turtle:  return turtle
@@ -317,27 +483,47 @@ enum LayoutCatalog {
         case .diamond: return diamond
         case .tower:   return tower
         case .bricks:  return bricks
+        case .blossom: return blossom
+        case .lantern: return lantern
+        case .bridge:  return bridge
+        case .kite:    return kite
         }
     }
 
-    /// All layouts as they appear in the Settings picker.
+    /// Which mode an ID belongs to.
+    static func mode(for id: Layout.ID) -> GameMode {
+        switch id {
+        case .random, .garden, .pyramid, .turtle, .cross, .diamond, .tower, .bricks:
+            return .classic
+        case .arcadeRandom, .blossom, .lantern, .bridge, .kite:
+            return .arcade
+        }
+    }
+
+    /// All layouts as they appear in the Classic settings picker.
     /// Random comes first so it's the prominent option.
-    static let pickerOrder: [Layout.ID] = [
-        .random, .garden, .pyramid, .turtle, .cross, .diamond, .tower, .bricks
-    ]
+    static let pickerOrder: [Layout.ID] = GameMode.classic.pickerOrder
 
     /// Display name for an ID without resolving (so `.random` reads as
     /// "Random" instead of whichever concrete layout was picked).
     static func displayName(for id: Layout.ID) -> String {
         switch id {
-        case .random:  return "Random"
-        case .garden:  return "Garden"
-        case .pyramid: return "Pyramid"
-        case .turtle:  return "Turtle"
-        case .cross:   return "Cross"
-        case .diamond: return "Diamond"
-        case .tower:   return "Tower"
-        case .bricks:  return "Bricks"
+        case .random, .arcadeRandom: return "Random"
+        default: return layout(for: id).displayName
+        }
+    }
+
+    /// Tile count for an ID. Random reports its mode's range rather than
+    /// resolving, since resolving would pick a board at random.
+    static func tileCountDescription(for id: Layout.ID) -> String {
+        switch id {
+        case .random, .arcadeRandom:
+            let counts = mode(for: id).layouts.map(\.tileCount)
+            let low = counts.min() ?? 0
+            let high = counts.max() ?? 0
+            return low == high ? "\(low) tiles" : "\(low)–\(high) tiles"
+        default:
+            return "\(layout(for: id).tileCount) tiles"
         }
     }
 }

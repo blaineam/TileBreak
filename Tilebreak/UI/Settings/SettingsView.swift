@@ -12,16 +12,35 @@ struct SettingsView: View {
         ZStack {
             settings.theme.backgroundGradient.ignoresSafeArea()
             Form {
+                Section("Mode") {
+                    Picker(selection: $settings.mode) {
+                        ForEach(GameMode.allCases, id: \.self) { mode in
+                            Text(mode.displayName).tag(mode)
+                        }
+                    } label: {
+                        Text("Mode")
+                    }
+                    .pickerStyle(.segmented)
+                    Text(settings.mode.subtitle)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section("Layout") {
-                    Picker(selection: $settings.layoutId) {
-                        ForEach(LayoutCatalog.pickerOrder, id: \.self) { id in
+                    // Each mode keeps its own board choice, so this picker
+                    // shows only the layouts belonging to the active mode.
+                    Picker(selection: $settings.activeLayoutId) {
+                        ForEach(settings.mode.pickerOrder, id: \.self) { id in
                             Text(LayoutCatalog.displayName(for: id)).tag(id)
                         }
                     } label: {
                         Text("Board shape")
                     }
                     .pickerStyle(.menu)
-                    if settings.layoutId == .random {
+                    Text(LayoutCatalog.tileCountDescription(for: settings.activeLayoutId))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if settings.activeLayoutId == settings.mode.randomLayoutId {
                         Text("A new shape is chosen each game.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)

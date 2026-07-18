@@ -183,8 +183,13 @@ struct GameView: View {
         .onChange(of: settings.faceSetId) { _, _ in
             scene.populate(with: game.board, theme: settings.theme, faceSet: settings.faceSet)
         }
-        .onChange(of: settings.layoutId) { _, _ in
+        .onChange(of: settings.activeLayoutId) { _, _ in
             // Layout change is a fresh game by definition — applies live.
+            restart()
+        }
+        .onChange(of: settings.mode) { _, _ in
+            // Switching mode changes the board size; same deal as a
+            // layout change.
             restart()
         }
         .onChange(of: settings.musicEnabled) { _, enabled in
@@ -258,6 +263,7 @@ struct GameView: View {
         scene.inputEnabled = true
         winConfettiPlayed = false
         newHighScoreRank = nil
+        previousBests = nil
         showDeadlockPrompt = false
         didConfirmGameOver = false
         PersistenceStore.clearSavedGame()

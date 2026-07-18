@@ -17,6 +17,8 @@ final class GameSettings {
         static let sfx = "tilebreak.sfx"
         static let theme = "tilebreak.theme"
         static let layout = "tilebreak.layout"
+        static let arcadeLayout = "tilebreak.arcadeLayout"
+        static let mode = "tilebreak.mode"
         static let faceSet = "tilebreak.faceSet"
     }
 
@@ -51,10 +53,33 @@ final class GameSettings {
     }
     var theme: Theme { ThemeCatalog.theme(for: themeId) }
 
+    /// Which mode the player is currently in. Each mode remembers its own
+    /// layout choice, so switching to Arcade and back doesn't clobber the
+    /// Classic board the player had selected.
+    var mode: GameMode {
+        didSet { defaults.set(mode.rawValue, forKey: Key.mode) }
+    }
+
+    /// Classic's selected layout.
     var layoutId: Layout.ID {
         didSet { defaults.set(layoutId.rawValue, forKey: Key.layout) }
     }
-    var layout: Layout { LayoutCatalog.layout(for: layoutId) }
+
+    /// Arcade's selected layout.
+    var arcadeLayoutId: Layout.ID {
+        didSet { defaults.set(arcadeLayoutId.rawValue, forKey: Key.arcadeLayout) }
+    }
+
+    /// The layout ID for the active mode.
+    var activeLayoutId: Layout.ID {
+        get { mode == .arcade ? arcadeLayoutId : layoutId }
+        set {
+            if mode == .arcade { arcadeLayoutId = newValue } else { layoutId = newValue }
+        }
+    }
+
+    /// The resolved layout for the active mode — this is what starts a game.
+    var layout: Layout { LayoutCatalog.layout(for: activeLayoutId) }
 
     var faceSetId: TileFaceSet.ID {
         didSet { defaults.set(faceSetId.rawValue, forKey: Key.faceSet) }
@@ -74,8 +99,17 @@ final class GameSettings {
         self.sfxEnabled = defaults.object(forKey: Key.sfx) as? Bool ?? true
         let themeRaw = defaults.string(forKey: Key.theme) ?? Theme.ID.ivory.rawValue
         self.themeId = Theme.ID(rawValue: themeRaw) ?? .ivory
+        let modeRaw = defaults.string(forKey: Key.mode) ?? GameMode.classic.rawValue
+        self.mode = GameMode(rawValue: modeRaw) ?? .classic
         let layoutRaw = defaults.string(forKey: Key.layout) ?? Layout.ID.garden.rawValue
-        self.layoutId = Layout.ID(rawValue: layoutRaw) ?? .garden
+        // Guard against an arcade ID landing in the classic slot (and vice
+        // versa) if defaults were ever written by a different build.
+        let storedLayout = Layout.ID(rawValue: layoutRaw) ?? .garden
+        self.layoutId = LayoutCatalog.mode(for: storedLayout) == .classic ? storedLayout : .garden
+        let arcadeRaw = defaults.string(forKey: Key.arcadeLayout) ?? Layout.ID.arcadeRandom.rawValue
+        let storedArcade = Layout.ID(rawValue: arcadeRaw) ?? .arcadeRandom
+        self.arcadeLayoutId = LayoutCatalog.mode(for: storedArcade) == .arcade
+            ? storedArcade : .arcadeRandom
         let faceRaw = defaults.string(forKey: Key.faceSet) ?? TileFaceSet.ID.classic.rawValue
         self.faceSetId = TileFaceSet.ID(rawValue: faceRaw) ?? .classic
         self.hasSeenTutorial = defaults.bool(forKey: "tilebreak.tutorialSeen")

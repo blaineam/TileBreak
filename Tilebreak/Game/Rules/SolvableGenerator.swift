@@ -26,10 +26,8 @@ enum SolvableGenerator {
               order.count * 2 == layout.positions.count
         else { return nil }
 
-        let pairs = generateTilePairs(rules: rules)
-        guard pairs.count == order.count else { return nil }
-        var shuffledPairs = pairs
-        shuffledPairs.shuffle()
+        guard let shuffledPairs = generateTilePairs(rules: rules, pairsNeeded: order.count)
+        else { return nil }
 
         var tiles: [Position: Tile] = [:]
         for (i, posPair) in order.enumerated() {
@@ -136,11 +134,20 @@ enum SolvableGenerator {
 
     // MARK: - Tile pair generation
 
-    /// Builds the list of tile pairs from the standard 144 set, grouped
-    /// by what matches under the active rules. With group-match rules
-    /// (American), all flowers go in one group and all seasons in
-    /// another, so they're paired across.
-    private static func generateTilePairs(rules: MatchRules) -> [(Tile, Tile)] {
+    /// Builds `pairsNeeded` tile pairs from the full set, grouped by what
+    /// matches under the active rules. With group-match rules (American),
+    /// all flowers go in one group and all seasons in another, so they're
+    /// paired across.
+    ///
+    /// A layout smaller than the full set (any Arcade board) takes a
+    /// random subset of the available pairs, which is what lets tile
+    /// count be a layout parameter rather than a fixed 144. Drawing the
+    /// subset *after* shuffling means a small board isn't always dealt
+    /// from the same corner of the tile pool.
+    ///
+    /// Returns nil if the pool can't supply that many pairs.
+    private static func generateTilePairs(rules: MatchRules,
+                                          pairsNeeded: Int) -> [(Tile, Tile)]? {
         // Strict mode uses a wholly different tile pool — no flowers
         // or seasons (they ship as singles and have no exact partner
         // under strict rules, so they'd be unmatchable). The strict
@@ -160,6 +167,8 @@ enum SolvableGenerator {
             }
             // Any odd leftover (shouldn't happen with standard set) drops.
         }
-        return pairs
+        guard pairs.count >= pairsNeeded else { return nil }
+        pairs.shuffle()
+        return Array(pairs.prefix(pairsNeeded))
     }
 }

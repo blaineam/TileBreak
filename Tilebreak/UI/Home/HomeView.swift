@@ -83,6 +83,7 @@ struct HomeView: View {
     @ViewBuilder
     private var buttonsBlock: some View {
         VStack(spacing: 12) {
+            ModeSwitcher(mode: $settings.mode, accent: settings.theme.accentColor)
             if hasSavedGame {
                 BreathingButton(
                     title: "Resume", systemImage: "play.fill",
@@ -124,6 +125,50 @@ struct HomeView: View {
                     onNavigate(.settings)
                 }
             }
+        }
+    }
+}
+
+// MARK: - Mode switcher
+
+/// Segmented Classic/Arcade control above the Play button. Modes differ
+/// enough in feel (144 tiles vs. 48–72, and separate score tables) that
+/// burying the choice in Settings would hide half the game.
+private struct ModeSwitcher: View {
+    @Binding var mode: GameMode
+    let accent: Color
+
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                ForEach(GameMode.allCases, id: \.self) { candidate in
+                    Button {
+                        Haptics.shared.tileTap()
+                        withAnimation(.snappy(duration: 0.2)) { mode = candidate }
+                    } label: {
+                        Label(candidate.displayName, systemImage: candidate.systemImage)
+                            .font(.system(size: 14, weight: .bold, design: .rounded))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                            .foregroundStyle(mode == candidate ? .black : .white.opacity(0.75))
+                            .background(
+                                Capsule().fill(
+                                    mode == candidate
+                                        ? AnyShapeStyle(accent)
+                                        : AnyShapeStyle(.white.opacity(0.10))
+                                )
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(candidate.displayName) mode")
+                    .accessibilityHint(candidate.subtitle)
+                    .accessibilityAddTraits(mode == candidate ? [.isSelected] : [])
+                }
+            }
+            Text(mode.subtitle)
+                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.5))
+                .transition(.opacity)
         }
     }
 }
