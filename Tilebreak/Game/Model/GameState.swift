@@ -15,28 +15,64 @@ final class GameState {
     /// Pair of tile ids currently flagged by a Hint, for visual highlight.
     private(set) var hintedPair: (Int, Int)?
 
-    /// Time the game started.
-    private(set) var startedAt: Date
-    /// Updated by a timer on the view layer.
+    // MARK: - Clock
+    //
+    // Elapsed time uses an explicit accumulated model rather than being
+    // derived from a single start date:
+    //
+    //   elapsed = accrued + (now - runningSince)
+    //
+    // `accrued` banks every completed running interval; `runningSince`
+    // marks the start of the current one and is nil whenever the clock
+    // is stopped. Nothing is derived from the moment the game began, so
+    // a wall-clock gap the app didn't observe — backgrounding, an
+    // in-app navigation, termination and relaunch — cannot leak into
+    // the total. Both transitions are idempotent, so a lifecycle event
+    // delivered twice (iOS sends `.inactive` on the way *into* the
+    // foreground as well as out of it) is harmless.
+
+    /// Wall clock, injectable so tests can drive transitions deterministically.
+    @ObservationIgnored private let clock: @Sendable () -> Date
+
+    /// Time banked from previously-completed running intervals.
+    private var accrued: TimeInterval = 0
+    /// Start of the currently-running interval; nil while stopped.
+    private var runningSince: Date?
+
+    /// Ticked by a timer on the view layer. `elapsed` reads this while
+    /// running so SwiftUI observation redraws the HUD each tick.
     var now: Date
-    /// True while a pause overlay is showing. The HUD timer stops advancing.
+
+    /// True while a pause overlay is showing. Gates input and stops the
+    /// clock. The `oldValue` guard matters: without it a repeated
+    /// `isPaused = true` would restart the pause interval and silently
+    /// bank the time already spent paused as *played* time.
     var isPaused: Bool = false {
         didSet {
-            if isPaused {
-                pauseStartedAt = Date()
-            } else if let started = pauseStartedAt {
-                let delta = Date().timeIntervalSince(started)
-                pauseAccumulated += delta
-                pauseStartedAt = nil
-            }
+            guard isPaused != oldValue else { return }
+            if isPaused { stopClock() } else { startClock() }
         }
     }
-    private var pauseStartedAt: Date?
-    private var pauseAccumulated: TimeInterval = 0
-    /// Snapshot of `now` taken when the game ends (win or deadlock).
-    /// `elapsed` reads from here instead of live `now` once set so the
-    /// end-of-game overlay shows a frozen time.
-    private var endedAt: Date?
+
+    /// True while the clock is accumulating.
+    var isClockRunning: Bool { runningSince != nil }
+
+    /// Stops the clock and banks the interval. Idempotent.
+    func stopClock() {
+        guard let since = runningSince else { return }
+        now = clock()
+        accrued += max(0, now.timeIntervalSince(since))
+        runningSince = nil
+    }
+
+    /// Starts the clock. Idempotent, and a no-op once the game is over
+    /// or while a pause overlay is up, so a stray lifecycle event can't
+    /// resume a game the player hasn't resumed.
+    func startClock() {
+        guard runningSince == nil, !didWin, !didDeadlock, !isPaused else { return }
+        now = clock()
+        runningSince = now
+    }
 
     /// Running score, never negative.
     private(set) var score: Int = 0
@@ -46,7 +82,10 @@ final class GameState {
 
     /// Total successful matches so far.
     private(set) var matches: Int = 0
-    private var lastMatchAt: Date
+    /// `elapsed` at the last successful match. Stored as elapsed rather
+    /// than a wall-clock date so time the player spent backgrounded or
+    /// paused doesn't silently burn down their speed bonus.
+    private var lastMatchElapsed: TimeInterval = 0
 
     /// Counts of action usage; surfaced on the end screen.
     private(set) var undosUsed: Int = 0
@@ -67,27 +106,22 @@ final class GameState {
 
     let rules: MatchRules
 
-    init(layout: Layout = LayoutCatalog.garden, rules: MatchRules = .american) {
+    init(layout: Layout = LayoutCatalog.garden,
+         rules: MatchRules = .american,
+         clock: @escaping @Sendable () -> Date = Date.init) {
         self.board = SolvableGenerator.makeBoard(layout: layout, rules: rules)
         self.layoutName = layout.displayName
         self.layoutId = layout.id
         self.rules = rules
-        let now = Date()
-        self.startedAt = now
-        self.now = now
-        self.lastMatchAt = now
+        self.clock = clock
+        let start = clock()
+        self.now = start
+        self.runningSince = start
     }
 
     var elapsed: TimeInterval {
-        let live: Date
-        if let endedAt {
-            live = endedAt
-        } else if isPaused {
-            live = pauseStartedAt ?? now
-        } else {
-            live = now
-        }
-        return live.timeIntervalSince(startedAt) - pauseAccumulated
+        guard let since = runningSince else { return accrued }
+        return accrued + max(0, now.timeIntervalSince(since))
     }
     var remainingTiles: Int { board.remainingCount }
     var canUndo: Bool { !history.isEmpty && !didWin }
@@ -143,18 +177,19 @@ final class GameState {
         combo += 1
         bestCombo = max(bestCombo, combo)
         matches += 1
+        let currentElapsed = elapsed
         let award = ScoreEngine.award(
             combo: combo,
-            secondsSinceLastMatch: now.timeIntervalSince(lastMatchAt)
+            secondsSinceLastMatch: max(0, currentElapsed - lastMatchElapsed)
         )
         score += award
         lastAward = award
-        lastMatchAt = now
+        lastMatchElapsed = currentElapsed
         history.append(.match(first: first, second: second, award: award, comboBefore: combo - 1))
 
         if board.isClear {
             didWin = true
-            endedAt = now
+            stopClock()
         } else {
             evaluateDeadlock()
         }
@@ -162,7 +197,8 @@ final class GameState {
 
     private func evaluateDeadlock() {
         didDeadlock = Solver.isDeadlocked(board, rules: rules)
-        if didDeadlock { endedAt = now }
+        // Freeze the clock so the end overlay shows a settled time.
+        if didDeadlock { stopClock() }
     }
 
     // MARK: - Tools
@@ -212,7 +248,8 @@ final class GameState {
         history.append(.shuffle)
         // SolvableGenerator guarantees a playable pair, but be safe.
         didDeadlock = Solver.isDeadlocked(board, rules: rules)
-        if !didDeadlock { endedAt = nil }
+        // Rescued: the game is live again, so restart the clock.
+        if !didDeadlock { startClock() }
         return !didDeadlock
     }
 
@@ -239,7 +276,10 @@ final class GameState {
         combo = 0
         selectedTileId = nil
         hintedPair = nil
+        // Undoing out of a deadlock puts the game back in play, so the
+        // clock (stopped by `evaluateDeadlock`) has to start again.
         didDeadlock = false
+        startClock()
         return true
     }
 
@@ -262,7 +302,8 @@ final class GameState {
 
     /// Reconstructs a game from a snapshot. Returns nil if the snapshot
     /// references an unknown layout/rules or any tile fails to parse.
-    static func restored(from saved: SavedGame) -> GameState? {
+    static func restored(from saved: SavedGame,
+                         clock: @escaping @Sendable () -> Date = Date.init) -> GameState? {
         let layout = LayoutCatalog.layout(for: saved.layoutId)
         guard let rules = MatchRules(rawValue: saved.rulesRaw) else { return nil }
         var tiles: [Position: Tile] = [:]
@@ -270,7 +311,7 @@ final class GameState {
             guard let tile = Tile(from: snap) else { return nil }
             tiles[Position(x: snap.x, y: snap.y, z: snap.z)] = tile
         }
-        let state = GameState(layout: layout, rules: rules)
+        let state = GameState(layout: layout, rules: rules, clock: clock)
         state.board = Board(layout: layout, tiles: tiles)
         state.score = saved.score
         state.combo = saved.combo
@@ -279,10 +320,15 @@ final class GameState {
         state.undosUsed = saved.undosUsed
         state.hintsUsed = saved.hintsUsed
         state.shufflesUsed = saved.shufflesUsed
-        // Rewind start time so elapsed reads correctly.
-        let now = Date()
-        state.startedAt = now.addingTimeInterval(-saved.elapsedSeconds)
-        state.now = now
+        // Restore elapsed as banked time. Because elapsed is accumulated
+        // rather than derived from a start date, the wall-clock gap while
+        // the app was closed is simply never counted — no rewinding of a
+        // start date, and no way for the gap to leak in.
+        state.accrued = saved.elapsedSeconds
+        state.lastMatchElapsed = saved.elapsedSeconds
+        let resumeAt = state.clock()
+        state.now = resumeAt
+        state.runningSince = resumeAt
         return state
     }
 
@@ -292,12 +338,12 @@ final class GameState {
         board = SolvableGenerator.makeBoard(layout: layout, rules: rules)
         selectedTileId = nil
         hintedPair = nil
-        let now = Date()
-        startedAt = now
-        self.now = now
-        lastMatchAt = now
-        pauseAccumulated = 0
-        pauseStartedAt = nil
+        let start = clock()
+        now = start
+        accrued = 0
+        runningSince = start
+        lastMatchElapsed = 0
+        isPaused = false
         score = 0
         combo = 0
         bestCombo = 0
@@ -307,7 +353,6 @@ final class GameState {
         shufflesUsed = 0
         didWin = false
         didDeadlock = false
-        endedAt = nil
         history.removeAll()
     }
 }

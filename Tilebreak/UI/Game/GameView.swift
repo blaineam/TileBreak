@@ -1,5 +1,6 @@
 import SwiftUI
 import SpriteKit
+import UIKit
 
 struct GameView: View {
     @State private var game: GameState
@@ -97,8 +98,37 @@ struct GameView: View {
         }
         .onAppear { setup() }
         .onDisappear {
+            // Navigating away stops the clock explicitly. Previously the
+            // tick timer was invalidated here but the clock kept running,
+            // so every second spent off this screen was still counted as
+            // play time the moment the view came back.
+            game.stopClock()
+            snapshotToDisk()
             tickTimer?.invalidate()
             tickTimer = nil
+        }
+        // `scenePhase` alone is not a reliable pause trigger. Two known
+        // problems, both observed on device and in the simulator:
+        //   1. The onChange can arrive well after the app actually left
+        //      the foreground — iOS grants ~30s of background execution,
+        //      and the tick timer happily keeps accruing play time for
+        //      that entire window.
+        //   2. A background *launch* never delivers an onChange at all.
+        // `willResignActiveNotification` fires promptly and covers both,
+        // so it is the authority; the scenePhase handler below is kept
+        // only for the music side-effects and as a backstop.
+        .onReceive(NotificationCenter.default.publisher(
+            for: UIApplication.willResignActiveNotification)) { _ in
+            guard !game.didWin, !game.didDeadlock else { return }
+            snapshotToDisk()
+            pause()
+        }
+        .onReceive(NotificationCenter.default.publisher(
+            for: UIApplication.didBecomeActiveNotification)) { _ in
+            // Returning does NOT auto-resume: the pause overlay stays up
+            // until the player dismisses it. Only re-arm the tick so the
+            // frozen time renders.
+            startTicking()
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase != .active {
@@ -108,6 +138,7 @@ struct GameView: View {
                 }
                 MusicEngine.shared.stop()
             } else {
+                startTicking()
                 MusicEngine.shared.startIfEnabled(theme: settings.theme)
             }
         }
@@ -179,12 +210,28 @@ struct GameView: View {
             game.lastAward
         }
 
+        // Resume the clock only when we're genuinely on screen and active.
+        // `scenePhase` is deliberately not the sole authority here: a
+        // background *launch* never delivers an onChange, so a game
+        // restored in that state would otherwise start its clock while
+        // the player can't see it. Reading the live application state
+        // covers that case.
+        if UIApplication.shared.applicationState == .active && !game.isPaused {
+            game.startClock()
+        }
+        startTicking()
+        MusicEngine.shared.startIfEnabled(theme: settings.theme)
+    }
+
+    /// (Re-)arms the HUD tick. Always replaces any existing timer so we
+    /// can't leak two timers onto one view.
+    private func startTicking() {
+        tickTimer?.invalidate()
         tickTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { _ in
             Task { @MainActor in
                 game.now = Date()
             }
         }
-        MusicEngine.shared.startIfEnabled(theme: settings.theme)
     }
 
     private func pause() {
