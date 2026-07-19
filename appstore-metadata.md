@@ -36,16 +36,16 @@ Match. Combo. Clear.
 solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,majong,connect,kyodai
 
 ## promotional_text
-Match. Combo. Clear. The Mahjong solitaire where every board is provably solvable — seven layouts, procedural music per theme, zero ads. Pure puzzle.
+Match. Combo. Clear. The Mahjong solitaire where every board is provably solvable — Classic and Arcade, twenty-three layouts, procedural music per theme, zero ads. Pure puzzle.
 
 ## whats_new
 ARCADE MODE — a new way to play, with bigger tiles.
-• Four new layouts at 48-72 tiles (Bridge, Kite, Lantern, Blossom) on narrow grids, so every tile renders much larger and easier to read than Classic's 144. Great on a phone, great if you'd rather not squint.
+• Sixteen layouts from 24 to 84 tiles — Pebble, Domino, Ladder, Torii, Chevron, Arch, Plus, Ring, Hourglass, Steps, Crown, Mosaic and more — on narrower grids, so every tile renders much larger and easier to read than Classic's 144. Great on a phone, great if you'd rather not squint.
 • Pick Arcade from the home screen or Settings. Each mode remembers its own layout, and keeps its own scores and bests.
 
 ACHIEVEMENTS — 19 of them, across speed, precision, combos, exploration, score and persistence. The new gallery shows what you've earned and what's still locked, with the date you unlocked it. Everything is tracked on-device first and mirrored to Game Center, so declining Game Center costs you nothing.
 
-LEADERBOARDS PER MODE — Classic keeps its three original boards, and each Arcade layout gets its own, so a 48-tile clear is never ranked against a 144-tile one.
+LEADERBOARDS — Classic keeps its three original boards. Arcade gets its own set, scored so that layouts of different sizes compare fairly: a 24-tile clear and an 84-tile clear are ranked on equal terms, rather than the smallest board always winning.
 
 FIXED
 • The game clock no longer counts time spent away from the game. Backgrounding a game and coming back later added the whole gap to your time — and quietly ate your speed bonus. Both fixed.
