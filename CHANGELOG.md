@@ -47,6 +47,14 @@ leaderboards, and a timer correctness fix.
   recommendation. A menu, not a commitment.
 
 ### Fixed
+- **"Challenge a friend" no longer posts Arcade scores to the Classic
+  leaderboard.** The button appeared after any win and submitted through
+  a Classic-only path, so an Arcade clear wrote a 48-72 tile score onto
+  the 144-tile Classic board — invisibly and permanently. The challenge
+  definition is backed by the Classic Best Score board, so the button is
+  now offered only after a Classic win, and all submission is routed by
+  mode. A regression test asserts no Arcade result can address a Classic
+  board by any route.
 
 - **The game clock no longer counts time spent away from the game.**
   Backgrounding a game at 0:04 and returning a minute later showed 1:04

@@ -274,6 +274,28 @@ final class GameCenterIDTests: XCTestCase {
         }
     }
 
+    /// Regression: an Arcade result must never produce a Classic board
+    /// id by any route. The "Challenge a friend" flow used to submit
+    /// through a Classic-only convenience regardless of mode, so an
+    /// Arcade win posted a 48-72 tile score to the 144-tile Classic
+    /// leaderboard — permanently, and invisibly.
+    func test_noArcadeResultCanEverAddressAClassicBoard() {
+        let classicBoards: Set<String> = [
+            "tilebreak.best_score", "tilebreak.best_time", "tilebreak.best_combo"
+        ]
+        for layout in LayoutCatalog.arcadeLayouts {
+            for won in [true, false] {
+                let ids = GameCenterID.submissions(
+                    for: result(mode: .arcade, layout: layout.id, won: won)
+                ).map(\.id)
+                XCTAssertTrue(
+                    Set(ids).isDisjoint(with: classicBoards),
+                    "Arcade layout \(layout.id) reached a Classic board: \(ids)"
+                )
+            }
+        }
+    }
+
     /// The random selectors are resolved to a concrete layout before play
     /// starts, so a result should never carry one — but if one ever leaks
     /// through, the mapping must decline rather than invent an identifier

@@ -79,20 +79,13 @@ final class GameCenterService: NSObject {
         }
     }
 
-    /// Legacy shape, kept for the challenge flow which only has loose
-    /// stats to hand. Classic-only by construction.
-    func submit(score: Int, timeSeconds: TimeInterval, bestCombo: Int) {
-        guard isAuthenticated else { return }
-        Task { [score, timeSeconds, bestCombo] in
-            await submitScore(score, to: .bestScore)
-            // Time leaderboard uses centiseconds (Apple convention for
-            // sub-second precision in leaderboards configured as "elapsed
-            // time"). Lower-is-better is configured in App Store Connect.
-            let centiseconds = max(0, Int(timeSeconds * 100))
-            await submitScore(centiseconds, to: .bestTime)
-            await submitScore(bestCombo, to: .bestCombo)
-        }
-    }
+    // Note: there is deliberately no `submit(score:timeSeconds:bestCombo:)`
+    // convenience any more. It wrote to the three Classic boards
+    // unconditionally, so calling it after an Arcade win posted a 48-tile
+    // Arcade score to the 144-tile Classic leaderboard — precisely the
+    // mixing the per-mode split exists to prevent. Everything now goes
+    // through `submit(result:)`, which cannot address the wrong mode's
+    // boards because `GameCenterID` derives them from the result itself.
 
     // MARK: - Achievements
 
@@ -253,12 +246,19 @@ final class GameCenterService: NSObject {
     ///      (ASC config not propagated) or loading fails, fall back
     ///      to the friends-scope leaderboard so the player at least
     ///      sees standings.
-    func issueChallenge(score: Int, timeSeconds: TimeInterval, bestCombo: Int) {
-        guard isAuthenticated else { return }
+    /// Only meaningful for a Classic win: the challenge definition is
+    /// backed by `tilebreak.best_score`, a Classic board, so a challenge
+    /// issued from an Arcade game would ask friends to beat a 48-72 tile
+    /// score on the 144-tile board. `EndOverlay` therefore only offers
+    /// the button after a Classic win, and this guard makes that a
+    /// property of the service rather than of one call site.
+    func issueChallenge(result: GameResult) {
+        guard isAuthenticated, result.mode == .classic else { return }
         Task {
             // 1. Submit the score; challenge attempts score against
-            //    the same leaderboard.
-            submit(score: score, timeSeconds: timeSeconds, bestCombo: bestCombo)
+            //    the same leaderboard. Routed by mode, so this cannot
+            //    write to another mode's boards.
+            submit(result: result)
             // 2. Find our Best Score challenge definition. Match by
             //    vendor ID first, then by backing leaderboard as a
             //    belt-and-suspenders fallback.

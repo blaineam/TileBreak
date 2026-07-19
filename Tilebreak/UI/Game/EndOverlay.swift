@@ -78,15 +78,16 @@ struct EndOverlay: View {
                 BigButton(title: "Play again",
                           systemImage: "arrow.clockwise.circle.fill",
                           prominent: true, action: onPlayAgain)
-                if isWin && GameCenterService.shared.isAuthenticated {
+                // Classic only: the challenge definition is backed by the
+                // Classic Best Score board, so challenging a friend from
+                // an Arcade game would ask them to beat a 48-72 tile
+                // score on the 144-tile board.
+                if isWin && game.mode == .classic
+                    && GameCenterService.shared.isAuthenticated {
                     BigButton(title: "Challenge a friend",
                               systemImage: "person.2.fill",
                               prominent: false) {
-                        GameCenterService.shared.issueChallenge(
-                            score: game.score,
-                            timeSeconds: game.elapsed,
-                            bestCombo: game.bestCombo
-                        )
+                        GameCenterService.shared.issueChallenge(result: game.result())
                     }
                 }
                 BigButton(title: "Home",
