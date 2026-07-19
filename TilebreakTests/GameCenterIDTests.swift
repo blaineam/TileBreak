@@ -25,6 +25,12 @@ final class GameCenterIDTests: XCTestCase {
             let name: String
             let formatter: String
             let sort: String
+            /// Retired boards stay in the spec so `rocket gc
+            /// --allow-archive` retires them explicitly instead of
+            /// leaving unexplained orphans in ASC. The app must not
+            /// submit to them, so they're excluded from the drift
+            /// comparison below.
+            let archived: Bool?
         }
         struct Achievement: Decodable {
             let id: String
@@ -35,6 +41,11 @@ final class GameCenterIDTests: XCTestCase {
         }
         let leaderboards: [Leaderboard]
         let achievements: [Achievement]
+
+        /// The boards the app is expected to submit to.
+        var activeLeaderboards: [Leaderboard] {
+            leaderboards.filter { $0.archived != true }
+        }
     }
 
     /// Reads `AppStore/gamecenter.json` from the source tree.
@@ -120,7 +131,7 @@ final class GameCenterIDTests: XCTestCase {
     func test_leaderboardIdentifiersMatchAppStoreConnectSpec() throws {
         let spec = try loadSpec()
         let inCode = Set(GameCenterID.allLeaderboards)
-        let inSpec = Set(spec.leaderboards.map(\.id))
+        let inSpec = Set(spec.activeLeaderboards.map(\.id))
 
         XCTAssertEqual(
             inCode, inSpec,
@@ -132,13 +143,35 @@ final class GameCenterIDTests: XCTestCase {
         )
     }
 
+    /// A retired board must be *archived* in the spec, never just
+    /// deleted from it. Dropping the entry leaves the board sitting in
+    /// ASC with nothing explaining why, and `rocket gc` can only retire
+    /// what the spec still declares.
+    func test_retiredArcadeBoardsAreArchivedNotDropped() throws {
+        let spec = try loadSpec()
+        let retired = spec.leaderboards.filter { $0.archived == true }.map(\.id)
+        // The eight per-layout boards the 1.4.0 scheme replaced.
+        for layout in ["blossom", "lantern", "bridge", "kite"] {
+            for metric in ["best_score", "best_time"] {
+                XCTAssertTrue(retired.contains("tilebreak.arcade.\(layout).\(metric)"),
+                              "the retired per-layout board for \(layout)/\(metric) "
+                              + "must stay in the spec as archived")
+            }
+        }
+        // Classic's boards hold live public history and must never be
+        // archived by an edit to the Arcade scheme.
+        for id in ["tilebreak.best_score", "tilebreak.best_time", "tilebreak.best_combo"] {
+            XCTAssertFalse(retired.contains(id), "\(id) holds live player history")
+        }
+    }
+
     /// A time board must sort ascending and use the centisecond
     /// formatter the app submits in; a score board must sort descending.
     /// Getting this backwards ranks the *worst* player first, which no
     /// unit of the app itself can detect.
     func test_leaderboardSortAndFormatterSuitTheirMetric() throws {
         let spec = try loadSpec()
-        for board in spec.leaderboards {
+        for board in spec.activeLeaderboards {
             if board.id.hasSuffix(GameCenterID.Metric.time.rawValue) {
                 XCTAssertEqual(board.sort, "ASC",
                                "\(board.id): fastest time must rank ascending")
@@ -170,20 +203,138 @@ final class GameCenterIDTests: XCTestCase {
         }
     }
 
-    /// Arcade layouts range 48–72 tiles, so each needs its own boards —
-    /// otherwise the smallest layout wins the mode permanently.
-    func test_everyArcadeLayoutHasItsOwnScoreAndTimeBoards() {
-        var seen = Set<String>()
+    /// Every Arcade layout now shares one board set, because the value
+    /// posted is size-adjusted rather than raw.
+    func test_everyArcadeLayoutSharesTheArcadeBoards() {
         for layout in LayoutCatalog.arcadeLayouts {
-            let score = GameCenterID.leaderboard(mode: .arcade, layoutId: layout.id, metric: .score)
-            let time  = GameCenterID.leaderboard(mode: .arcade, layoutId: layout.id, metric: .time)
-            XCTAssertNotNil(score, "\(layout.id) has no Arcade score board")
-            XCTAssertNotNil(time, "\(layout.id) has no Arcade time board")
-            // Distinct from every other layout's, and from Classic's.
-            XCTAssertTrue(seen.insert(score!).inserted, "\(score!) is shared between layouts")
-            XCTAssertTrue(seen.insert(time!).inserted, "\(time!) is shared between layouts")
-            XCTAssertFalse(score!.hasPrefix("tilebreak.best_"))
+            XCTAssertEqual(
+                GameCenterID.leaderboard(mode: .arcade, layoutId: layout.id, metric: .score),
+                "tilebreak.arcade.best_score"
+            )
+            XCTAssertEqual(
+                GameCenterID.leaderboard(mode: .arcade, layoutId: layout.id, metric: .time),
+                "tilebreak.arcade.best_time"
+            )
         }
+    }
+
+    /// Arcade must stay compact as the layout catalog grows. The
+    /// per-layout scheme this replaced cost two boards per layout, which
+    /// at sixteen layouts is thirty-two boards.
+    func test_arcadeBoardCountDoesNotGrowWithTheLayoutCatalog() {
+        let arcadeBoards = Set(GameCenterID.allLeaderboards.filter { $0.hasPrefix("tilebreak.arcade.") })
+        XCTAssertEqual(arcadeBoards, [
+            "tilebreak.arcade.best_score",
+            "tilebreak.arcade.best_time",
+            "tilebreak.arcade.layouts_cleared"
+        ])
+        XCTAssertGreaterThanOrEqual(LayoutCatalog.arcadeLayouts.count, 12,
+                                    "the whole point is a large layout catalog")
+    }
+
+    // MARK: - Fairness across tile counts
+    //
+    // This is the property the per-layout boards existed to protect and
+    // the normalisation has to preserve: no layout may be structurally
+    // better than another. A scheme where the smallest board always wins
+    // is the bug, not a tradeoff.
+
+    /// Two players who play *equally well* on different-sized boards
+    /// must land on the same adjusted score, whichever layout they
+    /// picked. Equal skill is modelled as a constant score per pair.
+    func test_equalSkillTiesAcrossEveryArcadeLayout() {
+        let pointsPerPair = 400
+        var adjusted = Set<Int>()
+        for layout in LayoutCatalog.arcadeLayouts {
+            let pairs = layout.tileCount / 2
+            let subs = GameCenterID.submissions(for: result(
+                mode: .arcade, layout: layout.id, won: true,
+                score: pointsPerPair * pairs
+            ))
+            let score = subs.first { $0.id == "tilebreak.arcade.best_score" }?.value
+            XCTAssertNotNil(score, "\(layout.id) posted no Arcade score")
+            adjusted.insert(score!)
+        }
+        XCTAssertEqual(adjusted.count, 1,
+                       "equal skill produced different adjusted scores by layout: "
+                       + "\(adjusted.sorted()) — some layout is structurally favoured")
+    }
+
+    /// Same, for time: an equal seconds-per-pair pace must tie no matter
+    /// how many pairs the board held. Under the old raw boards the
+    /// smallest layout won this comparison automatically.
+    func test_equalPaceTiesAcrossEveryArcadeLayout() {
+        let secondsPerPair = 4.0
+        var adjusted = Set<Int>()
+        for layout in LayoutCatalog.arcadeLayouts {
+            let pairs = Double(layout.tileCount / 2)
+            let subs = GameCenterID.submissions(for: result(
+                mode: .arcade, layout: layout.id, won: true,
+                seconds: secondsPerPair * pairs
+            ))
+            let time = subs.first { $0.id == "tilebreak.arcade.best_time" }?.value
+            XCTAssertNotNil(time, "\(layout.id) posted no Arcade time")
+            adjusted.insert(time!)
+        }
+        XCTAssertEqual(adjusted.count, 1,
+                       "equal pace produced different adjusted times by layout: "
+                       + "\(adjusted.sorted()) — some layout is structurally favoured")
+    }
+
+    /// The normalisation must not flatten real differences: playing
+    /// *better* still has to rank better on the same board.
+    func test_adjustmentStillRewardsPlayingBetter() {
+        let fast = GameCenterID.submissions(for: result(
+            mode: .arcade, layout: .pebble, won: true, score: 20_000, seconds: 60
+        ))
+        let slow = GameCenterID.submissions(for: result(
+            mode: .arcade, layout: .pebble, won: true, score: 10_000, seconds: 200
+        ))
+        func value(_ subs: [(id: String, value: Int)], _ id: String) -> Int? {
+            subs.first { $0.id == id }?.value
+        }
+        XCTAssertGreaterThan(value(fast, "tilebreak.arcade.best_score")!,
+                             value(slow, "tilebreak.arcade.best_score")!)
+        XCTAssertLessThan(value(fast, "tilebreak.arcade.best_time")!,
+                          value(slow, "tilebreak.arcade.best_time")!)
+    }
+
+    /// A corrupt result must not divide by zero or post a garbage value.
+    func test_adjustmentDeclinesNonsenseTileCounts() {
+        XCTAssertNil(GameCenterID.adjust(1_000, tiles: 0))
+        XCTAssertNil(GameCenterID.adjust(1_000, tiles: -8))
+        XCTAssertEqual(GameCenterID.adjust(1_000, tiles: GameCenterID.arcadeReferenceTiles), 1_000)
+    }
+
+    /// Classic values are posted raw — all Classic boards are 144 tiles,
+    /// so there is nothing to normalise, and adjusting them would
+    /// silently rescale five versions of existing player history.
+    func test_classicValuesAreNeverAdjusted() {
+        let subs = GameCenterID.submissions(for: result(
+            mode: .classic, layout: .turtle, won: true, score: 7_777, seconds: 300
+        ))
+        let byID = Dictionary(uniqueKeysWithValues: subs.map { ($0.id, $0.value) })
+        XCTAssertEqual(byID["tilebreak.best_score"], 7_777)
+        XCTAssertEqual(byID["tilebreak.best_time"], 30_000)
+    }
+
+    // MARK: - Layouts-cleared board
+
+    func test_layoutsClearedIsArcadeOnlyAndOmittedWhenUnknown() {
+        let withCount = GameCenterID.submissions(
+            for: result(mode: .arcade, layout: .kite, won: true), arcadeLayoutsCleared: 9
+        )
+        XCTAssertEqual(withCount.first { $0.id == GameCenterID.arcadeLayoutsClearedBoard }?.value, 9)
+
+        // Not passed → not posted, rather than posted as zero.
+        let without = GameCenterID.submissions(for: result(mode: .arcade, layout: .kite, won: true))
+        XCTAssertFalse(without.contains { $0.id == GameCenterID.arcadeLayoutsClearedBoard })
+
+        // Classic never touches it, even when a count is handed over.
+        let classic = GameCenterID.submissions(
+            for: result(mode: .classic, layout: .garden, won: true), arcadeLayoutsCleared: 9
+        )
+        XCTAssertFalse(classic.contains { $0.id == GameCenterID.arcadeLayoutsClearedBoard })
     }
 
     /// Combo is deliberately Classic-only — see GameCenterID's doc.
@@ -244,22 +395,23 @@ final class GameCenterIDTests: XCTestCase {
         XCTAssertTrue(subs.contains { $0.id == "tilebreak.best_score" })
     }
 
-    func test_arcadeWinReportsOnlyThatLayoutsBoards() {
+    func test_arcadeWinReportsOnlyArcadeBoards() {
         let subs = GameCenterID.submissions(for: result(mode: .arcade, layout: .bridge, won: true))
         let ids = subs.map(\.id)
         XCTAssertEqual(Set(ids), [
-            "tilebreak.arcade.bridge.best_score",
-            "tilebreak.arcade.bridge.best_time"
+            "tilebreak.arcade.best_score",
+            "tilebreak.arcade.best_time"
         ])
-        // Never touches Classic's boards, and never another Arcade layout's.
+        // Never touches Classic's boards.
         XCTAssertFalse(ids.contains { $0.hasPrefix("tilebreak.best_") })
-        XCTAssertFalse(ids.contains { $0.contains("blossom") })
+        // Arcade has no combo board.
+        XCTAssertFalse(ids.contains { $0.hasSuffix("best_combo") })
     }
 
     /// Every submission must address a board that exists in ASC.
     func test_everySubmittableBoardExistsInTheSpec() throws {
         let spec = try loadSpec()
-        let known = Set(spec.leaderboards.map(\.id))
+        let known = Set(spec.activeLeaderboards.map(\.id))
         for mode in GameMode.allCases {
             for layout in mode.layouts {
                 for won in [true, false] {

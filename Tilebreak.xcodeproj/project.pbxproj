@@ -30,6 +30,7 @@
 		745C2D45C07E149B7BA651BD /* HighScoresTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C363834AD74D79CDE826B73B /* HighScoresTests.swift */; };
 		7B390B4F232F8BA964A3B60B /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33122B430CD1F4B4B2603C6E /* Achievement.swift */; };
 		7CFC1858E40EDB050AD1B231 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2EE1B301C9C65DA4FE4E66D /* Board.swift */; };
+		834435A484E9A5DCABF28089 /* ArcadeLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */; };
 		83DB6E1D56E2BB152DF5A70E /* AchievementStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AA06DDBB94C953510DB82DD /* AchievementStore.swift */; };
 		844C2702AD09438EDCD1359F /* EndOverlayDebugPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = F054A4D1CAC008BE9F2DB811 /* EndOverlayDebugPreview.swift */; };
 		85D3B897C50BD48AFFA6408F /* SolvableGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D362402891EABA81EF80D8B2 /* SolvableGeneratorTests.swift */; };
@@ -43,6 +44,7 @@
 		A726F00EBC56D99D464D5647 /* TileSideShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BF0EB0FD845A61BCEB6B69 /* TileSideShape.swift */; };
 		A8AD32F3943B536DE60049A4 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7372D9907863EDB2099F80D7 /* TutorialView.swift */; };
 		ABAA552425C83F4190C8FDE5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9102B4C72FF2863FA332344 /* Theme.swift */; };
+		B0F9987F6C9B4BBE004DFF03 /* BoardMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4713AE1E0F6746C771815920 /* BoardMetrics.swift */; };
 		B11AB73F127CBB297F93F24C /* HUDControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C1E9A79B82FC9B8609938B /* HUDControls.swift */; };
 		BD89FE339D87992B16C1CB0B /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D447B73714FE1EE8DD686D54 /* GameState.swift */; };
 		C451F8972DA768D085879D5D /* GameCenterID.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEAA781E504EB74539CEF82F /* GameCenterID.swift */; };
@@ -50,6 +52,7 @@
 		CA3DC5E5929F41F37DD9AD44 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B6A5606D62F64B41B88BEB /* AchievementsView.swift */; };
 		D1871945CB1A5AF9F15532ED /* HighScores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2067DBFC0FB21B33CCCC9EE7 /* HighScores.swift */; };
 		D6A1CD86808FE67D6AE30FD9 /* DeadlockOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9C5B3921CBE4306568293D /* DeadlockOverlay.swift */; };
+		DB98101340DE6EEF75404AD5 /* BoardMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */; };
 		DBF6BA0F215980A014390288 /* TitleTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18339193C08906DF3A38A0A /* TitleTile.swift */; };
 		DE613692C5B2EA28636DE462 /* ScoreEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78EE1714E603BAB61EFC7F11 /* ScoreEngine.swift */; };
 		DFC6FB0DD19AF2B9A80E0FA1 /* SavedGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23ACE3A0EEEE51CA535101A7 /* SavedGame.swift */; };
@@ -96,6 +99,7 @@
 		3AA06DDBB94C953510DB82DD /* AchievementStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementStore.swift; sourceTree = "<group>"; };
 		3BA8583B0FBD3D0D675A74BD /* TileFaceSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileFaceSet.swift; sourceTree = "<group>"; };
 		3D7B96064C7264BA1E082E3D /* BoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardTests.swift; sourceTree = "<group>"; };
+		4713AE1E0F6746C771815920 /* BoardMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMetrics.swift; sourceTree = "<group>"; };
 		4718D6DA4032D9DE40ECB04E /* GameCenterIDTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterIDTests.swift; sourceTree = "<group>"; };
 		4956A67F573CB85B96E2EBEE /* MatchRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchRulesTests.swift; sourceTree = "<group>"; };
 		4A7C9C8B4B3FFB2172EAEC5E /* PersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceStore.swift; sourceTree = "<group>"; };
@@ -109,6 +113,7 @@
 		6489BC4216A5D75108D4405B /* Position.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Position.swift; sourceTree = "<group>"; };
 		66BF0EB0FD845A61BCEB6B69 /* TileSideShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileSideShape.swift; sourceTree = "<group>"; };
 		6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMetricsTests.swift; sourceTree = "<group>"; };
 		72C1E9A79B82FC9B8609938B /* HUDControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDControls.swift; sourceTree = "<group>"; };
 		7372D9907863EDB2099F80D7 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
 		74E1242D09C9AEFECF8369BB /* SoundFX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundFX.swift; sourceTree = "<group>"; };
@@ -120,6 +125,7 @@
 		847CF73A03B648E665DEB4B6 /* ClassicTileRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicTileRenderer.swift; sourceTree = "<group>"; };
 		848368A1265827CF564F7D8C /* ParticleEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleEffects.swift; sourceTree = "<group>"; };
 		8ADE691D65738D9708DFCE51 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
+		8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeLayoutTests.swift; sourceTree = "<group>"; };
 		91D6541653719BFBDF3B9838 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		9ECBE7140F092C02473F45B1 /* HighScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighScoresView.swift; sourceTree = "<group>"; };
 		A2EE1B301C9C65DA4FE4E66D /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
@@ -295,6 +301,8 @@
 			isa = PBXGroup;
 			children = (
 				8ADE691D65738D9708DFCE51 /* AchievementTests.swift */,
+				8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */,
+				6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */,
 				3D7B96064C7264BA1E082E3D /* BoardTests.swift */,
 				4718D6DA4032D9DE40ECB04E /* GameCenterIDTests.swift */,
 				AEB295F6F5B1CCD5D8952C54 /* GameClockTests.swift */,
@@ -310,6 +318,7 @@
 		D0A5E8F2404F5020668F1116 /* Scene */ = {
 			isa = PBXGroup;
 			children = (
+				4713AE1E0F6746C771815920 /* BoardMetrics.swift */,
 				22B424434AFAC7FF353EB377 /* BoardScene.swift */,
 				848368A1265827CF564F7D8C /* ParticleEffects.swift */,
 				BD93569CDD7B908520AE2E68 /* TileNode.swift */,
@@ -464,6 +473,7 @@
 				59B304B3799A1C281A3CBE0E /* AudioSessionSetup.swift in Sources */,
 				2DA3CB014E9555A4FA38AD68 /* BackgroundView.swift in Sources */,
 				7CFC1858E40EDB050AD1B231 /* Board.swift in Sources */,
+				B0F9987F6C9B4BBE004DFF03 /* BoardMetrics.swift in Sources */,
 				00994269B298822B13BC6CA7 /* BoardScene.swift in Sources */,
 				EFB4C581550DF1936E959949 /* ClassicTileRenderer.swift in Sources */,
 				D6A1CD86808FE67D6AE30FD9 /* DeadlockOverlay.swift in Sources */,
@@ -515,6 +525,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C606EA42D8F22BC1E561EB39 /* AchievementTests.swift in Sources */,
+				834435A484E9A5DCABF28089 /* ArcadeLayoutTests.swift in Sources */,
+				DB98101340DE6EEF75404AD5 /* BoardMetricsTests.swift in Sources */,
 				23516941C69F33996CED1E2A /* BoardTests.swift in Sources */,
 				4FD32AF44E580AC370AB5DB1 /* GameCenterIDTests.swift in Sources */,
 				882975B4553E511B4E70CCD6 /* GameClockTests.swift in Sources */,

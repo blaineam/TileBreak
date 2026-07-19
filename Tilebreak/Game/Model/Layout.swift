@@ -14,6 +14,8 @@ struct Layout: Sendable, Identifiable, Hashable {
         // Arcade — reduced tile counts, smaller grids, bigger tiles.
         case arcadeRandom
         case blossom, lantern, bridge, kite
+        case pebble, domino, torii, chevron, ladder, arch
+        case ring, plus, hourglass, steps, crown, mosaic
     }
 
     let id: ID
@@ -40,6 +42,17 @@ struct Layout: Sendable, Identifiable, Hashable {
     /// Upper bound on tiles a layout may declare — the size of the
     /// smallest tile pool (`TileSet.strict`/`.standard`, both 144).
     static let maxTileCount = 144
+
+    /// Human-readable grid footprint, e.g. `6 cols x 8 rows, 3 layers`.
+    /// The footprint — not the tile count — is what decides how large
+    /// tiles render, so this is the number to look at when a layout
+    /// comes out smaller than expected.
+    var gridDescription: String {
+        let b = bounds
+        let cols = (b.xRange.upperBound - b.xRange.lowerBound) / 2
+        let rows = (b.yRange.upperBound - b.yRange.lowerBound) / 2
+        return "\(cols) cols x \(rows) rows, \(b.zMax + 1) layers"
+    }
 
     /// Grid bounds used by the renderer to size the board.
     var bounds: (xRange: ClosedRange<Int>, yRange: ClosedRange<Int>, zMax: Int) {
@@ -95,6 +108,29 @@ enum LayoutCatalog {
                         z: z
                     ))
                 }
+            }
+        }
+        return positions
+    }
+
+    /// Builds one layer from an ASCII mask, so a layout's silhouette is
+    /// legible in the source rather than implied by nested loops.
+    ///
+    /// `#` places a tile, any other character leaves the cell empty. The
+    /// first string is the layer's **top** row as written, which is what
+    /// makes the art match what you see on screen.
+    ///
+    ///     mask(["..##..",
+    ///           ".####.",
+    ///           "######"], z: 0)
+    ///
+    /// Grid units are the same as everywhere else: each tile occupies a
+    /// 2×2 block, so column `c` sits at `x = xOff + c * 2`.
+    static func mask(_ rows: [String], z: Int, xOff: Int = 0, yOff: Int = 0) -> [Position] {
+        var positions: [Position] = []
+        for (r, row) in rows.enumerated() {
+            for (c, ch) in row.enumerated() where ch == "#" {
+                positions.append(Position(x: xOff + c * 2, y: yOff + r * 2, z: z))
             }
         }
         return positions
@@ -451,6 +487,194 @@ enum LayoutCatalog {
         return Layout(id: .kite, displayName: "Kite", mode: .arcade, positions: positions)
     }()
 
+    // MARK: - Arcade layouts, expansion
+    //
+    // Everything below stays inside the same budget as the four
+    // originals: **at most 6 columns**, and few enough rows that the
+    // board is still width-bound rather than height-bound. That budget
+    // is not a style choice — `BoardMetricsTests` asserts every Arcade
+    // layout renders tiles at least as large as the roomiest Classic
+    // board on every reference device, and 7 columns already fails that
+    // test on a large iPhone. Tile *count* is free; the grid footprint
+    // is what has to stay small.
+
+    /// 24 tiles — the shortest board in the game, four columns wide.
+    static let pebble = Layout(
+        id: .pebble, displayName: "Pebble", mode: .arcade,
+        positions: stack([
+            Layer(4, 4),
+            Layer(3, 2, x: 1, y: 2),
+            Layer(2, 1, x: 2, y: 2)
+        ])
+    )
+
+    /// 28 tiles — wide and flat, with a single off-centre cap.
+    static let domino = Layout(
+        id: .domino, displayName: "Domino", mode: .arcade,
+        positions: stack([
+            Layer(6, 4),
+            Layer(2, 2, x: 4, y: 2)
+        ])
+    )
+
+    /// 30 tiles — a gate: solid lintel over two uprights.
+    static let torii = Layout(
+        id: .torii, displayName: "Torii", mode: .arcade,
+        positions: mask(["######",
+                         "######",
+                         "##..##",
+                         "##..##",
+                         "##..##"], z: 0)
+            + mask(["####"], z: 1, xOff: 1)
+            + mask(["##"], z: 2, xOff: 2)
+    )
+
+    /// 34 tiles — a broad shoulder tapering to a point.
+    ///
+    /// An earlier version started with two detached top columns
+    /// (`##..##`) meaning to suggest a V. Rendered, it read as a muddled
+    /// T rather than a chevron: the eye joined the wide middle band, not
+    /// the gap. A solid taper reads as the arrowhead it's named for.
+    static let chevron = Layout(
+        id: .chevron, displayName: "Chevron", mode: .arcade,
+        positions: mask(["######",
+                         "######",
+                         ".####.",
+                         ".####.",
+                         "..##..",
+                         "..##.."], z: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 2)
+            + mask(["##"], z: 2, xOff: 2, yOff: 0)
+    )
+
+    /// 34 tiles — tall and narrow, rungs climbing a four-wide frame.
+    ///
+    /// The second layer sits on the ladder's *solid* rows, not on the
+    /// open ones between them. Stacking it over the gaps left tiles
+    /// hovering with nothing beneath — caught by
+    /// `ArcadeLayoutTests.test_noTileFloatsAboveAGap`.
+    static let ladder = Layout(
+        id: .ladder, displayName: "Ladder", mode: .arcade,
+        positions: mask(["####",
+                         "#..#",
+                         "####",
+                         "#..#",
+                         "####",
+                         "#..#",
+                         "####"], z: 0)
+            + mask(["##"], z: 1, xOff: 1, yOff: 0)
+            + mask(["##"], z: 1, xOff: 1, yOff: 4)
+            + mask(["##"], z: 1, xOff: 1, yOff: 8)
+            + mask(["##"], z: 1, xOff: 1, yOff: 12)
+    )
+
+    /// 40 tiles — an archway with an open doorway beneath it.
+    static let arch = Layout(
+        id: .arch, displayName: "Arch", mode: .arcade,
+        positions: mask([".####.",
+                         "######",
+                         "##..##",
+                         "##..##",
+                         "##..##",
+                         "##..##"], z: 0)
+            + mask(["####",
+                    "####"], z: 1, xOff: 1)
+            + mask(["##"], z: 2, xOff: 2)
+    )
+
+    /// 40 tiles — a thick hollow square with a small courtyard.
+    ///
+    /// The band is two rows deep at top and bottom so the upper layer
+    /// has something to rest on. A one-tile-thick ring can't be stacked
+    /// at all: everything above the opening would be floating.
+    static let ring = Layout(
+        id: .ring, displayName: "Ring", mode: .arcade,
+        positions: mask(["######",
+                         "######",
+                         "##..##",
+                         "##..##",
+                         "######",
+                         "######"], z: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 8)
+    )
+
+    /// 46 tiles — a plus sign with a stacked centre.
+    static let plus = Layout(
+        id: .plus, displayName: "Plus", mode: .arcade,
+        positions: mask(["..##..",
+                         "..##..",
+                         "######",
+                         "######",
+                         "..##..",
+                         "..##.."], z: 0)
+            + mask(["####",
+                    "####"], z: 1, xOff: 1, yOff: 4)
+            + mask(["####",
+                    "####"], z: 2, xOff: 1, yOff: 4)
+            + mask(["##"], z: 3, xOff: 2, yOff: 6)
+    )
+
+    /// 46 tiles — a waist-pinched hourglass, widest at top and bottom.
+    ///
+    /// Both stacked layers go on the solid bands at the ends. The
+    /// obvious idea — capping the narrow waist — puts a tile over a
+    /// two-wide pinch with nothing under it.
+    static let hourglass = Layout(
+        id: .hourglass, displayName: "Hourglass", mode: .arcade,
+        positions: mask(["######",
+                         "######",
+                         ".####.",
+                         "..##..",
+                         ".####.",
+                         "######",
+                         "######"], z: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 0)
+            + mask(["####"], z: 1, xOff: 1, yOff: 10)
+            + mask(["##"], z: 2, xOff: 2, yOff: 0)
+            + mask(["##"], z: 2, xOff: 2, yOff: 10)
+    )
+
+    /// 56 tiles — a staircase climbing left to right.
+    static let steps = Layout(
+        id: .steps, displayName: "Steps", mode: .arcade,
+        positions: mask(["######",
+                         "######",
+                         "######",
+                         "######",
+                         "######",
+                         "######"], z: 0)
+            + mask(["..####",
+                    "..####",
+                    "..####"], z: 1, yOff: 4)
+            + mask(["....##",
+                    "....##"], z: 2, yOff: 6)
+    )
+
+    /// 64 tiles — a broad base under a two-tier crown.
+    static let crown = Layout(
+        id: .crown, displayName: "Crown", mode: .arcade,
+        positions: stack([
+            Layer(6, 6),
+            Layer(5, 4, x: 1, y: 2),
+            Layer(4, 2, x: 2, y: 4)
+        ])
+    )
+
+    /// 84 tiles — the deepest Arcade board, and still six columns wide.
+    /// Roughly half of Classic's tile count at more than twice the tile
+    /// size: this is the board for a player who wants a long game
+    /// without the 144-tile squint.
+    static let mosaic = Layout(
+        id: .mosaic, displayName: "Mosaic", mode: .arcade,
+        positions: stack([
+            Layer(6, 8),
+            Layer(5, 4, x: 1, y: 4),
+            Layer(4, 4, x: 2, y: 4)
+        ])
+    )
+
     // MARK: - Catalog
 
     /// Classic (144-tile) layouts, excluding the `.random` selector.
@@ -459,7 +683,25 @@ enum LayoutCatalog {
     ]
 
     /// Arcade (reduced-count) layouts, excluding `.arcadeRandom`.
-    static let arcadeLayouts: [Layout] = [blossom, lantern, bridge, kite]
+    /// Ordered smallest-first so the picker reads as a difficulty ramp.
+    static let arcadeLayouts: [Layout] = [
+        pebble,    //  24
+        domino,    //  28
+        ladder,    //  30
+        torii,     //  30
+        chevron,   //  34
+        arch,      //  36
+        plus,      //  38
+        ring,      //  40
+        hourglass, //  46
+        bridge,    //  48
+        kite,      //  52
+        steps,     //  52
+        lantern,   //  60
+        crown,     //  64
+        blossom,   //  72
+        mosaic     //  84
+    ]
 
     /// Every concrete layout across all modes.
     static let allLayouts: [Layout] = classicLayouts + arcadeLayouts
@@ -487,6 +729,18 @@ enum LayoutCatalog {
         case .lantern: return lantern
         case .bridge:  return bridge
         case .kite:    return kite
+        case .pebble:    return pebble
+        case .domino:    return domino
+        case .torii:     return torii
+        case .chevron:   return chevron
+        case .ladder:    return ladder
+        case .arch:      return arch
+        case .ring:      return ring
+        case .plus:      return plus
+        case .hourglass: return hourglass
+        case .steps:     return steps
+        case .crown:     return crown
+        case .mosaic:    return mosaic
         }
     }
 
@@ -495,7 +749,9 @@ enum LayoutCatalog {
         switch id {
         case .random, .garden, .pyramid, .turtle, .cross, .diamond, .tower, .bricks:
             return .classic
-        case .arcadeRandom, .blossom, .lantern, .bridge, .kite:
+        case .arcadeRandom, .blossom, .lantern, .bridge, .kite,
+             .pebble, .domino, .torii, .chevron, .ladder, .arch,
+             .ring, .plus, .hourglass, .steps, .crown, .mosaic:
             return .arcade
         }
     }

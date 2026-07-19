@@ -65,17 +65,19 @@ let achievements: [Art] = [
     Art(id: "tilebreak.achievement.comeback_clear",       symbol: "shuffle",                     color: glyphGreen),
 ]
 
-// Arcade leaderboards — one per (layout, metric). The metric picks the glyph
-// (star = score, stopwatch = time) and the layout name is set below the tile,
-// so the eight boards are distinguishable at a glance in the Game Center list.
-let arcadeLayouts = ["blossom": "Blossom", "lantern": "Lantern", "bridge": "Bridge", "kite": "Kite"]
-var leaderboards: [(art: Art, caption: String)] = []
-for (slug, display) in arcadeLayouts.sorted(by: { $0.key < $1.key }) {
-    leaderboards.append((Art(id: "tilebreak.arcade.\(slug).best_score",
-                             symbol: "star.fill", color: glyphRed), display))
-    leaderboards.append((Art(id: "tilebreak.arcade.\(slug).best_time",
-                             symbol: "stopwatch.fill", color: glyphGreen), display))
-}
+// Arcade leaderboards. As of 1.4.0 there are three, not two per layout: score
+// and time are posted size-adjusted to a 72-tile reference, so every Arcade
+// layout shares one board set (see GameCenterID). The per-layout art the old
+// scheme needed is left on disk — those boards are archived, not deleted, and
+// ASC keeps showing their images.
+let leaderboards: [(art: Art, caption: String)] = [
+    (Art(id: "tilebreak.arcade.best_score",
+         symbol: "star.fill", color: glyphRed), "Arcade"),
+    (Art(id: "tilebreak.arcade.best_time",
+         symbol: "stopwatch.fill", color: glyphGreen), "Arcade"),
+    (Art(id: "tilebreak.arcade.layouts_cleared",
+         symbol: "square.grid.3x3.fill", color: glyphGreen), "Layouts"),
+]
 
 // MARK: - Drawing
 

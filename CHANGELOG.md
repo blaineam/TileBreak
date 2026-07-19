@@ -2,6 +2,87 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.4.0] - Unreleased
+
+Arcade expansion: four layouts become sixteen, and the leaderboard
+structure that made that expensive is replaced.
+
+### Added
+- **Twelve new Arcade layouts**, taking Arcade from 4 to 16 and its
+  range from 48-72 tiles to **24-84**: Pebble (24), Domino (28), Ladder
+  (30), Torii (30), Chevron (34), Arch (36), Plus (38), Ring (40),
+  Hourglass (46), Steps (52), Crown (64) and Mosaic (84), alongside the
+  original Bridge, Kite, Lantern and Blossom. The picker is ordered
+  smallest-first, so it reads as a length ramp: Pebble is a two-minute
+  board, Mosaic is a long sit-down that still isn't a squint.
+- **`LayoutCatalog.mask(_:z:xOff:yOff:)`** — builds a layer from ASCII
+  art, so a layout's silhouette is legible in the source instead of
+  being implied by nested loops. Most of the new shapes are a six-line
+  picture of themselves.
+
+### Changed
+- **Arcade's eight per-layout leaderboards are replaced by three shared
+  ones.** The old scheme gave each layout its own score and time boards
+  because score and time both grow with tile count, so a raw shared
+  board would rank the smallest layout first permanently. That reasoning
+  was right, but the fix cost two boards per layout — at sixteen layouts,
+  thirty-two boards, each with a handful of entries.
+
+  A game is a sequence of pair removals and both metrics are very nearly
+  **linear in the number of pairs**, so dividing the board size out makes
+  them comparable. Arcade score and time are now posted **size-adjusted
+  to a 72-tile reference** (`GameCenterID.adjust`), and Arcade has:
+  `tilebreak.arcade.best_score`, `tilebreak.arcade.best_time`, and
+  `tilebreak.arcade.layouts_cleared` — the last one turning a large
+  layout catalog into something to complete rather than merely scroll.
+  Two tests assert the fairness property directly: equal skill, and
+  equal pace, must **tie** across every Arcade layout.
+
+  **Classic is untouched.** Its three boards hold live public history
+  from every release since 1.1.0, they're all 144 tiles so there is
+  nothing to normalise, and adjusting them would silently restate every
+  score already posted.
+
+### Removed
+- **The eight `tilebreak.arcade.<layout>.<metric>` boards are retired.**
+  They were created in App Store Connect on 2026-07-18 and have never
+  been public — 1.3.0, the only version referencing them, had not been
+  released — so no player data is stranded and no migration is needed.
+  They stay in `AppStore/gamecenter.json` with `"archived": true` so
+  `rocket gc --allow-archive` retires them explicitly rather than
+  leaving unexplained orphans in ASC. Note that the new Arcade ids are
+  **new entities, not renames**: `vendorIdentifier` is immutable in ASC,
+  so this is a create-plus-archive. That is only free because the old
+  boards are empty.
+
+### Fixed
+- **Three of the new layouts had tiles floating over holes** — Ladder's
+  rungs sat on the gaps between its solid rows, Ring's upper ring
+  overhung a one-tile-thick band, and Hourglass capped its own pinch.
+  All three were caught by a new test rather than by eye.
+- **Chevron read as a muddled T.** It began as two detached top columns
+  meant to suggest a V; rendered, the eye joined the wide middle band
+  instead of reading the gap. Redesigned as a solid taper.
+
+### Testing
+- **`BoardMetricsTests`** — the sizing arithmetic moved out of
+  `BoardScene` into a pure `BoardMetrics` value type, so the promise
+  Arcade actually makes can be asserted: **every Arcade layout renders
+  tiles at least as large as the roomiest Classic layout**, on a small
+  iPhone, a large iPhone and an iPad. This is the invariant the original
+  Kite violated — a radius-4 diamond spans 9 columns, so it rendered
+  *smaller* tiles than Classic despite holding 52 instead of 144, and
+  nothing about the tile count hinted at it. The column budget is 6;
+  seven fails the test on a large iPhone.
+- **`ArcadeLayoutTests`** — even tile counts, no duplicate positions, no
+  tile floating above a gap, catalog/mode wiring agreeing across three
+  separate exhaustive switches, every layout fully unstackable, and the
+  real generator dealing a solvable board for every layout under both
+  rule sets.
+- Every layout was also rendered and inspected on all three device
+  sizes, which is how Chevron's silhouette problem was found — a layout
+  can pass every structural test and still look wrong.
+
 ## [1.3.0] - 2026-07-18
 
 Variety pass: a new mode, Game Center achievements and per-mode
