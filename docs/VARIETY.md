@@ -19,12 +19,30 @@ plumbing (so new per-game rules have somewhere to live).
 ## Implemented
 
 ### Arcade mode — reduced tile counts, larger tiles
-**Effort: M (done).** Four layouts at 48–72 tiles, tracked separately
+**Effort: M (done).** Sixteen layouts at 24–84 tiles, tracked separately
 from Classic. The real win is structural: `Layout` now carries
 `tileCount`, and `SolvableGenerator` deals to whatever a layout
 declares, so *any* future board of any even size costs roughly a dozen
 lines. Everything below that involves new boards is cheaper because of
 this.
+
+Two constraints learned by doing, both now enforced by tests:
+
+- **The grid footprint is what sets tile size, not the tile count.**
+  Arcade's budget is 6 columns. A wider board renders *smaller* tiles
+  than Classic and has no reason to exist. `BoardMetricsTests` measures
+  this on three device sizes.
+- **Leaderboards must not be per-layout.** Doing so costs two boards per
+  layout and does not scale past a handful. Size-adjusting the metric
+  (see below) collapses it to a fixed three.
+
+### One Arcade leaderboard set, however many layouts
+**Effort: S (done, 1.4.0).** Score and time are both close to linear in
+the number of pairs, so posting them normalised to a 72-tile reference
+makes every Arcade layout directly comparable on one board. This is what
+made "many more layouts" affordable — the per-layout scheme would have
+meant 32 boards. Tests assert that equal skill and equal pace *tie*
+across every layout, which is the property the scheme exists to provide.
 
 ### Achievements
 **Effort: M (done).** 19 goals spanning speed, precision, combos,
@@ -78,14 +96,21 @@ a rotating modifier) and with achievements, so its value compounds with
 whatever is built first. Start with two or three, not all five.
 
 ### 3. More layouts
-**Effort: XS each. Recommendation: do continuously, as filler.**
+**Effort: XS each. Recommendation: done in bulk for 1.4.0; keep adding as filler.**
 
-Now that tile count is a parameter and `LayoutCatalog.stack(_:)` exists,
-a new board is a handful of numbers plus a catalog entry. There is no
-architectural work left here — it is content.
+Now that tile count is a parameter and `LayoutCatalog.stack(_:)` /
+`mask(_:z:)` exist, a new board is a handful of numbers or a six-line
+ASCII picture plus a catalog entry. There is no architectural work left
+here — it is content.
 
-Cheapest possible variety. Worth adding a couple whenever something
-else is being touched, rather than as a project of its own.
+1.4.0 took Arcade from 4 layouts to 16. Two lessons for the next batch:
+
+1. **Stay inside 6 columns** or the layout renders smaller tiles than
+   Classic. The test will catch it, but design to the budget.
+2. **Render every layout before shipping it.** Structural tests catch
+   floating tiles and unsolvable pockets; they cannot tell you a
+   silhouette reads as the wrong shape. Chevron passed every test and
+   still looked like a T until it was actually looked at.
 
 ---
 

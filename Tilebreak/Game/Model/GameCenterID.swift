@@ -72,6 +72,14 @@ enum GameCenterID {
 
     // MARK: - Leaderboards
 
+    /// The board size Arcade results are normalised to. See
+    /// ``adjust(_:tiles:)``.
+    ///
+    /// 72 is the middle of the Arcade range and the size of `blossom`,
+    /// so an adjusted number stays in the same ballpark as a raw one and
+    /// doesn't read as a made-up unit to the player.
+    static let arcadeReferenceTiles = 72
+
     /// Vendor identifier for a leaderboard, or nil when this combination
     /// isn't ranked.
     ///
@@ -82,16 +90,33 @@ enum GameCenterID {
     /// score. Reusing them keeps every existing player's history intact
     /// instead of orphaning it behind a new identifier.
     ///
-    /// **Arcade** layouts run 48–72 tiles (Bridge 48, Kite 52, Lantern
-    /// 60, Blossom 72). Time and score both scale with tile count, so one
-    /// shared Arcade board would just rank Bridge above everything else
-    /// forever. Each Arcade layout therefore gets its own boards.
+    /// **Arcade** shares one board set too, which it did not always do.
     ///
-    /// Combo is Classic-only: the combo ceiling is a function of how many
-    /// tiles are free at once, which a 48-tile board structurally caps far
-    /// below a 144-tile one. Per-layout Arcade combo boards would be four
-    /// more boards measuring mostly the layout. Combo milestones are
-    /// covered by the `combo8` / `combo12` achievements instead.
+    /// The original scheme gave every Arcade layout its own score and
+    /// time boards. The reasoning was sound as far as it went: score and
+    /// time both grow with tile count, so posting a 24-tile Pebble clear
+    /// and an 84-tile Mosaic clear to the same raw board ranks Pebble
+    /// first permanently, and that is a structural bug rather than a
+    /// close-run competition. But the fix doesn't scale — it cost two
+    /// boards per layout, and at sixteen Arcade layouts that is
+    /// thirty-two boards nobody wants to scroll, each with a handful of
+    /// entries.
+    ///
+    /// The observation that makes one shared board work: a game is a
+    /// sequence of pair removals, and *both* metrics are very nearly
+    /// linear in the number of pairs. Score accrues per match; time
+    /// accrues per match. So dividing out the board size — see
+    /// ``adjust(_:tiles:)`` — makes a 24-tile clear and an 84-tile clear
+    /// directly comparable, and the layout stops being the thing the
+    /// board measures. Two boards for all of Arcade, however many
+    /// layouts it grows to.
+    ///
+    /// Combo is Classic-only. The combo ceiling is a function of how many
+    /// tiles are free at once, which a small board structurally caps far
+    /// below a 144-tile one, and unlike score and time that relationship
+    /// isn't linear in anything we can divide out honestly. Combo
+    /// milestones are covered by the `combo8` / `combo12` achievements
+    /// instead.
     static func leaderboard(mode: GameMode,
                             layoutId: Layout.ID,
                             metric: Metric) -> String? {
@@ -101,34 +126,47 @@ enum GameCenterID {
             return "tilebreak.\(metric.rawValue)"
 
         case .arcade:
-            guard let slug = arcadeSlug(layoutId) else { return nil }
+            // Guard against a random *selector* leaking through: a
+            // finished game always carries the concrete layout it was
+            // resolved to, and declining is better than posting a game
+            // that never really happened on a named board.
+            guard LayoutCatalog.mode(for: layoutId) == .arcade,
+                  layoutId != .arcadeRandom else { return nil }
             switch metric {
             case .score, .time:
-                return "tilebreak.arcade.\(slug).\(metric.rawValue)"
+                // One board per metric for all of Arcade — the value is
+                // size-adjusted, not raw.
+                return "tilebreak.arcade.\(metric.rawValue)"
             case .combo:
-                // Not ranked per Arcade layout — see doc comment.
+                // Not ranked in Arcade — see doc comment.
                 return nil
             }
         }
     }
 
-    /// Slug for a concrete Arcade layout.
+    /// Arcade's third board: how many distinct Arcade layouts a player
+    /// has cleared. Not derived from a single game, so it isn't part of
+    /// ``Metric``.
     ///
-    /// Returns nil for the `.arcadeRandom` selector and for every Classic
-    /// layout. `GameState` resolves a random selector to a concrete
-    /// layout before play begins, so a finished game never carries a
-    /// selector — but a nil here degrades to "don't submit" rather than
-    /// posting to a fabricated identifier.
-    private static func arcadeSlug(_ layoutId: Layout.ID) -> String? {
-        switch layoutId {
-        case .blossom: return "blossom"
-        case .lantern: return "lantern"
-        case .bridge:  return "bridge"
-        case .kite:    return "kite"
-        case .random, .arcadeRandom,
-             .garden, .pyramid, .turtle, .cross, .diamond, .tower, .bricks:
-            return nil
-        }
+    /// This is what makes a large layout catalog a feature rather than a
+    /// menu. It's also the only Arcade board that is *inherently* fair
+    /// across tile counts, because tile count doesn't enter into it.
+    static let arcadeLayoutsClearedBoard = "tilebreak.arcade.layouts_cleared"
+
+    /// Normalises a size-dependent value to ``arcadeReferenceTiles``.
+    ///
+    /// Both directions matter. A 24-tile Pebble clear is scaled *up*
+    /// (its score and its time are each multiplied by 72/24), and an
+    /// 84-tile Mosaic clear is scaled *down*. After the adjustment the
+    /// question a board answers is "how well did you play per tile",
+    /// which is the same question for every layout.
+    ///
+    /// Returns nil for a non-positive tile count rather than dividing by
+    /// zero — a result that claims a zero-tile board is corrupt, and
+    /// silently posting a garbage value is worse than posting nothing.
+    static func adjust(_ value: Int, tiles: Int) -> Int? {
+        guard tiles > 0, value >= 0 else { return nil }
+        return Int((Double(value) * Double(arcadeReferenceTiles) / Double(tiles)).rounded())
     }
 
     /// Every leaderboard identifier the app can submit to.
@@ -139,13 +177,17 @@ enum GameCenterID {
                 ids.append(id)
             }
         }
-        for layout in LayoutCatalog.arcadeLayouts {
+        // Arcade's boards are shared, so one representative layout
+        // enumerates them all. Iterating every layout would just append
+        // the same two identifiers sixteen times.
+        if let first = LayoutCatalog.arcadeLayouts.first {
             for metric in Metric.allCases {
-                if let id = leaderboard(mode: .arcade, layoutId: layout.id, metric: metric) {
+                if let id = leaderboard(mode: .arcade, layoutId: first.id, metric: metric) {
                     ids.append(id)
                 }
             }
         }
+        ids.append(arcadeLayoutsClearedBoard)
         return ids
     }
 
@@ -156,20 +198,37 @@ enum GameCenterID {
     /// 40 seconds is not a 40-second clear, and posting it would put an
     /// unbeatable bogus entry at the top of the fastest-clear board.
     /// Score and combo stand on their own either way.
-    static func submissions(for result: GameResult) -> [(id: String, value: Int)] {
+    ///
+    /// `arcadeLayoutsCleared` is the count of distinct Arcade layouts the
+    /// player has ever cleared, which only ``AchievementProgress`` knows.
+    /// Passing nil simply omits that board.
+    static func submissions(for result: GameResult,
+                            arcadeLayoutsCleared: Int? = nil) -> [(id: String, value: Int)] {
         var out: [(String, Int)] = []
+        let isArcade = result.mode == .arcade
 
-        if let id = leaderboard(mode: result.mode, layoutId: result.layoutId, metric: .score) {
-            out.append((id, result.score))
+        // Arcade posts size-adjusted values; Classic posts raw ones (all
+        // Classic boards are 144 tiles, so there is nothing to adjust).
+        func value(_ raw: Int) -> Int? {
+            isArcade ? adjust(raw, tiles: result.startingTileCount) : raw
+        }
+
+        if let id = leaderboard(mode: result.mode, layoutId: result.layoutId, metric: .score),
+           let v = value(result.score) {
+            out.append((id, v))
         }
         if let id = leaderboard(mode: result.mode, layoutId: result.layoutId, metric: .combo) {
             out.append((id, max(1, result.bestCombo)))
         }
         if result.won,
-           let id = leaderboard(mode: result.mode, layoutId: result.layoutId, metric: .time) {
-            // Centiseconds — the unit an ELAPSED_TIME_CENTISECOND
-            // leaderboard is configured to format in ASC.
-            out.append((id, max(0, Int(result.elapsedSeconds * 100))))
+           let id = leaderboard(mode: result.mode, layoutId: result.layoutId, metric: .time),
+           // Centiseconds — the unit an ELAPSED_TIME_CENTISECOND
+           // leaderboard is configured to format in ASC.
+           let v = value(max(0, Int(result.elapsedSeconds * 100))) {
+            out.append((id, v))
+        }
+        if isArcade, let cleared = arcadeLayoutsCleared, cleared > 0 {
+            out.append((arcadeLayoutsClearedBoard, cleared))
         }
         return out
     }

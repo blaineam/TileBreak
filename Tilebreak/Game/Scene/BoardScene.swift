@@ -84,66 +84,20 @@ final class BoardScene: SKScene {
         populate(with: board, theme: theme, faceSet: faceSet)
     }
 
+    /// Sizing lives in ``BoardMetrics`` — a pure value type with no
+    /// UIKit or SpriteKit in it — so `BoardMetricsTests` can assert that
+    /// every Arcade layout really does render larger tiles than Classic.
+    /// That invariant is invisible from a layout's tile count alone and
+    /// has been violated before (see BoardMetrics' doc comment).
     private func computeMetrics(for layout: Layout) {
-        let bounds = layout.bounds
-        let cols = CGFloat(bounds.xRange.upperBound - bounds.xRange.lowerBound) / 2.0
-        let rows = CGFloat(bounds.yRange.upperBound - bounds.yRange.lowerBound) / 2.0
-        let zMax = CGFloat(bounds.zMax)
-
-        // Reserves matched to the actual SwiftUI overlay heights in
-        // GameView: HUD bar + status bar at top, controls bar + home
-        // indicator at bottom. iPhone uses proportional reserves with a
-        // floor for shorter devices (mini, SE). iPad uses fixed values
-        // — the HUD doesn't grow with screen size, so scaling reserves
-        // by height was over-reserving ~190px on top + ~206px on bottom
-        // and leaving the board way too short for tile_w * cols to
-        // equal screen width.
-        let isPad = UIDevice.current.userInterfaceIdiom == .pad
-        let topReserve: CGFloat = isPad ? 100 : max(118, size.height * 0.135)
-        let bottomReserve: CGFloat = isPad ? 120 : max(128, size.height * 0.150)
-        let sideMargin: CGFloat = size.width * 0.010
-
-        let availableW = size.width - sideMargin * 2
-        let availableH = size.height - topReserve - bottomReserve
-
-        // Classic narrow Mahjong aspect everywhere — same shape on
-        // iPhone and iPad so the tile reads the same. On iPad portrait
-        // the 7-col layouts can't simultaneously fill width AND fit
-        // height at this aspect (the screen is too tall), so the board
-        // is centered with side margins. Better than skewing the tile
-        // shape just to fill pixels.
-        let aspect: CGFloat = 0.78
-
-        // Each stack layer lifts a tile this fraction of its own
-        // height. MUST match TileNode.bevelDepth ratio (0.12). When
-        // lift > bevel, upper tiles "hover" above the layer below.
-        // When lift = bevel, the side wall meets the layer below
-        // cleanly. 0.12 keeps the stack readable as 3D depth
-        // without the heaviness the older 0.16 / 0.32 caused.
-        let liftRatio: CGFloat = 0.12
-
-        let effectiveRows = rows + zMax * liftRatio
-
-        let tileHByWidth  = (availableW / cols) / aspect
-        let tileHByHeight = availableH / effectiveRows
-        // Strict fit on both axes. The old iPad scale-up cap (1.2×
-        // height-fit) was a workaround for tile nodes being sized
-        // too small on iPad — that root cause is fixed now (didChangeSize
-        // rebuilds nodes at the correct size), so we can fit cleanly.
-        let tileH = min(tileHByWidth, tileHByHeight)
-        let tileW = tileH * aspect
-        tileSize = CGSize(width: tileW, height: tileH)
-        stackLift = tileH * liftRatio
-
-        let totalW = cols * tileW
-        let totalH = rows * tileH + zMax * stackLift
-
-        let originX = (size.width - totalW) / 2
-            - CGFloat(bounds.xRange.lowerBound) / 2.0 * tileW
-        let centerY = bottomReserve + (size.height - topReserve - bottomReserve) / 2
-        let originY = centerY - totalH / 2
-            - CGFloat(bounds.yRange.lowerBound) / 2.0 * tileH
-        origin = CGPoint(x: originX, y: originY)
+        let metrics = BoardMetrics(
+            layout: layout,
+            size: size,
+            isPad: UIDevice.current.userInterfaceIdiom == .pad
+        )
+        tileSize = metrics.tileSize
+        stackLift = metrics.stackLift
+        origin = metrics.origin
     }
 
     private func point(for position: Position) -> CGPoint {

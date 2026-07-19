@@ -326,9 +326,21 @@ struct GameView: View {
         newHighScoreRank = list.insert(entry)
         PersistenceStore.saveHighScores(list)
         // Mirror to Game Center if the player is signed in. Routing to
-        // the right boards (Classic's shared set, or this Arcade
-        // layout's own) is GameCenterID's job.
-        GameCenterService.shared.submit(result: game.result())
+        // the right boards — and size-adjusting Arcade's values so every
+        // Arcade layout shares one fair board — is GameCenterID's job.
+        //
+        // Arcade's layouts-cleared board needs the count *including* this
+        // game. `recordAchievements()` folds the result into the
+        // persisted record, but it runs after this, so the count is
+        // derived here rather than depending on which of the two goes
+        // first.
+        let result = game.result()
+        var cleared = PersistenceStore.loadAchievements().layoutsCleared
+        if result.won { cleared.insert(result.layoutId) }
+        GameCenterService.shared.submit(
+            result: result,
+            arcadeLayoutsCleared: cleared.count { LayoutCatalog.mode(for: $0) == .arcade }
+        )
     }
 
     /// Folds the finished game into the achievement record. Called for

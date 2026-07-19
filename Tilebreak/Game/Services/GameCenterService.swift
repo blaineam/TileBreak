@@ -63,15 +63,21 @@ final class GameCenterService: NSObject {
 
     /// Mirrors a finished game to the leaderboards that apply to it.
     ///
-    /// Which boards those are — and in Arcade's case which *layout's*
-    /// boards — is decided by ``GameCenterID/submissions(for:)``, so the
-    /// mode/layout routing is unit-tested rather than living in this
+    /// Which boards those are — and what value each one gets, since
+    /// Arcade posts size-adjusted numbers rather than raw ones — is
+    /// decided by ``GameCenterID/submissions(for:arcadeLayoutsCleared:)``,
+    /// so the routing is unit-tested rather than living in this
     /// device-framework-bound file. Silent no-op when the player isn't
     /// signed in; the local high-score table has already been written by
     /// the caller either way.
-    func submit(result: GameResult) {
+    ///
+    /// `arcadeLayoutsCleared` must already include the game being
+    /// submitted, since the caller knows the outcome and this doesn't.
+    func submit(result: GameResult, arcadeLayoutsCleared: Int? = nil) {
         guard isAuthenticated else { return }
-        let submissions = GameCenterID.submissions(for: result)
+        let submissions = GameCenterID.submissions(
+            for: result, arcadeLayoutsCleared: arcadeLayoutsCleared
+        )
         Task {
             for submission in submissions {
                 await submitScore(submission.value, toLeaderboardID: submission.id)
