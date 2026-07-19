@@ -83,6 +83,38 @@ structure that made that expensive is replaced.
   sizes, which is how Chevron's silhouette problem was found — a layout
   can pass every structural test and still look wrong.
 
+## [1.3.1] - Unreleased
+
+### Changed
+- **App Store screenshots now show what the app actually does.** The
+  listing had carried 1.2.0's six Classic boards through 1.3.0, so it
+  depicted none of Arcade, the achievement gallery, the score tables or
+  the end-of-game screen. The new nine-shot set leads with Arcade —
+  large tiles survive App Store thumbnail scaling in a way a 144-tile
+  Classic board does not — keeps Classic in the second slot as the core
+  mode, and adds three arcade silhouettes (Blossom, Torii, Crown), the
+  end screen with its previous-best dates, the achievement gallery, and
+  both score tables. Themes are distributed across the set so all six
+  still appear.
+
+### Fixed (tooling)
+- **`Tools/capture_screenshots.sh` reaches the screens that needed
+  state.** Achievements and high scores are seeded as demo JSON into the
+  freshly-installed simulator container by `Tools/seed_screenshot_state.swift`,
+  and the end-of-game overlay is rendered through the existing `#if DEBUG`
+  harness — no test-only code was added to the app, and nothing real ever
+  reaches a frame. The seed generator mirrors the persisted Codable shapes
+  rather than hand-writing JSON, because Swift encodes enum-keyed
+  dictionaries as flat key/value arrays, not objects.
+- **The status-bar leak guard no longer fails clean iPad frames.** Its
+  default 6% scan strip is sized for an iPhone; on the iPad's 2752px
+  canvas it reached into the game HUD and read "TIME"/"0:04" as a foreign
+  breadcrumb. The iPad leg now scans 3.2%, which still covers the
+  breadcrumb slot (y≈31px) completely.
+- Capture builds now use `/tmp/tilebreak-shots-*` instead of in-repo
+  `.build-screenshots-*`, and the iPad simulator is the M5 (the M4 model
+  no longer exists in the installed runtime).
+
 ## [1.3.0] - 2026-07-18
 
 Variety pass: a new mode, Game Center achievements and per-mode
