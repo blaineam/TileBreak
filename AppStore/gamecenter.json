@@ -1,10 +1,65 @@
 {
   "locale": "en-US",
-  "leaderboards": [
-    { "id": "tilebreak.best_score", "referenceName": "Best Score",   "name": "Best Score",   "formatter": "INTEGER",                  "sort": "DESC" },
-    { "id": "tilebreak.best_time",  "referenceName": "Fastest Time", "name": "Fastest Time", "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC" },
-    { "id": "tilebreak.best_combo", "referenceName": "Best Combo",   "name": "Best Combo",   "formatter": "INTEGER",                  "sort": "DESC" }
+
+  "_comment": [
+    "Game Center configuration, pushed to App Store Connect with `rocket gc Tilebreak`.",
+    "Idempotent: existing entities are left alone, missing ones are created.",
+    "",
+    "IDENTIFIERS HERE MUST MATCH Tilebreak/Game/Model/GameCenterID.swift EXACTLY.",
+    "GameKit fails silently on an unknown identifier, so a typo looks like a",
+    "working integration. GameCenterIDTests diffs this file against the Swift",
+    "source and fails the build on any drift.",
+    "",
+    "LEADERBOARD GROUPING: Classic layouts are all 144 tiles and share one board",
+    "set (the three original tilebreak.* ids, which already hold Classic-only",
+    "history). Arcade layouts run 48-72 tiles, so score and time are not",
+    "comparable across them and each gets its own boards. Combo is Classic-only;",
+    "the combo ceiling is mostly a function of board size."
   ],
+
+  "leaderboards": [
+    { "id": "tilebreak.best_score", "referenceName": "Classic - Best Score",    "name": "Classic - Best Score",    "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.best_time",  "referenceName": "Classic - Fastest Clear", "name": "Classic - Fastest Clear", "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC"  },
+    { "id": "tilebreak.best_combo", "referenceName": "Classic - Best Combo",    "name": "Classic - Best Combo",    "formatter": "INTEGER",                  "sort": "DESC" },
+
+    { "id": "tilebreak.arcade.blossom.best_score", "referenceName": "Arcade Blossom - Best Score",    "name": "Arcade Blossom - Best Score",    "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.arcade.blossom.best_time",  "referenceName": "Arcade Blossom - Fastest Clear", "name": "Arcade Blossom - Fastest Clear", "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC"  },
+    { "id": "tilebreak.arcade.lantern.best_score", "referenceName": "Arcade Lantern - Best Score",    "name": "Arcade Lantern - Best Score",    "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.arcade.lantern.best_time",  "referenceName": "Arcade Lantern - Fastest Clear", "name": "Arcade Lantern - Fastest Clear", "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC"  },
+    { "id": "tilebreak.arcade.bridge.best_score",  "referenceName": "Arcade Bridge - Best Score",     "name": "Arcade Bridge - Best Score",     "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.arcade.bridge.best_time",   "referenceName": "Arcade Bridge - Fastest Clear",  "name": "Arcade Bridge - Fastest Clear",  "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC"  },
+    { "id": "tilebreak.arcade.kite.best_score",    "referenceName": "Arcade Kite - Best Score",       "name": "Arcade Kite - Best Score",       "formatter": "INTEGER",                  "sort": "DESC" },
+    { "id": "tilebreak.arcade.kite.best_time",     "referenceName": "Arcade Kite - Fastest Clear",    "name": "Arcade Kite - Fastest Clear",    "formatter": "ELAPSED_TIME_CENTISECOND", "sort": "ASC"  }
+  ],
+
+  "achievements": [
+    { "id": "tilebreak.achievement.first_clear",          "referenceName": "First Light",        "name": "First Light",        "points": 5,   "description": "Clear your first board." },
+    { "id": "tilebreak.achievement.ten_clears",           "referenceName": "Regular",            "name": "Regular",            "points": 25,  "description": "Clear 10 boards." },
+    { "id": "tilebreak.achievement.fifty_clears",         "referenceName": "Devoted",            "name": "Devoted",            "points": 75,  "description": "Clear 50 boards." },
+
+    { "id": "tilebreak.achievement.arcade_sprint",        "referenceName": "Sprint",             "name": "Sprint",             "points": 25,  "description": "Clear any Arcade board in under 3 minutes." },
+    { "id": "tilebreak.achievement.arcade_blitz",         "referenceName": "Blitz",              "name": "Blitz",              "points": 75,  "description": "Clear any Arcade board in under 90 seconds." },
+    { "id": "tilebreak.achievement.classic_speedrun",     "referenceName": "Clockwork",          "name": "Clockwork",          "points": 75,  "description": "Clear a Classic board in under 8 minutes." },
+
+    { "id": "tilebreak.achievement.flawless",             "referenceName": "Flawless",           "name": "Flawless",           "points": 50,  "description": "Clear a board without a hint, undo or shuffle." },
+    { "id": "tilebreak.achievement.no_undo_classic",      "referenceName": "No Second Guesses",  "name": "No Second Guesses",  "points": 25,  "description": "Clear a Classic board without a single undo." },
+    { "id": "tilebreak.achievement.tool_free_streak",     "referenceName": "Purist",             "name": "Purist",             "points": 75,  "description": "Clear 3 boards in a row without using any tools." },
+
+    { "id": "tilebreak.achievement.combo_8",              "referenceName": "On a Roll",          "name": "On a Roll",          "points": 25,  "description": "Reach an 8x combo." },
+    { "id": "tilebreak.achievement.combo_12",             "referenceName": "Unbroken",           "name": "Unbroken",           "points": 75,  "description": "Reach a 12x combo." },
+
+    { "id": "tilebreak.achievement.every_arcade_layout",  "referenceName": "Arcade Tour",        "name": "Arcade Tour",        "points": 50,  "description": "Clear every Arcade layout at least once." },
+    { "id": "tilebreak.achievement.every_classic_layout", "referenceName": "Grand Tour",         "name": "Grand Tour",         "points": 75,  "description": "Clear every Classic layout at least once." },
+    { "id": "tilebreak.achievement.both_modes",           "referenceName": "Well Rounded",       "name": "Well Rounded",       "points": 15,  "description": "Clear a board in both Classic and Arcade." },
+
+    { "id": "tilebreak.achievement.score_25k",            "referenceName": "High Roller",        "name": "High Roller",        "points": 50,  "description": "Score 25,000 in a single Classic game." },
+    { "id": "tilebreak.achievement.arcade_score_15k",     "referenceName": "Arcade Ace",         "name": "Arcade Ace",         "points": 50,  "description": "Score 15,000 in a single Arcade game." },
+
+    { "id": "tilebreak.achievement.three_day_streak",     "referenceName": "Habit",              "name": "Habit",              "points": 25,  "description": "Play on 3 days in a row." },
+    { "id": "tilebreak.achievement.seven_day_streak",     "referenceName": "Ritual",             "name": "Ritual",             "points": 100, "description": "Play on 7 days in a row." },
+    { "id": "tilebreak.achievement.comeback_clear",       "referenceName": "Rescued",            "name": "Rescued",            "points": 15,  "description": "Clear a board after shuffling out of a dead end." }
+  ],
+
   "challenges": [
     {
       "id": "tilebreak.challenge.best_score",
@@ -12,7 +67,7 @@
       "leaderboard": "tilebreak.best_score",
       "repeatable": true,
       "name": "Beat My Score",
-      "description": "I cleared the board — top my Tilebreak score before time runs out!"
+      "description": "I cleared the board - top my Tilebreak score before time runs out!"
     }
   ]
 }

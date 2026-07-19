@@ -378,3 +378,54 @@ enum TapOutcome: Sendable {
     case invalid
     case matched(firstId: Int, secondId: Int)
 }
+
+#if DEBUG
+extension GameState {
+    /// Builds a game that is already *finished*, for visually inspecting
+    /// ``EndOverlay``.
+    ///
+    /// Why this exists: reaching the real end screen means making every
+    /// match on the board — 24 pairs on the smallest Arcade layout, 72 on
+    /// Classic — and `simctl` has no tap primitive to drive that. The
+    /// overlay is nonetheless one of the highest-traffic screens in the
+    /// app (it reports the run, shows previous-best dates, and announces
+    /// achievement unlocks), so shipping it unseen is the wrong trade.
+    ///
+    /// This lives inside `GameState.swift` because the fields it sets are
+    /// `private(set)` — file-scoped setters. It is wrapped in `#if DEBUG`,
+    /// so it does not exist in a Release build at all: no dead code
+    /// ships, and no production path can reach it.
+    ///
+    /// Driven by the `-TilebreakEndOverlayPreview` launch argument; see
+    /// `RootView`.
+    static func debugFinished(layout: Layout.ID = .garden,
+                              won: Bool = true,
+                              score: Int = 18_640,
+                              elapsed: TimeInterval = 372,
+                              bestCombo: Int = 9,
+                              matches: Int = 71,
+                              undos: Int = 1,
+                              hints: Int = 2,
+                              shuffles: Int = 1) -> GameState {
+        let resolved = LayoutCatalog.layout(for: layout)
+        let state = GameState(layout: resolved, rules: .american)
+        // A cleared board has no tiles left. Without this the overlay's
+        // "matches" row reads "71 of 143" — it derives the denominator
+        // from tiles still standing — which looks like a bug in the
+        // overlay when it's really just an unfaithful fixture.
+        if won { state.board = Board(layout: resolved, tiles: [:]) }
+        state.score = score
+        state.bestCombo = bestCombo
+        state.matches = matches
+        state.undosUsed = undos
+        state.hintsUsed = hints
+        state.shufflesUsed = shuffles
+        // Bank the elapsed time and stop the clock, so the overlay shows
+        // a stable figure instead of one ticking upward behind it.
+        state.accrued = elapsed
+        state.runningSince = nil
+        if won { state.didWin = true } else { state.didDeadlock = true }
+        return state
+    }
+}
+#endif

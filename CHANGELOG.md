@@ -2,9 +2,10 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [Unreleased]
+## [1.3.0] - 2026-07-18
 
-Variety pass: a new mode, achievements, and a timer correctness fix.
+Variety pass: a new mode, Game Center achievements and per-mode
+leaderboards, and a timer correctness fix.
 
 ### Added
 - **Arcade mode** — four layouts at 48-72 tiles (Blossom 72, Lantern 60,
@@ -16,10 +17,27 @@ Variety pass: a new mode, achievements, and a timer correctness fix.
   and `mode`, and `SolvableGenerator` deals to whatever a layout declares
   instead of requiring exactly 144. A new board is now a handful of
   numbers via the new `LayoutCatalog.stack(_:)` builder.
-- **Achievements** — 19 local achievements across speed, precision,
-  combos, exploration, score and persistence, with a gallery showing
-  locked goals and unlock dates. Local only; see `docs/ACHIEVEMENTS.md`
-  for why, and what wiring them to Game Center would involve.
+- **Achievements** — 19 achievements across speed, precision, combos,
+  exploration, score and persistence, with a gallery showing locked
+  goals and unlock dates. Unlocks are stored locally and **mirrored to
+  Game Center**; the local record stays the source of truth, so a player
+  who declines Game Center keeps the full experience and their profile
+  is backfilled the next time they sign in. See `docs/ACHIEVEMENTS.md`.
+- **Per-mode Game Center leaderboards.** Classic keeps the three
+  original boards (best score, fastest clear, best combo) — every entry
+  already on them is a Classic score, so history carries over intact.
+  Each **Arcade layout gets its own** score and time boards: Arcade
+  layouts run 48-72 tiles, so a shared board would rank Bridge (48)
+  above everything else permanently. Eleven boards in total; Arcade and
+  Classic scores can no longer mix.
+- **Leaderboard routing is unit-tested.** Which boards a finished game
+  reports to — and the rule that a *time* is only ever posted for a win,
+  since a board that deadlocked at 40 seconds is not a 40-second clear —
+  now lives in `GameCenterID` and is covered by tests, rather than being
+  an incidental consequence of where the submit call happened to sit.
+- **`Tools/generate_gamecenter_art.swift`** — generates the 512x512
+  artwork ASC requires per leaderboard and achievement, reusing each
+  achievement's own SF Symbol so Game Center and the in-app list match.
 - **Previous-best dates on the game-over screen** — stat rows now read
   "best 12,340 · Jun 3, 2026", and "new best · was 12,340 (Jun 3, 2026)"
   when beaten.
@@ -29,6 +47,7 @@ Variety pass: a new mode, achievements, and a timer correctness fix.
   recommendation. A menu, not a commitment.
 
 ### Fixed
+
 - **The game clock no longer counts time spent away from the game.**
   Backgrounding a game at 0:04 and returning a minute later showed 1:04
   with the Paused overlay up the whole time. Two causes: `isPaused`'s

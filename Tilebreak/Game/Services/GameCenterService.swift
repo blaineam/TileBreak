@@ -14,6 +14,13 @@ import UIKit
 final class GameCenterService: NSObject {
     static let shared = GameCenterService()
 
+    /// The Classic board set. Arcade boards are per-layout and addressed
+    /// through ``GameCenterID`` rather than an enum, since they're keyed
+    /// by layout rather than being a fixed list.
+    ///
+    /// These three identifiers predate Arcade, so everything already on
+    /// them is a Classic score — reusing them for Classic keeps existing
+    /// players' history rather than orphaning it.
     enum LeaderboardID: String, CaseIterable {
         case bestScore = "tilebreak.best_score"
         case bestTime  = "tilebreak.best_time"
@@ -44,13 +51,36 @@ final class GameCenterService: NSObject {
                 return
             }
             self.isAuthenticated = GKLocalPlayer.local.isAuthenticated
+            // Backfill anything unlocked before sign-in (or unlocked on
+            // another device). No-op when nothing is unlocked yet.
+            if self.isAuthenticated {
+                self.syncAchievements(from: PersistenceStore.loadAchievements())
+            }
         }
     }
 
     // MARK: - Submitting scores
 
-    /// Submits a completed game's stats to all three global leaderboards.
-    /// Silent no-op if the player isn't authenticated.
+    /// Mirrors a finished game to the leaderboards that apply to it.
+    ///
+    /// Which boards those are — and in Arcade's case which *layout's*
+    /// boards — is decided by ``GameCenterID/submissions(for:)``, so the
+    /// mode/layout routing is unit-tested rather than living in this
+    /// device-framework-bound file. Silent no-op when the player isn't
+    /// signed in; the local high-score table has already been written by
+    /// the caller either way.
+    func submit(result: GameResult) {
+        guard isAuthenticated else { return }
+        let submissions = GameCenterID.submissions(for: result)
+        Task {
+            for submission in submissions {
+                await submitScore(submission.value, toLeaderboardID: submission.id)
+            }
+        }
+    }
+
+    /// Legacy shape, kept for the challenge flow which only has loose
+    /// stats to hand. Classic-only by construction.
     func submit(score: Int, timeSeconds: TimeInterval, bestCombo: Int) {
         guard isAuthenticated else { return }
         Task { [score, timeSeconds, bestCombo] in
@@ -64,13 +94,66 @@ final class GameCenterService: NSObject {
         }
     }
 
+    // MARK: - Achievements
+
+    /// Mirrors newly-unlocked achievements to Game Center.
+    ///
+    /// ``AchievementStore`` remains the source of truth — it has already
+    /// persisted these unlocks locally before this is called, and the
+    /// unlock banner is driven from that record, not from here. This only
+    /// pushes the same facts to Game Center so they show up on the
+    /// player's profile.
+    ///
+    /// Every achievement Tilebreak reports is all-or-nothing, so
+    /// `percentComplete` is always 100: the local rules decide *whether*
+    /// something is unlocked, and a partially-complete GKAchievement
+    /// would be a second, competing source of truth.
+    func report(unlocked achievements: [Achievement]) {
+        guard isAuthenticated, !achievements.isEmpty else { return }
+        let ids = achievements.map { GameCenterID.achievement($0.id) }
+        Task {
+            let reports: [GKAchievement] = ids.map { id in
+                let achievement = GKAchievement(identifier: id)
+                achievement.percentComplete = 100
+                // The system unlock banner is Game Center's; ours already
+                // showed on the end screen, so suppress the duplicate.
+                achievement.showsCompletionBanner = false
+                return achievement
+            }
+            do {
+                try await GKAchievement.report(reports)
+            } catch {
+                lastError = error
+            }
+        }
+    }
+
+    /// Re-reports every locally-unlocked achievement.
+    ///
+    /// Covers the case that matters most in practice: a player who
+    /// unlocked things *before* signing in to Game Center, or who signed
+    /// in on a new device. Without this their profile would stay empty
+    /// forever, since `report(unlocked:)` only ever fires on the game
+    /// that unlocks something. Reporting an already-reported achievement
+    /// is a no-op on Apple's side, so this is safe to call on every
+    /// successful authentication.
+    func syncAchievements(from progress: AchievementProgress) {
+        guard isAuthenticated else { return }
+        let unlocked = AchievementCatalog.all.filter { progress.isUnlocked($0.id) }
+        report(unlocked: unlocked)
+    }
+
     private func submitScore(_ value: Int, to board: LeaderboardID) async {
+        await submitScore(value, toLeaderboardID: board.rawValue)
+    }
+
+    private func submitScore(_ value: Int, toLeaderboardID id: String) async {
         do {
             try await GKLeaderboard.submitScore(
                 value,
                 context: 0,
                 player: GKLocalPlayer.local,
-                leaderboardIDs: [board.rawValue]
+                leaderboardIDs: [id]
             )
         } catch {
             lastError = error

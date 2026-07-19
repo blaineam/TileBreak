@@ -325,12 +325,10 @@ struct GameView: View {
         )
         newHighScoreRank = list.insert(entry)
         PersistenceStore.saveHighScores(list)
-        // Mirror to Game Center if the player is signed in.
-        GameCenterService.shared.submit(
-            score: game.score,
-            timeSeconds: game.elapsed,
-            bestCombo: max(1, game.bestCombo)
-        )
+        // Mirror to Game Center if the player is signed in. Routing to
+        // the right boards (Classic's shared set, or this Arcade
+        // layout's own) is GameCenterID's job.
+        GameCenterService.shared.submit(result: game.result())
     }
 
     /// Folds the finished game into the achievement record. Called for
@@ -342,6 +340,9 @@ struct GameView: View {
         var progress = PersistenceStore.loadAchievements()
         newAchievements = progress.record(game.result())
         PersistenceStore.saveAchievements(progress)
+        // Local record is written first and is authoritative; Game
+        // Center is a mirror and no-ops when the player isn't signed in.
+        GameCenterService.shared.report(unlocked: newAchievements)
     }
 }
 

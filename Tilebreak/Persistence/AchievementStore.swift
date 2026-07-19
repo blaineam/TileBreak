@@ -1,14 +1,16 @@
 import Foundation
 
-/// Persisted achievement progress.
+/// Persisted achievement progress — the source of truth for what's
+/// unlocked.
 ///
-/// Local-only. Tilebreak has Game Center *leaderboards*, but no Game
-/// Center achievements: those require achievement definitions to be
-/// created in App Store Connect first, and reporting a `GKAchievement`
-/// with an identifier that ASC doesn't know about fails silently. Adding
-/// the definitions is an ASC-side task, so the unlock state lives on
-/// device and `GameCenterService` is untouched. See docs/ACHIEVEMENTS.md
-/// for what wiring these to Game Center would involve.
+/// These unlocks are also mirrored to Game Center (the definitions now
+/// exist in App Store Connect; see `AppStore/gamecenter.json` and
+/// ``GameCenterID``). The direction matters: this record is written
+/// first and drives the UI, and `GameCenterService` pushes the same
+/// facts outward afterwards. A player who declines Game Center, is
+/// offline, or is signed out keeps the full achievement experience —
+/// only the online profile goes unupdated, and it's backfilled the next
+/// time they authenticate.
 struct AchievementProgress: Codable, Sendable {
     /// Unlock timestamps, keyed by achievement.
     private(set) var unlocked: [Achievement.ID: Date] = [:]

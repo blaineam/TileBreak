@@ -1,6 +1,6 @@
 # Achievements
 
-19 achievements, tracked locally on device.
+19 achievements, tracked locally on device and mirrored to Game Center.
 
 ## How they are defined
 
@@ -55,28 +55,46 @@ one exactly once.
 
 ## Game Center
 
-These are **local only**.
+Unlocks are **mirrored to Game Center**, with the local record staying
+the source of truth.
 
-Tilebreak uses Game Center for leaderboards (`GameCenterService`), but
-Game Center *achievements* are a separate feature that requires
-achievement definitions to be created in App Store Connect first.
-Reporting a `GKAchievement` whose identifier ASC does not recognise
-fails silently — the call succeeds and nothing appears — so wiring the
-code up before the definitions exist would look like it worked while
-doing nothing.
+The definitions now exist in App Store Connect — all 19, created from
+`AppStore/gamecenter.json` by `rocket gc Tilebreak`. That was the gating
+item, because `GKAchievement.report` fails *silently* on an identifier
+ASC does not recognise: the call succeeds and nothing appears, so code
+wired up ahead of the definitions would look like it worked while doing
+nothing.
 
-To add Game Center achievements later:
+How it hangs together:
 
-1. Create an achievement definition in App Store Connect for each
-   `Achievement.ID`, reusing the raw values as identifiers.
-2. Add them to `AppStore/gamecenter.json` alongside the leaderboards.
-3. Report from `AchievementProgress.record`'s return value — each
-   unlocked achievement maps to a `GKAchievement` with
-   `percentComplete = 100`, submitted via `GKAchievement.report`.
-4. Keep the local store as the source of truth so unlocks still work
-   offline and for players who never sign in.
+- `GameCenterID.achievement(_:)` maps each `Achievement.ID` to its
+  vendor identifier (`tilebreak.achievement.<snake_case>`) through an
+  exhaustive `switch`, so adding a case without an identifier is a
+  compile error.
+- `GameView.recordAchievements()` writes the local record first, then
+  hands the newly-unlocked list to
+  `GameCenterService.report(unlocked:)`. Every Tilebreak achievement is
+  all-or-nothing, so `percentComplete` is always 100 — a partially
+  complete `GKAchievement` would be a second, competing source of truth.
+- `GameCenterService.syncAchievements(from:)` runs on every successful
+  authentication and re-reports everything already unlocked. This is
+  what covers the player who unlocked things *before* signing in, or who
+  signs in on a new device; re-reporting is a no-op on Apple's side.
 
-Step 1 is the gating item and is not a code change.
+Declining Game Center costs nothing but the online profile. Nothing in
+`AchievementProgress` consults `GameCenterService`, and the gallery,
+unlock banner and unlock dates are all driven from the local store.
+
+### Guarding against silent drift
+
+Because a wrong identifier is indistinguishable from a working
+integration at runtime, `GameCenterIDTests` diffs the identifiers in
+`GameCenterID` against `AppStore/gamecenter.json` in both directions and
+fails on any mismatch. It also checks that ASC's player-facing name and
+description match the in-app title and detail, and that total
+achievement points stay inside Apple's 1000-point budget (currently
+910). This guard is verified to work: injecting a one-character typo
+into a single identifier turns the suite red and names the drifted ID.
 
 ## Adding an achievement
 

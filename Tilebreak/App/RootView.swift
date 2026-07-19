@@ -6,6 +6,21 @@ struct RootView: View {
     @Bindable private var settings = GameSettings.shared
 
     var body: some View {
+        #if DEBUG
+        // Debug-only: `-TilebreakEndOverlayPreview` renders the
+        // end-of-game overlay directly, since it can't be reached by
+        // automation. Compiled out of Release entirely.
+        if EndOverlayDebugPreview.isRequested {
+            EndOverlayDebugPreview()
+        } else {
+            mainNavigation
+        }
+        #else
+        mainNavigation
+        #endif
+    }
+
+    private var mainNavigation: some View {
         NavigationStack(path: $path) {
             HomeView(
                 hasSavedGame: savedGame != nil,

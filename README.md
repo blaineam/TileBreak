@@ -23,9 +23,9 @@ A clean, ad-free, offline Mahjong solitaire that respects your time and your bat
 - **2 rule variants** — American (any flower matches any flower, any season any season) and Strict (exact identity only, with flowers/seasons removed from the pool to keep boards solvable)
 - **Time + combo scoring** — fast clears multiply your score, missed taps break the streak
 - **Tools** — Hint, Undo, Shuffle; each costs score so they're a real trade-off
-- **Game Center** — three global leaderboards (best score, best time, best combo) and native challenges to friends
+- **Game Center** — 11 leaderboards and 19 achievements. Classic has its own score/time/combo boards; each Arcade layout has its own score and time boards, so a 48-tile Bridge clear never outranks a 144-tile Classic one. Plus native challenges to friends
 - **Personal-best comparison** — the end screen shows your record next to each stat, *when* you set it, and highlights a new best
-- **19 achievements** — speed, precision, combo, exploration and persistence goals, with a gallery showing what's still locked. Tracked locally, works offline
+- **19 achievements** — speed, precision, combo, exploration and persistence goals, with a gallery showing what's still locked. Tracked locally and mirrored to Game Center, so they work offline and for players who never sign in
 
 ## Built with
 
@@ -78,7 +78,8 @@ iOS 26+, Xcode 26+, paid developer account for device deploy (GameKit + iCloud e
 - `Tools/generate_icon.swift` — procedural app icon, regenerable
 - `Tools/capture_screenshots.sh` — automated App Store screenshot capture across iPhone + iPad simulators with pinned 9:41 status bar
 - `Tools/upload_to_asc.sh` — archive, sign, export, upload to App Store Connect via altool; auto-bumps `CURRENT_PROJECT_VERSION`
-- `Tools/setup_game_center.sh` — creates the three leaderboards via ASC API
+- `Tools/setup_game_center.sh` — legacy: created the original three leaderboards via ASC API. Superseded by `rocket gc Tilebreak`, which syncs everything in `AppStore/gamecenter.json` (leaderboards, achievements, challenges, artwork) idempotently
+- `Tools/generate_gamecenter_art.swift` — generates the 512x512 Game Center artwork ASC requires per leaderboard and achievement
 
 ## License
 
