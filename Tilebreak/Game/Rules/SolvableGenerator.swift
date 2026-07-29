@@ -39,9 +39,22 @@ enum SolvableGenerator {
     }
 
     /// Re-deals the tiles currently on the board into a solvable
-    /// arrangement using the SAME positions. Returns true on success.
-    /// Used by the in-game Shuffle action so the user never gets stuck
-    /// after shuffling.
+    /// arrangement. Returns true on success. Used by the in-game Shuffle
+    /// action so the user never gets stuck after shuffling.
+    ///
+    /// Two passes, in order of how disruptive they are:
+    ///
+    /// 1. **In place** — keep the exact positions the tiles occupy now
+    ///    and only re-deal which tile sits where. This is what a player
+    ///    expects from Shuffle, so it is always tried first.
+    /// 2. **Relocate** — move the tiles onto a different subset of the
+    ///    layout. Necessary when the *positions themselves* have no
+    ///    solution, no matter which tiles fill them. The canonical case
+    ///    is two tiles left with one stacked directly on the other: the
+    ///    lower tile is covered, so it is never free and the pair can
+    ///    never be matched. Re-dealing faces cannot fix geometry, so
+    ///    without this pass a shuffle there returns false and the game
+    ///    dead-ends with tiles still on the board.
     static func reshuffleSolvable(_ board: inout Board, rules: MatchRules) -> Bool {
         let positions = Set(board.tiles.keys)
         let currentTiles = Array(board.tiles.values)
@@ -49,20 +62,57 @@ enum SolvableGenerator {
             guard let order = findRemovalOrder(positions: positions),
                   order.count * 2 == positions.count
             else { continue }
-            let pairs = pairUp(currentTiles, rules: rules)
-            guard pairs.count == order.count else { continue }
-            var shuffledPairs = pairs
-            shuffledPairs.shuffle()
-            var newTiles: [Position: Tile] = [:]
-            for (i, posPair) in order.enumerated() {
-                let (a, b) = shuffledPairs[i]
-                newTiles[posPair.0] = a
-                newTiles[posPair.1] = b
-            }
-            board.replaceTiles(newTiles)
-            return true
+            if deal(currentTiles, into: order, on: &board, rules: rules) { return true }
+        }
+        for _ in 0..<8 {
+            guard let order = solvableSubset(ofSize: positions.count,
+                                             in: board.layout)
+            else { continue }
+            if deal(currentTiles, into: order, on: &board, rules: rules) { return true }
         }
         return false
+    }
+
+    /// Assigns matched tile pairs to an ordered list of position pairs
+    /// and commits them to the board. The order is a valid removal
+    /// sequence, so pairing matched tiles onto it makes the board
+    /// playable to completion.
+    private static func deal(_ tiles: [Tile],
+                             into order: [(Position, Position)],
+                             on board: inout Board,
+                             rules: MatchRules) -> Bool {
+        let pairs = pairUp(tiles, rules: rules)
+        guard pairs.count == order.count else { return false }
+        var shuffledPairs = pairs
+        shuffledPairs.shuffle()
+        var newTiles: [Position: Tile] = [:]
+        for (i, posPair) in order.enumerated() {
+            let (a, b) = shuffledPairs[i]
+            newTiles[posPair.0] = a
+            newTiles[posPair.1] = b
+        }
+        board.replaceTiles(newTiles)
+        return true
+    }
+
+    /// A removal order over `count` positions drawn from the full layout,
+    /// used when the currently-occupied positions are unsolvable.
+    ///
+    /// Take a removal order for the *whole* layout and keep its tail: the
+    /// last `count / 2` pairs are exactly the board state reached after
+    /// playing the earlier pairs, and the rest of that same order clears
+    /// them — so the tail is solvable by construction. It also lands the
+    /// tiles low and central (the last positions to come free are the
+    /// ones everything else was stacked on), which is where a nearly
+    /// finished board should look like it is finishing.
+    private static func solvableSubset(ofSize count: Int,
+                                       in layout: Layout) -> [(Position, Position)]? {
+        guard count % 2 == 0, count > 0, count <= layout.positions.count
+        else { return nil }
+        guard let full = findRemovalOrder(positions: Set(layout.positions)),
+              full.count * 2 == layout.positions.count
+        else { return nil }
+        return Array(full.suffix(count / 2))
     }
 
     /// Pairs up a given set of tiles (the ones still on the board)

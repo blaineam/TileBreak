@@ -140,4 +140,72 @@ final class GameStateTests: XCTestCase {
         }
         XCTAssertEqual(restored.matches, 3)
     }
+
+    /// The end-of-game dead end: the last two tiles match, but one is
+    /// stacked on the other so neither can ever be played. The rescue
+    /// shuffle has to get the player out of it — before the fix it
+    /// failed here and the game ended itself with tiles still on the
+    /// board, never offering a way to finish.
+    func test_rescue_shuffle_frees_a_last_pair_stacked_on_itself() throws {
+        let state = try XCTUnwrap(GameState.restored(from: stackedLastPairSave()))
+
+        XCTAssertTrue(state.didDeadlock,
+                      "A board whose last pair is buried has no moves")
+        XCTAssertFalse(state.isClockRunning,
+                       "The clock shouldn't run on a board that can't be played")
+
+        let before = state.score
+        XCTAssertTrue(state.rescueFromDeadlock(), "Rescue must free the pair")
+        XCTAssertFalse(state.didDeadlock)
+        XCTAssertEqual(state.remainingTiles, 2, "Rescue must not eat tiles")
+        XCTAssertEqual(state.score, before - ScoreEngine.shufflePenalty)
+        XCTAssertEqual(state.shufflesUsed, 1)
+        XCTAssertEqual(state.shuffleGeneration, 1,
+                       "The scene has to be told the tiles moved")
+        XCTAssertTrue(state.isClockRunning, "A rescued game is live again")
+        XCTAssertFalse(Solver.availablePairs(in: state.board, rules: state.rules).isEmpty)
+
+        // And the freed pair is actually matchable through the normal
+        // tap path, which is what "the player can finish" means.
+        let (a, b) = try XCTUnwrap(Solver.suggestPair(in: state.board,
+                                                      rules: state.rules))
+        state.tap(tileId: a.tile.id)
+        guard case .matched = state.tap(tileId: b.tile.id) else {
+            return XCTFail("Rescued board must accept the match")
+        }
+        XCTAssertTrue(state.didWin)
+    }
+
+    /// A save holding exactly two matching tiles, one covering the other.
+    private func stackedLastPairSave() -> SavedGame {
+        let layout = LayoutCatalog.garden
+        let occupied = Set(layout.positions)
+        var stacked: (Position, Position)?
+        for p in layout.positions {
+            let covers = (-1...1).flatMap { dx in
+                (-1...1).map { dy in Position(x: p.x + dx, y: p.y + dy, z: p.z + 1) }
+            }
+            if let above = covers.first(where: { occupied.contains($0) }) {
+                stacked = (p, above)
+                break
+            }
+        }
+        let (low, high) = stacked!
+        return SavedGame(
+            layoutId: .garden,
+            rulesRaw: MatchRules.american.rawValue,
+            elapsedSeconds: 120,
+            score: 5000,
+            combo: 0,
+            bestCombo: 3,
+            matches: 70,
+            undosUsed: 0,
+            hintsUsed: 0,
+            shufflesUsed: 0,
+            tiles: [
+                Tile(id: 1, suit: .dots, rank: 5).snapshot(at: low),
+                Tile(id: 2, suit: .dots, rank: 5).snapshot(at: high),
+            ]
+        )
+    }
 }

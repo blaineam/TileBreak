@@ -48,6 +48,7 @@ ACHIEVEMENTS — 19 of them, across speed, precision, combos, exploration, score
 LEADERBOARDS — Classic keeps its three original boards. Arcade gets its own set, scored so that layouts of different sizes compare fairly: a 24-tile clear and an 84-tile clear are ranked on equal terms, rather than the smallest board always winning.
 
 FIXED
+• A game can no longer strand you with tiles left on the board. If the last pair ended up stacked one on top of the other, "Shuffle and continue" had nothing left to rearrange and the game ended on the spot. Shuffle can now move the remaining tiles as well as re-deal them, so there is always a way to finish.
 • The game clock no longer counts time spent away from the game. Backgrounding a game and coming back later added the whole gap to your time — and quietly ate your speed bonus. Both fixed.
 • "Challenge a friend" no longer posts an Arcade score to the Classic leaderboard.
 • The game-over screen now shows when your previous best was set: "best 12,340 · Jun 3, 2026".

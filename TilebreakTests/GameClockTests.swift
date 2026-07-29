@@ -165,14 +165,27 @@ final class GameClockTests: XCTestCase {
         let game = GameState(layout: LayoutCatalog.garden, rules: .american, clock: clock.read)
         clock.advance(10); tick(game, clock)
 
-        // Drive to a win by matching every available pair.
-        while !game.didWin, let (a, b) = Solver.suggestPair(in: game.board, rules: game.rules) {
-            _ = game.tap(tileId: a.tile.id)
-            _ = game.tap(tileId: b.tile.id)
+        // Drive to a win by matching every available pair. Greedy
+        // pairing regularly strands a solvable board, which used to make
+        // this test skip itself. It doesn't have to: a stranded board is
+        // a deadlock, and the rescue shuffle exists precisely so that is
+        // never the end of the game — so take the rescue and play on.
+        // That makes the clock assertions below run every time, and
+        // asserts the thing a player cares about most: any board can be
+        // played to a clear.
+        var guardCount = 0
+        while !game.didWin && guardCount < 200 {
+            guardCount += 1
+            if let (a, b) = Solver.suggestPair(in: game.board, rules: game.rules) {
+                _ = game.tap(tileId: a.tile.id)
+                _ = game.tap(tileId: b.tile.id)
+            } else {
+                guard game.didDeadlock, game.rescueFromDeadlock() else {
+                    return XCTFail("Stranded board must be rescuable, not a dead end")
+                }
+            }
         }
-        // Greedy pairing can strand a solvable board; the clock-freeze
-        // behaviour is only meaningful once a win actually happened.
-        try XCTSkipUnless(game.didWin, "Greedy pairing stranded this deal")
+        XCTAssertTrue(game.didWin, "Every board must be playable to a clear")
 
         let atWin = game.elapsed
         XCTAssertFalse(game.isClockRunning, "Winning must stop the clock")

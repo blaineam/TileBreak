@@ -4,6 +4,10 @@ import SwiftUI
 /// a rescue: take the standard shuffle penalty and keep playing, or quit
 /// out to the end-of-game screen.
 struct DeadlockOverlay: View {
+    /// True when a rescue shuffle was attempted and could not produce a
+    /// playable board. The shuffle stays offered — it just explains that
+    /// it didn't take, instead of the game ending itself.
+    var rescueUnavailable: Bool = false
     let onShuffle: () -> Void
     let onEndGame: () -> Void
 
@@ -17,14 +21,16 @@ struct DeadlockOverlay: View {
                 Text("No moves left")
                     .font(.system(size: 28, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
-                Text("Shuffle the remaining tiles to keep playing. Costs \(ScoreEngine.shufflePenalty) points like the regular Shuffle action.")
+                Text(rescueUnavailable
+                     ? "That shuffle couldn't find a playable arrangement, so it cost you nothing. Try again, or end the game here."
+                     : "Shuffle the remaining tiles to keep playing. Costs \(ScoreEngine.shufflePenalty) points like the regular Shuffle action.")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.78))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 12)
 
                 BigButton(
-                    title: "Shuffle and continue",
+                    title: rescueUnavailable ? "Try shuffling again" : "Shuffle and continue",
                     systemImage: "shuffle",
                     prominent: true,
                     action: onShuffle

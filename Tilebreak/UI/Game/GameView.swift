@@ -23,6 +23,11 @@ struct GameView: View {
     /// True once the user has dismissed the deadlock prompt (chose End
     /// Game) — only then do we show the final EndOverlay.
     @State private var didConfirmGameOver: Bool = false
+    /// Set when a rescue shuffle could not produce a playable board. The
+    /// prompt stays up and explains itself rather than ending the game
+    /// for the player. Should be unreachable now that the shuffler can
+    /// relocate tiles, but the game never ends itself on our behalf.
+    @State private var rescueUnavailable: Bool = false
     @Bindable private var settings = GameSettings.shared
     @Environment(\.scenePhase) private var scenePhase
 
@@ -89,6 +94,7 @@ struct GameView: View {
                 )
             } else if showDeadlockPrompt {
                 DeadlockOverlay(
+                    rescueUnavailable: rescueUnavailable,
                     onShuffle: { acceptShuffleRescue() },
                     onEndGame: {
                         didConfirmGameOver = true
@@ -240,6 +246,15 @@ struct GameView: View {
         }
         startTicking()
         MusicEngine.shared.startIfEnabled(theme: settings.theme)
+
+        // A game that arrives already deadlocked — a restored snapshot —
+        // never fires the didDeadlock onChange, so the rescue prompt has
+        // to be raised here too. Otherwise the player lands on a board
+        // they cannot play and was never offered a way out of.
+        if game.didDeadlock && !didConfirmGameOver {
+            scene.inputEnabled = false
+            showDeadlockPrompt = true
+        }
     }
 
     /// (Re-)arms the HUD tick. Always replaces any existing timer so we
@@ -293,16 +308,21 @@ struct GameView: View {
     private func acceptShuffleRescue() {
         let success = game.rescueFromDeadlock()
         if success {
+            rescueUnavailable = false
             scene.refreshAfterShuffle(game.board)
             scene.inputEnabled = true
             withAnimation(.easeOut(duration: 0.18)) {
                 showDeadlockPrompt = false
             }
         } else {
-            // Shouldn't happen — SolvableGenerator guarantees a playable
-            // pair — but if it does, end the game cleanly.
-            didConfirmGameOver = true
-            showDeadlockPrompt = false
+            // Shouldn't happen — the shuffler relocates tiles onto a
+            // solvable subset of the layout when their current positions
+            // have no solution. If it ever does, say so and leave the
+            // prompt up: ending the game is the player's call, never ours.
+            Haptics.shared.deadlock()
+            withAnimation(.easeOut(duration: 0.18)) {
+                rescueUnavailable = true
+            }
         }
     }
 

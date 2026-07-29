@@ -12,6 +12,8 @@ struct RootView: View {
         // automation. Compiled out of Release entirely.
         if EndOverlayDebugPreview.isRequested {
             EndOverlayDebugPreview()
+        } else if DeadEndDebugPreview.isRequested {
+            GameView(resume: DeadEndDebugPreview.buriedLastPair)
         } else {
             mainNavigation
         }
@@ -115,6 +117,70 @@ enum ScreenshotMode {
         return args[idx + 1]
     }
 }
+
+#if DEBUG
+/// Debug-only harness for the dead-end rescue.
+///
+/// `-TilebreakDeadEndDebugPreview` opens straight into a game whose only
+/// two remaining tiles are a matching pair with one stacked on the
+/// other: the board can't be played, and re-dealing the faces can't
+/// change that because the *positions* are the problem. Reaching it for
+/// real means playing 70 pairs into one specific mistake, so the rescue
+/// prompt and the relocating shuffle behind it were untestable by hand.
+///
+/// Usage:
+/// ```
+/// xcrun simctl launch booted com.blainemiller.Tilebreak -TilebreakDeadEndDebugPreview
+/// ```
+/// Compiled out of Release entirely.
+enum DeadEndDebugPreview {
+    static let launchFlag = "-TilebreakDeadEndDebugPreview"
+
+    static var isRequested: Bool {
+        ProcessInfo.processInfo.arguments.contains(launchFlag)
+    }
+
+    /// A nearly-finished Garden game holding one buried pair.
+    static var buriedLastPair: SavedGame {
+        let layout = LayoutCatalog.garden
+        let occupied = Set(layout.positions)
+        // Any position with a tile on the layer above overlapping it is
+        // covered, and a covered tile is never free.
+        let stacked = layout.positions.lazy.compactMap { p -> (Position, Position)? in
+            let covers = (-1...1).flatMap { dx in
+                (-1...1).map { dy in Position(x: p.x + dx, y: p.y + dy, z: p.z + 1) }
+            }
+            guard let above = covers.first(where: { occupied.contains($0) }) else { return nil }
+            return (p, above)
+        }.first
+        guard let (low, high) = stacked else { return emptySave }
+        return SavedGame(
+            layoutId: .garden,
+            rulesRaw: MatchRules.american.rawValue,
+            elapsedSeconds: 240,
+            score: 12_500,
+            combo: 0,
+            bestCombo: 6,
+            matches: 70,
+            undosUsed: 0,
+            hintsUsed: 0,
+            shufflesUsed: 0,
+            tiles: [
+                Tile(id: 1, suit: .dots, rank: 5).snapshot(at: low),
+                Tile(id: 2, suit: .dots, rank: 5).snapshot(at: high),
+            ]
+        )
+    }
+
+    private static var emptySave: SavedGame {
+        SavedGame(
+            layoutId: .garden, rulesRaw: MatchRules.american.rawValue,
+            elapsedSeconds: 0, score: 0, combo: 0, bestCombo: 0, matches: 0,
+            undosUsed: 0, hintsUsed: 0, shufflesUsed: 0, tiles: []
+        )
+    }
+}
+#endif
 
 enum HomeDestination: Hashable {
     case game(resume: Bool)

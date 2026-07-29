@@ -246,18 +246,36 @@ final class GameState {
     @discardableResult
     func rescueFromDeadlock() -> Bool {
         guard didDeadlock, !didWin else { return false }
-        Solver.shuffleRemaining(&board, rules: rules)
+        // Shuffle a copy until one comes back playable, and only commit
+        // then. Committing a shuffle that is still deadlocked would move
+        // the tiles under the player for no gain — and, because the
+        // caller bails out on a false return without bumping
+        // shuffleGeneration, would leave the scene drawing the old
+        // arrangement of a board that had already changed.
+        var rescued: Board?
+        for _ in 0..<3 {
+            var probe = board
+            Solver.shuffleRemaining(&probe, rules: rules)
+            if !Solver.isDeadlocked(probe, rules: rules) {
+                rescued = probe
+                break
+            }
+        }
+        // No penalty for a shuffle that couldn't be performed: nothing
+        // about the board changed, so the player owes nothing for it.
+        guard let rescued else { return false }
+        board = rescued
         score = max(0, score - ScoreEngine.shufflePenalty)
         shufflesUsed += 1
         shuffleGeneration += 1
         selectedTileId = nil
         hintedPair = nil
         history.append(.shuffle)
-        // SolvableGenerator guarantees a playable pair, but be safe.
-        didDeadlock = Solver.isDeadlocked(board, rules: rules)
+        // The committed board was verified playable above.
+        didDeadlock = false
         // Rescued: the game is live again, so restart the clock.
-        if !didDeadlock { startClock() }
-        return !didDeadlock
+        startClock()
+        return true
     }
 
     /// Undoes the most recent action.
@@ -333,9 +351,14 @@ final class GameState {
         // start date, and no way for the gap to leak in.
         state.accrued = saved.elapsedSeconds
         state.lastMatchElapsed = saved.elapsedSeconds
+        // A snapshot is only written for a live game, but restoring one
+        // that has no moves left must still land in the deadlock state —
+        // that's what puts the shuffle rescue in front of the player
+        // instead of a board they can only stare at.
+        state.didDeadlock = Solver.isDeadlocked(state.board, rules: rules)
         let resumeAt = state.clock()
         state.now = resumeAt
-        state.runningSince = resumeAt
+        state.runningSince = state.didDeadlock ? nil : resumeAt
         return state
     }
 
