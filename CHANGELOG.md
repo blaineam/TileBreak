@@ -4,9 +4,8 @@ All notable changes to Tilebreak are documented here.
 
 ## [1.4.0] - Unreleased (build 26)
 
-Arcade expansion: four layouts become sixteen, and the leaderboard
-structure that made that expensive is replaced. Everything filed under
-1.3.1 below ships as part of this version.
+One fix, and it's the one that matters: a board can always be played to
+a clear.
 
 ### Fixed
 - **A game can no longer end itself with tiles still on the board.**
@@ -36,6 +35,30 @@ structure that made that expensive is replaced. Everything filed under
   - A **restored save with no moves left** now lands in the deadlock
     state, so it raises the rescue prompt instead of resuming onto a
     board that can only be stared at.
+
+### Testing
+- **`SolvableGeneratorTests` / `GameStateTests`** cover the dead end
+  directly: a buried last pair is rescued on **every** layout, four
+  tiles in two buried pairs are rescued too, and at the state level the
+  rescue clears the deadlock, charges one shuffle, restarts the clock,
+  bumps the generation counter the scene watches, and leaves a board the
+  normal tap path can play to a win. All of them fail against the old
+  shuffler.
+- **`test_clockFreezesOnWin` no longer skips itself.** It played greedily
+  to a win and skipped whenever greedy pairing stranded the deal — which
+  is exactly the state this release is about. It now takes the rescue and
+  plays on, so it runs every time and asserts the property directly.
+- `Tilebreak/App/RootView.swift` gains a `#if DEBUG`
+  `-TilebreakDeadEndDebugPreview` launch flag that opens straight into
+  the buried-pair board, since reaching it by hand means playing 70
+  pairs into one specific mistake. Verified there end to end: prompt →
+  shuffle → both tiles freed → Cleared!
+
+## [1.3.1] - 2026-07-19 (build 25)
+
+Arcade expansion: four layouts become sixteen, and the leaderboard
+structure that made that expensive is replaced. Shipped together with
+the App Store listing refresh filed separately below.
 
 ### Added
 - **Twelve new Arcade layouts**, taking Arcade from 4 to 16 and its
@@ -95,16 +118,6 @@ structure that made that expensive is replaced. Everything filed under
   instead of reading the gap. Redesigned as a solid taper.
 
 ### Testing
-- **`SolvableGeneratorTests` / `GameStateTests`** cover the dead end
-  directly: a buried last pair is rescued on **every** layout, four
-  tiles in two buried pairs are rescued too, and at the state level the
-  rescue clears the deadlock, charges one shuffle, restarts the clock,
-  bumps the generation counter the scene watches, and leaves a board the
-  normal tap path can play to a win. All of them fail against the old
-  shuffler. `Tilebreak/App/RootView.swift` also gains a `#if DEBUG`
-  `-TilebreakDeadEndDebugPreview` launch flag that opens straight into
-  the buried-pair board, since reaching it by hand means playing 70
-  pairs into one specific mistake.
 - **`BoardMetricsTests`** — the sizing arithmetic moved out of
   `BoardScene` into a pure `BoardMetrics` value type, so the promise
   Arcade actually makes can be asserted: **every Arcade layout renders
@@ -123,7 +136,7 @@ structure that made that expensive is replaced. Everything filed under
   sizes, which is how Chevron's silhouette problem was found — a layout
   can pass every structural test and still look wrong.
 
-## [1.3.1] - Unreleased (ships inside 1.4.0)
+## [1.3.1] - 2026-07-19 (build 25) — App Store listing
 
 ### Changed
 - **App Store screenshots now show what the app actually does.** The

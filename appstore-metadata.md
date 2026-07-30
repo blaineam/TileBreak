@@ -39,19 +39,11 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-ARCADE MODE — a new way to play, with bigger tiles.
-• Sixteen layouts from 24 to 84 tiles — Pebble, Domino, Ladder, Torii, Chevron, Arch, Plus, Ring, Hourglass, Steps, Crown, Mosaic and more — on narrower grids, so every tile renders much larger and easier to read than Classic's 144. Great on a phone, great if you'd rather not squint.
-• Pick Arcade from the home screen or Settings. Each mode remembers its own layout, and keeps its own scores and bests.
+YOU CAN ALWAYS FINISH THE BOARD.
 
-ACHIEVEMENTS — 19 of them, across speed, precision, combos, exploration, score and persistence. The new gallery shows what you've earned and what's still locked, with the date you unlocked it. Everything is tracked on-device first and mirrored to Game Center, so declining Game Center costs you nothing.
+If the last two tiles ended up stacked one on top of the other, they matched but could never be played — and "Shuffle and continue" had nothing left to rearrange, so the game ended on the spot with tiles still on the board. Shuffle can now move the remaining tiles, not just re-deal them, and it always leaves an arrangement that can be cleared. No run ends itself any more: if you want to stop early, that's your call to make.
 
-LEADERBOARDS — Classic keeps its three original boards. Arcade gets its own set, scored so that layouts of different sizes compare fairly: a 24-tile clear and an 84-tile clear are ranked on equal terms, rather than the smallest board always winning.
-
-FIXED
-• A game can no longer strand you with tiles left on the board. If the last pair ended up stacked one on top of the other, "Shuffle and continue" had nothing left to rearrange and the game ended on the spot. Shuffle can now move the remaining tiles as well as re-deal them, so there is always a way to finish.
-• The game clock no longer counts time spent away from the game. Backgrounding a game and coming back later added the whole gap to your time — and quietly ate your speed bonus. Both fixed.
-• "Challenge a friend" no longer posts an Arcade score to the Classic leaderboard.
-• The game-over screen now shows when your previous best was set: "best 12,340 · Jun 3, 2026".
+Every board was already provably solvable from the deal. Now it stays that way no matter which order you play it in.
 
 
 ## marketing_url
