@@ -8,44 +8,44 @@
 Tile Break Mahjong
 
 ## subtitle
-Zéro pub, pour toujours !
+Zéro pub, à vie
 
 ## description
-Tile Break réinvente le mahjong solitaire avec élégance — développé de zéro en Swift pour iPhone et iPad, peaufiné pour être parfait sur chaque appareil.
-Touchez deux tuiles libres identiques pour les retirer, enchaînez les combos pour un multiplicateur et videz le plateau avant que le temps ne grignote votre score. Sans publicité. Sans pistage. Sans compte obligatoire. Fonctionne en mode avion.
+Tile Break réinvente le mahjong solitaire avec élégance et modernité — développé intégralement en Swift pour iPhone et iPad, peaufiné pour être parfait sur chaque appareil.
+Touchez deux tuiles libres identiques pour les retirer, enchaînez les combos pour décrocher un multiplicateur et videz le plateau avant que le temps ne grignote votre score. Sans pub. Sans pistage. Sans compte obligatoire. Fonctionne en mode avion.
 — TOUJOURS SOLUBLE —
-Chaque plateau est généré en simulant d'abord une partie complète, puis en distribuant les tuiles dans l'ordre obtenu. Le tirage aléatoire qui vous bloque au bout de deux minutes ? Impossible ici. Même les mélanges en cours de partie redonnent une disposition soluble.
+Chaque plateau est généré en simulant d'abord une partie complète, puis en distribuant les tuiles dans l'ordre obtenu. La distribution aléatoire qui vous bloque au bout de deux minutes ? Impossible ici. Même les mélanges en cours de partie débouchent sur une disposition soluble.
 — DEUX MODES —
-Classique : les 144 tuiles réparties sur sept dispositions — Jardin, Pyramide, Tortue, Croix, Diamant, Tour et Briques — chacune lisible en portrait sur iPhone et à l'aise sur iPad, en portrait comme en paysage. Arcade : plus court et plus accessible, seize dispositions de 24 à 84 tuiles sur des grilles étroites, donc des tuiles bien plus grandes et une partie qui tient dans une pause café. Chaque mode conserve ses propres scores, records et disposition.
+Classique, c'est le jeu complet de 144 tuiles sur sept dispositions : Jardin, Pyramide, Tortue, Croix, Diamant, Tour et Briques — chacune lisible sur un téléphone en portrait et à l'aise sur iPad, en portrait comme en paysage. Arcade, c'est la version plus courte et plus accessible : seize dispositions de 24 à 84 tuiles sur des grilles resserrées, donc des tuiles bien plus grandes et une partie qui tient dans une pause café. Chaque mode conserve ses propres scores, records et disposition.
 — SIX THÈMES —
 Ivoire, Jade, Minuit, Cerise, Lanterne et Cyber. Changez-en à la volée depuis les Réglages sans perdre votre partie en cours.
 — QUATRE JEUX DE TUILES —
-Mahjong classique (dessiné en procédural, donc net à toute taille), Icônes (SF Symbols modernes), Jardin (symboles naturels) et Animaux (emoji en couleur). À combiner avec n'importe quel thème.
+Mahjong classique (tracé de façon procédurale, donc net à toute taille), Icônes (SF Symbols modernes), Jardin (symboles de la nature) et Animaux (emoji en couleur). Combinables avec n'importe quel thème.
 — DEUX VARIANTES DE RÈGLES —
-Américaine (toute fleur s'associe à toute fleur, toute saison à toute saison — la convention occidentale moderne) et Stricte (correspondance exacte exigée, fleurs et saisons retirées du jeu pour que chaque tuile ait son partenaire).
+Américaine (toute fleur s'associe à une fleur, toute saison à une saison — la convention occidentale moderne) et Stricte (correspondance exacte exigée, fleurs et saisons retirées du jeu pour que chaque tuile ait sa paire).
 — MUSIQUE PROCÉDURALE —
-Chaque thème embarque son moteur musical non répétitif, cadencé par l'ordonnanceur d'AVAudio. Ivoire pince les cordes, Minuit broie du noir, Cyber vire à la synthwave. Changez de thème et la musique suit instantanément. Respecte le mode silencieux.
-— UN SCORE QUI RÉCOMPENSE LE TALENT —
-Les séries de combos multiplient votre score jusqu'à 5×. Une erreur de visée ou un indice brise la série. Les parties rapides rapportent gros. Les plus lentes marquent aussi — mais l'écran final détaille le coût exact de chaque indice, annulation et mélange.
+Chaque thème embarque son moteur musical sans répétition, cadencé à l'échantillon près par AVAudio. Ivoire pince les cordes, Minuit se fait sombre, Cyber vire à la synthwave. Changez de thème et la musique suit aussitôt. Respecte le mode silencieux.
+— UN SCORE QUI RÉCOMPENSE L'ADRESSE —
+Les séries de combos multiplient votre score jusqu'à 5×. Une touche à côté ou un indice brise la série. Les parties rapides rapportent gros. Les autres s'en sortent bien aussi — mais l'écran final vous montrera le coût exact de chaque indice, annulation et mélange.
 — GAME CENTER ET SUCCÈS —
-Six classements mondiaux, séparés par mode pour une comparaison toujours équitable : Classique propose meilleur score, victoire la plus rapide et plus long combo ; Arcade a ses propres classements de score, de temps et de dispositions terminées — calculés pour qu'un plateau de 24 tuiles et un de 84 se valent. Plus 19 succès autour de la vitesse, la précision, les combos, l'exploration, le score et la persévérance, avec une galerie de ceux encore verrouillés. Tout est enregistré d'abord sur l'appareil puis synchronisé avec Game Center : l'expérience reste complète même sans connexion. L'écran de fin affiche votre record personnel à côté de chaque statistique, avec sa date, et met en or tout nouveau record. Après une victoire en Classique, défiez un ami : il recevra une bannière dans le jeu avec le score à battre.
+Six classements mondiaux, séparés par mode pour une comparaison toujours équitable : Classique propose meilleur score, temps le plus rapide et plus long combo ; Arcade a ses propres tableaux de score, de temps et de dispositions terminées — calculés pour qu'un plateau de 24 tuiles et un de 84 se valent. Plus 19 succès autour de la vitesse, la précision, les combos, l'exploration, le score et la persévérance, avec une galerie des trophées encore verrouillés. Les succès sont enregistrés d'abord sur l'appareil puis synchronisés avec Game Center : tout fonctionne même sans connexion. L'écran de fin affiche votre record personnel à côté de chaque statistique, avec sa date, et met en or tout nouveau record. Après une victoire en Classique, défiez un ami : il recevra une bannière avec le score à battre.
 — UNE BASE SAINE —
-Conçu à la main en SwiftUI et SpriteKit, sans aucun SDK tiers, sans analytique, sans publicité, sans pistage. Les tuiles de mahjong classiques sont dessinées en CoreGraphics, donc nettes à toute taille. L'icône de l'app est elle aussi générée par un script Swift. Concurrence stricte Swift 6. Économe en batterie, rapide partout.
-Achat unique. Pas de microtransactions, pas d'abonnement, aucune surprise.
+Conçu à la main en SwiftUI et SpriteKit, sans aucun SDK tiers, sans analyse d'usage, sans pub, sans pistage. Les tuiles de mahjong classiques sont tracées en CoreGraphics, donc nettes à toute taille. L'icône aussi est procédurale, générée par un script Swift. Concurrence stricte Swift 6. Économe en batterie, rapide partout.
+Un achat unique. Pas de microtransactions, pas d'abonnement, pas de surprise.
 Associez. Enchaînez. Videz.
 
 ## keywords
-solitaire,mahjong,mah-jong,puzzle,casse-tête,zen,détente,hors-ligne,relax,cerveau,logique,chinois,paires
+solitaire,mahjong,puzzle,zen,relaxant,hors-ligne,cerveau,paires,chinois,classique,onet
 
 ## promotional_text
-Match. Combo. Clear. Le mahjong solitaire dont chaque plateau est prouvé résoluble — Classique et Arcade, 23 dispositions, musique procédurale, zéro pub. Puzzle pur.
+Enchaînez. Combinez. Videz. Mahjong solitaire où chaque plateau est prouvé solvable — Classique et Arcade, 23 dispositions, musique procédurale, zéro pub. Du pur puzzle.
 
 ## whats_new
 VOUS POUVEZ TOUJOURS TERMINER LE PLATEAU.
 
-Si les deux dernières tuiles se retrouvaient empilées l'une sur l'autre, elles formaient bien une paire, mais restaient impossibles à jouer — et « Mélanger et continuer » n'avait plus rien à réorganiser : la partie s'arrêtait net, avec des tuiles encore sur le plateau. Le mélange peut désormais déplacer les tuiles restantes, et pas seulement les redistribuer, et il aboutit toujours à une disposition entièrement jouable. Plus aucune partie ne s'interrompt d'elle-même : si vous voulez arrêter avant la fin, c'est vous qui décidez.
+Quand les deux dernières tuiles se retrouvaient empilées l'une sur l'autre, elles formaient bien une paire, mais restaient injouables — et « Mélanger et continuer » n'avait plus rien à réorganiser : la partie s'arrêtait net, des tuiles encore sur le plateau. Le mélange peut désormais déplacer les tuiles restantes, et pas seulement les redistribuer ; il aboutit toujours à une disposition qu'il est possible de vider entièrement. Plus aucune partie ne s'interrompt d'elle-même : si vous voulez arrêter avant la fin, c'est vous qui décidez.
 
-Chaque plateau était déjà résoluble dès la distribution. Il le reste maintenant, quel que soit l'ordre dans lequel vous le jouez.
+Chaque plateau était déjà garanti solvable dès la distribution. Il le reste maintenant, quel que soit l'ordre dans lequel vous jouez.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
