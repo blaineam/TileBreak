@@ -1,0 +1,185 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@ mode" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld achievements unlocked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld achievements unlocked"
+          }
+        }
+      }
+    },
+    "A new shape is chosen each game." : {
+
+    },
+    "About" : {
+
+    },
+    "Achievement unlocked" : {
+
+    },
+    "Achievement unlocked: %@" : {
+
+    },
+    "Achievements" : {
+
+    },
+    "Achievements unlocked" : {
+
+    },
+    "Board shape" : {
+
+    },
+    "Clear a board on this layout to set your first high score." : {
+
+    },
+    "Cleared!" : {
+
+    },
+    "Face set" : {
+
+    },
+    "Feedback" : {
+
+    },
+    "Haptics" : {
+
+    },
+    "Help" : {
+
+    },
+    "High scores" : {
+
+    },
+    "Layout" : {
+
+    },
+    "Matching rules" : {
+
+    },
+    "Mode" : {
+
+    },
+    "Music" : {
+
+    },
+    "New best score!" : {
+
+    },
+    "Next" : {
+
+    },
+    "Nicely done." : {
+
+    },
+    "No accounts required" : {
+
+    },
+    "No ads" : {
+
+    },
+    "No ads · No tracking · Plays offline" : {
+
+    },
+    "No moves left" : {
+
+    },
+    "No scores yet" : {
+
+    },
+    "No tracking" : {
+
+    },
+    "Paused" : {
+
+    },
+    "Plays fully offline" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Show tutorial" : {
+
+    },
+    "Shuffle the remaining tiles to keep playing. Costs %lld points like the regular Shuffle action." : {
+
+    },
+    "Skip" : {
+
+    },
+    "Sound effects" : {
+
+    },
+    "Start playing" : {
+
+    },
+    "Switching starts a fresh game with the new shape." : {
+
+    },
+    "Test sound" : {
+
+    },
+    "That shuffle couldn't find a playable arrangement, so it cost you nothing. Try again, or end the game here." : {
+
+    },
+    "Theme" : {
+
+    },
+    "Tile faces" : {
+
+    },
+    "Tilebreak" : {
+
+    },
+    "Top %lld" : {
+
+    },
+    "Try a shuffle next time." : {
+
+    },
+    "Unlocked %@" : {
+
+    },
+    "Variant" : {
+
+    },
+    "Version" : {
+
+    },
+    "Visual style" : {
+
+    },
+    "x%lld" : {
+
+    },
+    "x3" : {
+
+    }
+  },
+  "version" : "1.0"
+}
