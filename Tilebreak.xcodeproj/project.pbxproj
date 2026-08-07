@@ -38,6 +38,7 @@
 		882975B4553E511B4E70CCD6 /* GameClockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB295F6F5B1CCD5D8952C54 /* GameClockTests.swift */; };
 		8F510E8B9B0B5349533CD85F /* EndOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F26CBBE365014B5C15BFFD22 /* EndOverlay.swift */; };
 		9019714A845E23AAD3B0E4B8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118E462F3D1A9CAB7E651718 /* HomeView.swift */; };
+		9280C17D061C066255081E92 /* MillerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6B28D6A5314F728AB2801E7E /* MillerKit */; };
 		95E9F6FC460C1CD1851E4FC6 /* FloatingMotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2101B47A456A027F58182B61 /* FloatingMotes.swift */; };
 		A252D3914AFCC701EB70499F /* GameMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0301FE1AEDC2DCA11F16C332 /* GameMode.swift */; };
 		A2914CFDCF4D8BC84DDD9123 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26121B7DF5CEEA2B7BCA601E /* Haptics.swift */; };
@@ -127,6 +128,7 @@
 		8ADE691D65738D9708DFCE51 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeLayoutTests.swift; sourceTree = "<group>"; };
 		91D6541653719BFBDF3B9838 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		9786CD47FD2B617F27130F01 /* MillerKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MillerKit; path = ../Libraries/MillerKit; sourceTree = SOURCE_ROOT; };
 		9ECBE7140F092C02473F45B1 /* HighScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighScoresView.swift; sourceTree = "<group>"; };
 		A2EE1B301C9C65DA4FE4E66D /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
 		A92D373EFDD0657997005B31 /* GameSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSettings.swift; sourceTree = "<group>"; };
@@ -148,6 +150,17 @@
 		FBEF82211E96CF55F65B38E2 /* AudioSessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionSetup.swift; sourceTree = "<group>"; };
 		FEAA781E504EB74539CEF82F /* GameCenterID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterID.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4B08CF63C2633A8512DAF188 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9280C17D061C066255081E92 /* MillerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		14A8969C267CEF4398E79452 /* UI */ = {
@@ -209,9 +222,18 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
+		5FDAC0CCEEE491439A778BBF /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				9786CD47FD2B617F27130F01 /* MillerKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 		73CD8A99603B21E953FB8A56 = {
 			isa = PBXGroup;
 			children = (
+				5FDAC0CCEEE491439A778BBF /* Packages */,
 				F4C6EF8ED14AB4DBC042C23E /* Tilebreak */,
 				BA6C7A63DEB375CA344B1C66 /* TilebreakTests */,
 				94E42F1E4AEAA4791F59336F /* Products */,
@@ -382,6 +404,7 @@
 			buildPhases = (
 				58AE69CED26AFA81D808D1C8 /* Sources */,
 				116780D44E3E762D7382534A /* Resources */,
+				4B08CF63C2633A8512DAF188 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -389,6 +412,7 @@
 			);
 			name = Tilebreak;
 			packageProductDependencies = (
+				6B28D6A5314F728AB2801E7E /* MillerKit */,
 			);
 			productName = Tilebreak;
 			productReference = 351E2AA335681281E96B3FD0 /* Tilebreak.app */;
@@ -440,6 +464,9 @@
 			);
 			mainGroup = 73CD8A99603B21E953FB8A56;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				41FA5995B1412D4B43D54667 /* XCLocalSwiftPackageReference "../Libraries/MillerKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 94E42F1E4AEAA4791F59336F /* Products */;
 			projectDirPath = "";
@@ -799,6 +826,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		41FA5995B1412D4B43D54667 /* XCLocalSwiftPackageReference "../Libraries/MillerKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Libraries/MillerKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6B28D6A5314F728AB2801E7E /* MillerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MillerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AE4A51905CB54579A36D2ECE /* Project object */;
 }

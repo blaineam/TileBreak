@@ -1,5 +1,6 @@
 import SwiftUI
 
+import MillerKit
 struct SettingsView: View {
     @Bindable private var settings = GameSettings.shared
     let onShowTutorial: () -> Void
@@ -124,6 +125,8 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
                 }
+
+                LoveThisAppSection(app: .tilebreak)
             }
             .scrollContentBackground(.hidden)
         }
