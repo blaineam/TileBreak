@@ -1,8 +1,10 @@
 import SwiftUI
+import MillerKit
 import SpriteKit
 import UIKit
 
 struct GameView: View {
+    @EnvironmentObject private var rating: RatingManager
     @State private var game: GameState
     @State private var scene: BoardScene
     @State private var tickTimer: Timer?
@@ -161,8 +163,13 @@ struct GameView: View {
                 MusicEngine.shared.startIfEnabled(theme: settings.theme)
             }
         }
+        .requestReviewAfterSuccess(rating, when: game.didWin)
         .onChange(of: game.didWin) { _, win in
             if win {
+                // Counted here and nowhere else: a cleared board is the only
+                // thing in this app that qualifies as a completed, valuable
+                // outcome. Deadlocks and quits deliberately don't count.
+                rating.recordSignificantAction()
                 Haptics.shared.win()
                 SoundFX.shared.playWin()
                 if !winConfettiPlayed {
