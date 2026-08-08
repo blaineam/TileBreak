@@ -22,7 +22,8 @@ settings:
 packages:
   # Shared feedback / rating / "other apps" kit (Libraries/MillerKit).
   MillerKit:
-    path: ../Libraries/MillerKit
+    url: https://github.com/blaineam/MillerKit
+    from: "1.0.0"
 
 targets:
 
@@ -47,8 +48,8 @@ targets:
         PRODUCT_NAME: Tilebreak
         INFOPLIST_FILE: Tilebreak/Resources/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Tilebreak
-        MARKETING_VERSION: "1.4.0"
-        CURRENT_PROJECT_VERSION: "26"
+        MARKETING_VERSION: "1.5.0"
+        CURRENT_PROJECT_VERSION: "27"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         ENABLE_PREVIEWS: YES

@@ -39,11 +39,14 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-YOU CAN ALWAYS FINISH THE BOARD.
+NOW FULLY LOCALIZED IN 8 LANGUAGES.
 
-If the last two tiles ended up stacked one on top of the other, they matched but could never be played — and "Shuffle and continue" had nothing left to rearrange, so the game ended on the spot with tiles still on the board. Shuffle can now move the remaining tiles, not just re-deal them, and it always leaves an arrangement that can be cleared. No run ends itself any more: if you want to stop early, that's your call to make.
+Tilebreak now speaks your language: German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), and Simplified Chinese — every menu, prompt, and end-of-game stat, all the way through.
 
-Every board was already provably solvable from the deal. Now it stays that way no matter which order you play it in.
+Also in this update:
+- Game Center polish: leaderboards, achievements, and challenges keep working smoothly alongside the new languages.
+- The app now picks a considerate moment to ask for a rating — after a great clear, never mid-game.
+- Small fixes and refinements throughout.
 
 
 ## marketing_url
