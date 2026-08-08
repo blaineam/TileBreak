@@ -95,6 +95,10 @@ EXCLUDE = [
     "*/Tilebreak/Themes/*",
     "*/Tilebreak/Game/Services/*",
     "*/DerivedSources/*", "*GeneratedAssetSymbols*",
+    # MillerKit is the shared support library (resolved via SwiftPM from
+    # GitHub); its sources are not Tilebreak app logic and only appear in
+    # the report nondeterministically depending on checkout location.
+    "*/MillerKit/*", "*/SourcePackages/*", "*/checkouts/*",
 ]
 files = {}
 for t in d["targets"]:
