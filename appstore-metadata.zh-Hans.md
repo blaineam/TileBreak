@@ -5,7 +5,7 @@
      source-hashes: name=f35bd765c3f2 subtitle=1f54c316e91b description=99a16210ae0d keywords=d38907231259 promotional_text=6c11d161b1d9 whats_new=680847020b17 -->
 
 ## name
-麻将消消乐
+Tile Break 麻将消除
 
 ## subtitle
 永不含广告
