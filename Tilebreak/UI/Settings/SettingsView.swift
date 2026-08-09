@@ -122,23 +122,17 @@ struct SettingsView: View {
                     Label("Plays fully offline", systemImage: "checkmark.shield.fill")
                 }
 
-                Section("About") {
-                    LabeledContent("Version", value: appVersion)
-                }
-
                 LoveThisAppSection(app: .tilebreak)
+                // Version came from a hand-rolled Info.plist read, and there was
+                // no privacy-policy row at all. AboutSection owns both: the
+                // version from the app bundle, the policy from the one URL that
+                // actually resolves.
+                AboutSection(app: .tilebreak)
             }
             .scrollContentBackground(.hidden)
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-    }
-
-    private var appVersion: String {
-        let bundle = Bundle.main
-        let short = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
-        let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
-        return "\(short) (\(build))"
     }
 }
 
