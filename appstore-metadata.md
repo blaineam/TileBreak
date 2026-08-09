@@ -39,15 +39,11 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-NOW FULLY LOCALIZED IN 8 LANGUAGES.
-
-Tilebreak now speaks your language: German, Spanish, French, Italian, Japanese, Korean, Portuguese (Brazil), and Simplified Chinese — every menu, prompt, and end-of-game stat, all the way through.
+Corrected the in-app Privacy Policy and Support links. Both rows in Settings pointed at pages that no longer existed, so neither one opened. They now reach the real privacy policy and a support mailbox that is actually read.
 
 Also in this update:
-- Game Center polish: leaderboards, achievements, and challenges keep working smoothly alongside the new languages.
-- The app now picks a considerate moment to ask for a rating — after a great clear, never mid-game.
+- Settings gained a proper About row, with the version and build read straight from the app.
 - Small fixes and refinements throughout.
-
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
