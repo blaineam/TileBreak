@@ -53,3 +53,13 @@ https://wemiller.com
 
 ## privacy_policy_url
 https://wemiller.com/privacy/
+
+## availability
+<!-- Store policy — applied by: rocket territories "Tilebreak" --apply   (_shared/rocket/docs/compliance.md)
+     monetised app — out of the EU (DSA trader status not declared), France (ANSSI crypto filing) and China (ICP filing) -->
+exclude: eu, france, china
+new_territories: yes
+
+## price
+<!-- Base-territory (USA) customer price — applied by: rocket price "Tilebreak" --apply -->
+4.99
