@@ -167,6 +167,27 @@ for entry in "${DEVICES[@]}"; do
     seed tilebreak.theme ivory
     launch "home"; shot "09-home-modes"
 
+
+    # Localized hero captures (CAP_LOCALES=big8) → <rawKey>/<locale>/
+    if [[ "$OUTPUT_KEY" == iphone* ]] && [ -n "$(cap_locales)" ]; then
+        for LOCALE in $(cap_locales); do
+            echo "  — locale $LOCALE"
+            mkdir -p "$DEVICE_OUT/$LOCALE"
+            export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
+            seed tilebreak.mode         arcade
+            seed tilebreak.arcadeLayout blossom
+            seed tilebreak.theme        cherry
+            seed tilebreak.faceSet      garden
+            launch "game"; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/01-arcade-blossom.png"
+            seed tilebreak.mode    classic
+            seed tilebreak.layout  garden
+            seed tilebreak.theme   ivory
+            seed tilebreak.faceSet classic
+            launch "game"; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/02-classic-garden.png"
+            unset CAP_EXTRA_LAUNCH_ARGS
+        done
+    fi
+
     cap_teardown "$UDID" "$BUNDLE_ID"
 done
 
