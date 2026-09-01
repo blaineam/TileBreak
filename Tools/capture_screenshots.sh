@@ -31,6 +31,11 @@ cd "$PROJECT_ROOT"
 source "$PROJECT_ROOT/../_shared/screenshots/capture-lib.sh"
 
 BUNDLE_ID="com.blainemiller.Tilebreak"
+# iPad prints its own name + full date in the status bar as one OCR blob;
+# narrow the band (Kern precedent) and name the app for the leak guard.
+export CAP_APP_NAME="Tilebreak"
+export CAP_STATUSBAR_STRIP=0.032
+
 SCHEME="Tilebreak"
 PROJECT="Tilebreak.xcodeproj"
 ROUTE_FLAG="TilebreakLaunchRoute"
@@ -80,7 +85,7 @@ for entry in "${DEVICES[@]}"; do
     seed()      { cap_seed      "$UDID" "$BUNDLE_ID" "$1" "$2"; }
     seed_bool() { cap_seed_bool "$UDID" "$BUNDLE_ID" "$1" "$2"; }
     launch()    { cap_launch    "$UDID" "$BUNDLE_ID" "$1" "$ROUTE_FLAG"; }
-    shot()      { cap_screenshot "$UDID" "$DEVICE_OUT/$1.png"; }
+    shot()      { cap_screenshot "$UDID" "$SCENE_OUT/$1.png"; }
 
     # The end-of-game overlay can't be reached by automation (a real clear is
     # 24-72 matches and simctl has no tap primitive), so it's rendered by the
@@ -110,6 +115,9 @@ for entry in "${DEVICES[@]}"; do
     }
     seed_defaults_base
 
+    # Full store scene set, replayable per locale (extra launch args ride
+    # via CAP_EXTRA_LAUNCH_ARGS in cap_launch; SCENE_OUT is the output dir).
+    capture_scenes() {
     # 1. HERO — Arcade Blossom. The headline mode of 1.3.0, and the shot that
     #    survives thumbnail scaling: 72 big tiles instead of 144 small ones.
     seed tilebreak.mode         arcade
@@ -166,26 +174,24 @@ for entry in "${DEVICES[@]}"; do
     #    legible before install.
     seed tilebreak.theme ivory
     launch "home"; shot "09-home-modes"
+    }
 
+    SCENE_OUT="$DEVICE_OUT"
+    capture_scenes
 
-    # Localized hero captures (CAP_LOCALES=big8) → <rawKey>/<locale>/
-    if [[ "$OUTPUT_KEY" == iphone* ]] && [ -n "$(cap_locales)" ]; then
+    # Localized store sets (CAP_LOCALES=big8): the FULL scene list per listing
+    # locale into <rawKey>/<locale>/ on every device leg — these become each
+    # locale's App Store screenshots after framing.
+    if [ -n "$(cap_locales)" ]; then
         for LOCALE in $(cap_locales); do
             echo "  — locale $LOCALE"
-            mkdir -p "$DEVICE_OUT/$LOCALE"
             export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
-            seed tilebreak.mode         arcade
-            seed tilebreak.arcadeLayout blossom
-            seed tilebreak.theme        cherry
-            seed tilebreak.faceSet      garden
-            launch "game"; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/01-arcade-blossom.png"
-            seed tilebreak.mode    classic
-            seed tilebreak.layout  garden
-            seed tilebreak.theme   ivory
-            seed tilebreak.faceSet classic
-            launch "game"; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/02-classic-garden.png"
-            unset CAP_EXTRA_LAUNCH_ARGS
+            SCENE_OUT="$DEVICE_OUT/$LOCALE"
+            mkdir -p "$SCENE_OUT"
+            capture_scenes
         done
+        unset CAP_EXTRA_LAUNCH_ARGS
+        SCENE_OUT="$DEVICE_OUT"
     fi
 
     cap_teardown "$UDID" "$BUNDLE_ID"
