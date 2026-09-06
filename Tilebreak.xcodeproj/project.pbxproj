@@ -29,6 +29,7 @@
 		6EECCFB0546C5F1CDBCE7716 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 9F573FC12987C8B9A7148344 /* Localizable.xcstrings */; };
 		73CC2A3045EE0DCFEADDEA0F /* TitleHero.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D14168C0B351E431A358C46 /* TitleHero.swift */; };
 		745C2D45C07E149B7BA651BD /* HighScoresTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C363834AD74D79CDE826B73B /* HighScoresTests.swift */; };
+		77CAB2AB64A2725B5C2FC07A /* BoardSceneResizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C9697909D84B3FAFAD17051 /* BoardSceneResizeTests.swift */; };
 		7B390B4F232F8BA964A3B60B /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33122B430CD1F4B4B2603C6E /* Achievement.swift */; };
 		7CFC1858E40EDB050AD1B231 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2EE1B301C9C65DA4FE4E66D /* Board.swift */; };
 		834435A484E9A5DCABF28089 /* ArcadeLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */; };
@@ -129,6 +130,7 @@
 		8ADE691D65738D9708DFCE51 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeLayoutTests.swift; sourceTree = "<group>"; };
 		91D6541653719BFBDF3B9838 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		9C9697909D84B3FAFAD17051 /* BoardSceneResizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardSceneResizeTests.swift; sourceTree = "<group>"; };
 		9ECBE7140F092C02473F45B1 /* HighScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighScoresView.swift; sourceTree = "<group>"; };
 		9F573FC12987C8B9A7148344 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A2EE1B301C9C65DA4FE4E66D /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
@@ -318,6 +320,7 @@
 				8ADE691D65738D9708DFCE51 /* AchievementTests.swift */,
 				8F561FFC498D2FA4CF52E6ED /* ArcadeLayoutTests.swift */,
 				6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */,
+				9C9697909D84B3FAFAD17051 /* BoardSceneResizeTests.swift */,
 				3D7B96064C7264BA1E082E3D /* BoardTests.swift */,
 				4718D6DA4032D9DE40ECB04E /* GameCenterIDTests.swift */,
 				AEB295F6F5B1CCD5D8952C54 /* GameClockTests.swift */,
@@ -556,6 +559,7 @@
 				C606EA42D8F22BC1E561EB39 /* AchievementTests.swift in Sources */,
 				834435A484E9A5DCABF28089 /* ArcadeLayoutTests.swift in Sources */,
 				DB98101340DE6EEF75404AD5 /* BoardMetricsTests.swift in Sources */,
+				77CAB2AB64A2725B5C2FC07A /* BoardSceneResizeTests.swift in Sources */,
 				23516941C69F33996CED1E2A /* BoardTests.swift in Sources */,
 				4FD32AF44E580AC370AB5DB1 /* GameCenterIDTests.swift in Sources */,
 				882975B4553E511B4E70CCD6 /* GameClockTests.swift in Sources */,

@@ -2,6 +2,57 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [Unreleased]
+
+### Fixed
+- **A window resize no longer freezes the board on iPadOS.** Resizing
+  the window in Stage Manager or Split View, or rotating the iPad, left
+  the tiles drawn but unresponsive. Only tapping **Shuffle** brought the
+  board back to life.
+
+  The scene rebuilds every tile node when its size changes — it has to,
+  because a tile node is built at a fixed pixel size and repositioning
+  alone would leave iPhone-sized tiles on an iPad-sized grid. But it
+  rebuilt from the board as it stood at the *last* full populate, which
+  is effectively the opening deal. Every tile the player had already
+  matched came back as a node the game no longer knows about, so taps on
+  it were ignored — and because those resurrected tiles sit on the layer
+  *above* the tiles still in play, they swallowed the taps meant for the
+  live tiles underneath. Hence the whole board going dead, and hence
+  Shuffle fixing it: a shuffle is the one path that pushed the live
+  board back into the scene.
+
+  The scene now rebuilds from the live game state — board, selection and
+  hint highlight — so a resize can never resurrect a matched tile or
+  drop the player's selection.
+
+- **Losing focus is no longer treated as leaving the game.** The pause
+  overlay was triggered by the app resigning active, which on iPadOS is
+  also what happens when a window is dragged, resized, or simply clicked
+  away from, and what a notification banner does everywhere. The board
+  was still on screen and still playable in every one of those cases.
+  Pausing now waits for the app to actually enter the background, which
+  is the honest signal that the player can no longer see the board. The
+  save-to-disk snapshot still happens the moment focus is lost, so an
+  unexpected termination loses nothing.
+
+- **A resize is applied once, at the settled size.** Dragging a window
+  edge delivers a size change every frame, and rebuilding ~144 tile
+  nodes per frame pinned the main thread for the length of the drag.
+  Size changes are now coalesced, degenerate sizes (a scene caught
+  mid-transition can report almost nothing) are skipped, and the tile
+  metrics clamp their HUD reserves so a short window can't produce a
+  zero-sized, untappable tile.
+
+### Testing
+- **`BoardSceneResizeTests`** drives the real resize path: after a match
+  and a resize, the scene must show exactly the live board, every node
+  on screen must be a tile the game still knows about, the selection
+  must survive, a burst of resizes must settle at the final size, and a
+  zero size must be ignored rather than built.
+- **`BoardMetricsTests`** adds squat, tiny and degenerate window sizes to
+  the sizing checks, so every layout keeps a positive tile size.
+
 ## [1.4.0] - Unreleased (build 26)
 
 One fix, and it's the one that matters: a board can always be played to

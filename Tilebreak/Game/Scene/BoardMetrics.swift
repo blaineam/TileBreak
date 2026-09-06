@@ -57,12 +57,23 @@ struct BoardMetrics: Equatable, Sendable {
         let rows = CGFloat(bounds.yRange.upperBound - bounds.yRange.lowerBound) / 2.0
         let zMax = CGFloat(bounds.zMax)
 
-        let topReserve: CGFloat = isPad ? 100 : max(118, size.height * 0.135)
-        let bottomReserve: CGFloat = isPad ? 120 : max(128, size.height * 0.150)
+        let rawTop: CGFloat = isPad ? 100 : max(118, size.height * 0.135)
+        let rawBottom: CGFloat = isPad ? 120 : max(128, size.height * 0.150)
+        // A resizable iPadOS window can be shorter than the fixed HUD
+        // reserves — and a scene caught mid-transition can report a size
+        // near zero. Unclamped, the reserves then exceed the height and
+        // the tile comes out zero or negative: nothing renders and
+        // nothing is tappable, which reads as a frozen board. Squeeze
+        // both reserves proportionally so the board always keeps at
+        // least 45% of the height. Reference devices are far from this
+        // bound, so their metrics are unchanged.
+        let reserveScale = min(1, (size.height * 0.55) / max(1, rawTop + rawBottom))
+        let topReserve = rawTop * reserveScale
+        let bottomReserve = rawBottom * reserveScale
         let sideMargin: CGFloat = size.width * 0.010
 
-        let availableW = size.width - sideMargin * 2
-        let availableH = size.height - topReserve - bottomReserve
+        let availableW = max(1, size.width - sideMargin * 2)
+        let availableH = max(1, size.height - topReserve - bottomReserve)
 
         let effectiveRows = rows + zMax * Self.liftRatio
 

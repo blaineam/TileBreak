@@ -15,16 +15,50 @@ final class BoardScene: SKScene {
     private var tileNodes: [Int: TileNode] = [:]
     private var nodesByPosition: [Position: TileNode] = [:]
     private var layout: Layout?
-    /// Last board we populated. Held so we can rebuild tile nodes at
-    /// the right tileSize when the SKView's actual size differs from
-    /// the size we initially populated at — this is the iPad case,
-    /// since the SwiftUI host populates before the SKView has its
-    /// real frame and then .resizeFill triggers a scene resize.
+    /// Snapshot of everything the scene needs to redraw itself from the
+    /// game's point of view. Supplied by the host through ``liveState``.
+    struct LiveState {
+        let board: Board
+        let selectedTileId: Int?
+        let hintedPair: (Int, Int)?
+
+        init(board: Board, selectedTileId: Int?, hintedPair: (Int, Int)?) {
+            self.board = board
+            self.selectedTileId = selectedTileId
+            self.hintedPair = hintedPair
+        }
+    }
+
+    /// Reads the *live* game state. Set by the host.
+    ///
+    /// Every rebuild goes through this rather than through the cached
+    /// ``currentBoard``. A window resize on iPadOS — Stage Manager,
+    /// Split View, a rotation — rebuilds the whole board, and rebuilding
+    /// it from a stale copy puts back every tile the player already
+    /// matched. Those resurrected nodes are tappable but unknown to
+    /// ``GameState``, so every tap comes back `.ignored`: the board
+    /// looks alive and answers nothing. Selection and hint highlights
+    /// come along for the same reason.
+    var liveState: (() -> LiveState)?
+
+    /// Last board we populated. Fallback for ``liveState`` and kept in
+    /// step with removals and shuffles so it can never resurrect tiles.
     private var currentBoard: Board?
+    /// Scene size the current tile nodes were built for. Guards against
+    /// rebuilding for a size we already drew.
+    private var lastBuiltSize: CGSize = .zero
+    /// Bumped by every size change; a scheduled rebuild only runs if it
+    /// is still the newest one.
+    private var resizeGeneration: Int = 0
+    /// True once the board has been built for a size the view actually
+    /// presented, as opposed to the host's placeholder.
+    private var hasBuiltForPresentedSize = false
     private var tileSize: CGSize = .zero
     private var origin: CGPoint = .zero
     private var stackLift: CGFloat = 0
-    private var selectedId: Int?
+    /// Tile the scene is currently drawing as selected. Readable so a
+    /// test can assert a rebuild preserves the highlight.
+    private(set) var selectedId: Int?
     private var hintedIds: Set<Int> = []
     var theme: Theme = ThemeCatalog.ivory
     var faceSet: TileFaceSet = TileFaceCatalog.classic
@@ -43,6 +77,7 @@ final class BoardScene: SKScene {
         self.faceSet = faceSet
         self.layout = board.layout
         self.currentBoard = board
+        self.lastBuiltSize = size
         removeAllChildren()
         tileNodes.removeAll(keepingCapacity: true)
         nodesByPosition.removeAll(keepingCapacity: true)
@@ -58,6 +93,9 @@ final class BoardScene: SKScene {
     /// Re-renders existing tile positions (e.g. after a shuffle).
     /// Cheaper than full repopulate because we keep node identities.
     func refreshAfterShuffle(_ board: Board) {
+        // Held so a later rebuild (window resize) starts from the board
+        // the player is actually looking at.
+        currentBoard = board
         // Remove all current nodes; positions/identities change wholesale.
         for node in tileNodes.values { node.removeFromParent() }
         tileNodes.removeAll(keepingCapacity: true)
@@ -70,18 +108,78 @@ final class BoardScene: SKScene {
     }
 
     override func didChangeSize(_ oldSize: CGSize) {
-        guard let board = currentBoard else { return }
-        // Critical: we must REBUILD the tile nodes, not just
-        // reposition them. populate() runs while the scene is still
-        // at its placeholder iPhone-default size (390x844 set in
-        // GameView before mount); the resulting TileNodes are sized
-        // for that. When the SKView mounts and .resizeFill triggers
-        // didChangeSize with the real (iPad) size, computeMetrics
-        // produces a much bigger tileSize. If we only reposition
-        // the old nodes, the position spacing is iPad-sized but the
-        // tile rendering is still iPhone-sized — that's the visible
-        // gap between same-layer tiles on iPad.
-        populate(with: board, theme: theme, faceSet: faceSet)
+        super.didChangeSize(oldSize)
+        guard size != oldSize else { return }
+        // The first real size — the SKView handing over its frame right
+        // after mount — is applied immediately, so the board is never
+        // briefly drawn at the placeholder scale. Everything after that
+        // is a resize the player is driving, and gets debounced.
+        if hasBuiltForPresentedSize {
+            scheduleRebuild()
+        } else {
+            syncToLiveState()
+        }
+    }
+
+    /// Coalesces a burst of size changes into one rebuild.
+    ///
+    /// Dragging a window edge on iPadOS delivers a size change every
+    /// frame. Rebuilding ~144 tile nodes per frame pins the main thread
+    /// and the board stops answering touches for the length of the
+    /// drag; the intermediate sizes are also transient garbage (a
+    /// zero-height scene mid-transition builds zero-sized, untappable
+    /// tiles). Waiting for the size to settle avoids both.
+    private func scheduleRebuild() {
+        resizeGeneration &+= 1
+        let generation = resizeGeneration
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(60))
+            guard let self, self.resizeGeneration == generation else { return }
+            self.syncToLiveState()
+        }
+    }
+
+    /// Rebuilds every tile node for the current scene size from the live
+    /// game state, restoring selection and hint highlights.
+    ///
+    /// Critical: we must REBUILD the tile nodes, not just reposition
+    /// them. populate() runs while the scene is still at its placeholder
+    /// iPhone-default size (390x844 set in GameView before mount); the
+    /// resulting TileNodes are sized for that. When the SKView mounts and
+    /// .resizeFill triggers didChangeSize with the real (iPad) size,
+    /// computeMetrics produces a much bigger tileSize. If we only
+    /// repositioned the old nodes, the position spacing would be
+    /// iPad-sized but the tile rendering still iPhone-sized — that's the
+    /// visible gap between same-layer tiles on iPad.
+    ///
+    /// - Parameter force: rebuild even if the scene size hasn't changed
+    ///   since the last build. Used by the host to re-sync after the app
+    ///   comes back to the foreground.
+    func syncToLiveState(force: Bool = false) {
+        // A degenerate size (mid-transition, or before the view has a
+        // real frame) yields zero-size tiles that render nothing and
+        // catch no touches. Skip it; a real size always follows.
+        guard size.width > 1, size.height > 1 else { return }
+        guard force || size != lastBuiltSize else { return }
+        let state: LiveState
+        if let live = liveState?() {
+            state = live
+        } else if let board = currentBoard {
+            // No host hooked up (previews, tests): fall back to what the
+            // scene itself is holding, highlights included.
+            let hinted = hintedIds.sorted()
+            state = LiveState(
+                board: board,
+                selectedTileId: selectedId,
+                hintedPair: hinted.count == 2 ? (hinted[0], hinted[1]) : nil
+            )
+        } else {
+            return
+        }
+        populate(with: state.board, theme: theme, faceSet: faceSet)
+        setSelection(state.selectedTileId)
+        setHinted(state.hintedPair)
+        hasBuiltForPresentedSize = true
     }
 
     /// Sizing lives in ``BoardMetrics`` — a pure value type with no
@@ -175,6 +273,9 @@ final class BoardScene: SKScene {
         var midpoint = CGPoint.zero
         var count = 0
         for id in [firstId, secondId] {
+            // Keep the fallback board in step with the screen so it can
+            // never put a matched tile back during a rebuild.
+            _ = currentBoard?.remove(tileId: id)
             guard let node = tileNodes.removeValue(forKey: id) else { continue }
             midpoint.x += node.position.x
             midpoint.y += node.position.y

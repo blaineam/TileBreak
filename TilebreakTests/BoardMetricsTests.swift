@@ -126,4 +126,31 @@ final class BoardMetricsTests: XCTestCase {
             }
         }
     }
+
+    /// An iPadOS window is resizable, and a scene caught mid-transition
+    /// can report almost any size. The HUD reserves are fixed numbers,
+    /// so an unclamped short window subtracted more height than it had
+    /// and produced a zero-or-negative tile: nothing rendered, nothing
+    /// was tappable, and the board read as frozen.
+    func test_shortAndDegenerateWindowsStillProduceUsableTiles() {
+        let sizes: [CGSize] = [
+            CGSize(width: 1032, height: 1376),  // iPad Pro portrait
+            CGSize(width: 1376, height: 1032),  // iPad Pro landscape
+            CGSize(width: 640, height: 320),    // squat Stage Manager window
+            CGSize(width: 320, height: 240),    // Slide Over-ish
+            CGSize(width: 120, height: 120),    // mid-transition
+            CGSize(width: 1, height: 1)         // degenerate
+        ]
+        for layout in LayoutCatalog.allLayouts {
+            for size in sizes {
+                let metrics = BoardMetrics(layout: layout, size: size, isPad: true)
+                XCTAssertGreaterThan(
+                    metrics.tileSize.width, 0,
+                    "\(layout.displayName) at \(size) produced a non-positive tile"
+                )
+                XCTAssertGreaterThan(metrics.tileSize.height, 0)
+                XCTAssertTrue(metrics.origin.x.isFinite && metrics.origin.y.isFinite)
+            }
+        }
+    }
 }

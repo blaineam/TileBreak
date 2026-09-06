@@ -128,39 +128,61 @@ struct GameView: View {
             tickTimer?.invalidate()
             tickTimer = nil
         }
-        // `scenePhase` alone is not a reliable pause trigger. Two known
-        // problems, both observed on device and in the simulator:
-        //   1. The onChange can arrive well after the app actually left
-        //      the foreground — iOS grants ~30s of background execution,
-        //      and the tick timer happily keeps accruing play time for
-        //      that entire window.
-        //   2. A background *launch* never delivers an onChange at all.
-        // `willResignActiveNotification` fires promptly and covers both,
-        // so it is the authority; the scenePhase handler below is kept
-        // only for the music side-effects and as a backstop.
+        // Backgrounding is the pause trigger — *only* backgrounding.
+        //
+        // This used to pause on `willResignActiveNotification`, which
+        // was wrong on iPadOS: resigning active is also what happens
+        // when a window loses focus, gets dragged, or is resized in
+        // Stage Manager or Split View, and a notification banner does
+        // it everywhere. The board is still on screen and still
+        // playable in every one of those cases, so pausing there just
+        // froze the game under an overlay the player never asked for.
+        //
+        // `didEnterBackgroundNotification` is the honest signal for
+        // "the player can no longer see this board", and it fires
+        // promptly — which is why `scenePhase` alone was never enough:
+        // its onChange can arrive well after the app actually left the
+        // foreground (iOS grants ~30s of background execution, and the
+        // tick timer happily accrues play time for all of it), and a
+        // background *launch* delivers no onChange at all.
         .onReceive(NotificationCenter.default.publisher(
-            for: UIApplication.willResignActiveNotification)) { _ in
+            for: UIApplication.didEnterBackgroundNotification)) { _ in
             guard !game.didWin, !game.didDeadlock else { return }
             snapshotToDisk()
             pause()
         }
+        // Losing key/active status is not a pause, but it *is* the last
+        // reliable moment before the system could kill us, so the
+        // snapshot still happens here. No state change, nothing frozen.
+        .onReceive(NotificationCenter.default.publisher(
+            for: UIApplication.willResignActiveNotification)) { _ in
+            snapshotToDisk()
+        }
         .onReceive(NotificationCenter.default.publisher(
             for: UIApplication.didBecomeActiveNotification)) { _ in
             // Returning does NOT auto-resume: the pause overlay stays up
-            // until the player dismisses it. Only re-arm the tick so the
-            // frozen time renders.
+            // until the player dismisses it. Re-arm the tick so the
+            // frozen time renders, and re-sync the scene in case it was
+            // rebuilt (resize, rotation) while we were away.
             startTicking()
+            syncScene()
         }
         .onChange(of: scenePhase) { _, newPhase in
-            if newPhase != .active {
+            switch newPhase {
+            case .background:
                 if !game.didWin && !game.didDeadlock {
                     snapshotToDisk()
                     pause()
                 }
                 MusicEngine.shared.stop()
-            } else {
+            case .active:
                 startTicking()
                 MusicEngine.shared.startIfEnabled(theme: settings.theme)
+                syncScene()
+            default:
+                // `.inactive` on iPadOS means unfocused or mid-resize.
+                // The board stays live.
+                break
             }
         }
         .requestReviewAfterSuccess(rating, when: game.didWin)
@@ -230,11 +252,30 @@ struct GameView: View {
     }
 
     private func setup() {
-        scene.size = CGSize(width: 390, height: 844)
+        // Placeholder size only until the SKView hands over its real
+        // frame. Guarded because setup() runs on every appearance: once
+        // the view has established a real size, stomping it back to the
+        // iPhone default costs two full board rebuilds and, on iPad,
+        // briefly draws the board at the wrong scale.
+        if scene.size.width < 2 || scene.size.height < 2 {
+            scene.size = CGSize(width: 390, height: 844)
+        }
         scene.scaleMode = .resizeFill
         scene.populate(with: game.board, theme: settings.theme, faceSet: settings.faceSet)
         scene.inputEnabled = true
 
+        // The scene rebuilds itself whenever its size changes (an
+        // iPadOS window resize, a rotation). It reads the live game
+        // state to do it — rebuilding from a cached board would put
+        // matched tiles back on screen as nodes the game no longer
+        // knows, and every tap on the board would be ignored.
+        scene.liveState = {
+            BoardScene.LiveState(
+                board: game.board,
+                selectedTileId: game.selectedTileId,
+                hintedPair: game.hintedPair
+            )
+        }
         scene.onTap = { tileId in
             game.tap(tileId: tileId)
         }
@@ -259,9 +300,12 @@ struct GameView: View {
         // to be raised here too. Otherwise the player lands on a board
         // they cannot play and was never offered a way out of.
         if game.didDeadlock && !didConfirmGameOver {
-            scene.inputEnabled = false
             showDeadlockPrompt = true
         }
+        // Last word on whether the board takes touches, so no path into
+        // this screen can leave it switched off with nothing on screen
+        // to explain why.
+        syncScene()
     }
 
     /// (Re-)arms the HUD tick. Always replaces any existing timer so we
@@ -273,6 +317,21 @@ struct GameView: View {
                 game.now = Date()
             }
         }
+    }
+
+    /// Re-syncs the SpriteKit scene with the game and makes sure input
+    /// is enabled whenever it should be. Cheap insurance: nothing the
+    /// player can do to the window should be able to leave the board
+    /// drawing one thing while the game believes another, or leave
+    /// touches switched off with no overlay on screen to explain it.
+    private func syncScene() {
+        scene.syncToLiveState()
+        scene.inputEnabled = !game.didWin
+            && !game.didDeadlock
+            && !game.isPaused
+            && !showPause
+            && !showDeadlockPrompt
+            && !showTutorial
     }
 
     private func pause() {
