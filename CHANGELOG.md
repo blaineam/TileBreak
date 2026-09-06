@@ -53,10 +53,48 @@ All notable changes to Tilebreak are documented here.
 - **`BoardMetricsTests`** adds squat, tiny and degenerate window sizes to
   the sizing checks, so every layout keeps a positive tile size.
 
-## [1.4.0] - Unreleased (build 26)
+## [1.5.1] - 2026-08-08 (build 30)
 
-One fix, and it's the one that matters: a board can always be played to
-a clear.
+### Fixed
+- **Settings' About row shows the real version, and the privacy link
+  works.** The version string came from a hand-rolled `Info.plist` read,
+  which resolves whichever bundle it is asked from rather than the app's
+  own, and there was no privacy-policy row at all. Both now come from
+  MillerKit 1.1.0's About section, whose version lookup walks up to the
+  enclosing `.app`. The in-app Privacy and Support links point at URLs
+  that actually resolve.
+
+  1.5.0 was already live, so this went out as its own patch rather than
+  riding along.
+
+## [1.5.0] - 2026-08-08 (build 29)
+
+Tilebreak speaks eight languages, and a board can always be played to a
+clear. The clear-the-board fix was staged as 1.4.0 (build 26) and never
+shipped on its own — the version went straight to 1.5.0 at build 27, so
+it reached players here.
+
+### Added
+- **Full in-app localization: Simplified Chinese, Japanese, German,
+  French, Spanish, Korean, Brazilian Portuguese and Italian.** Every
+  interface string moved into a String Catalog (50 strings x 8 locales).
+  Anything missing falls back to English automatically — that is what
+  `developmentLanguage: en` buys, so there is no fallback layer in the
+  app. App and brand names and bare format tokens are marked
+  "don't translate" rather than translated. Tilebreak went first in the
+  suite because it has the smallest string surface, to prove the
+  pipeline before a 1,530-string app used it.
+- **Rate Tilebreak, and a link to the other apps**, in Settings. Games
+  get the rating section but deliberately not the guided bug-report
+  form: someone stuck on a board writes "it's too hard", and
+  reproduction fields are friction on a rating they would otherwise
+  leave.
+- **An automatic review prompt, gated on actually enjoying the game.**
+  It rides the win transition only, so it can never interrupt a loss,
+  and waits 1.2s so it lands after the confetti. A cleared board is the
+  only thing that counts as a significant action; deadlocks and quits
+  deliberately don't. Gates: 5 launches, 2 days, 5 wins, a 120-day
+  cooldown, and never twice for the same version.
 
 ### Fixed
 - **A game can no longer end itself with tiles still on the board.**
@@ -104,6 +142,15 @@ a clear.
   the buried-pair board, since reaching it by hand means playing 70
   pairs into one specific mistake. Verified there end to end: prompt →
   shuffle → both tiles freed → Cleared!
+
+### Store and build
+- The Simplified Chinese store name is brand-prefixed — App Store
+  Connect rejected the generic one as already in use by another account.
+- Three builds went into this release. Build 27 was archived against the
+  Xcode 27.0 beta SDK, which submission refuses
+  (`BUILD_SDK_NOT_ALLOWED_FOR_APP_STORE_SUBMISSION`); build 28 rebuilt on
+  release Xcode 26.6; build 29 re-archived with the explicit GM
+  toolchain after review flagged ITMS-90111. Build 29 is what shipped.
 
 ## [1.3.1] - 2026-07-19 (build 25)
 
