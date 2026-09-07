@@ -1,5 +1,6 @@
 import XCTest
 import SpriteKit
+import UIKit
 @testable import Tilebreak
 
 /// A resized window must not freeze the board.
@@ -127,9 +128,15 @@ final class BoardSceneResizeTests: XCTestCase {
 
         XCTAssertEqual(tileIds(in: scene).count, game.board.remainingCount)
         let node = try XCTUnwrap(scene.children.compactMap { $0 as? TileNode }.first)
-        let expected = BoardMetrics(layout: game.board.layout, size: scene.size, isPad: true)
-        // Tiles are built for whichever size won, and on a pad-sized
-        // scene that is the pad metric.
+        // Read the idiom the way the scene does rather than assuming a
+        // pad: the reserves differ per idiom, and this suite runs on
+        // whatever simulator the coverage gate picked — an iPhone.
+        let expected = BoardMetrics(
+            layout: game.board.layout,
+            size: scene.size,
+            isPad: UIDevice.current.userInterfaceIdiom == .pad
+        )
+        // Tiles are built for the size that won, not an intermediate one.
         XCTAssertEqual(node.tileSize.width, expected.tileSize.width, accuracy: 0.5)
     }
 
