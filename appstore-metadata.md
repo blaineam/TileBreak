@@ -39,11 +39,11 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-Corrected the in-app Privacy Policy and Support links. Both rows in Settings pointed at pages that no longer existed, so neither one opened. They now reach the real privacy policy and a support mailbox that is actually read.
+Fixed a freeze on iPad. Resizing the window in Stage Manager or Split View, rotating the device, or clicking away to another app could leave the tiles on screen but unresponsive, with only a shuffle bringing the board back. Tiles now keep answering taps through any window change.
 
 Also in this update:
-- Settings gained a proper About row, with the version and build read straight from the app.
-- Small fixes and refinements throughout.
+- The game no longer pauses itself when the window simply loses focus — it waits until you actually leave.
+- Smoother resizing, and a board that stays correctly sized in narrow or short windows.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
