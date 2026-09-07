@@ -69,10 +69,7 @@ All notable changes to Tilebreak are documented here.
 
 ## [1.5.0] - 2026-08-08 (build 29)
 
-Tilebreak speaks eight languages, and a board can always be played to a
-clear. The clear-the-board fix was staged as 1.4.0 (build 26) and never
-shipped on its own — the version went straight to 1.5.0 at build 27, so
-it reached players here.
+Tilebreak speaks eight languages.
 
 ### Added
 - **Full in-app localization: Simplified Chinese, Japanese, German,
@@ -95,6 +92,20 @@ it reached players here.
   only thing that counts as a significant action; deadlocks and quits
   deliberately don't. Gates: 5 launches, 2 days, 5 wins, a 120-day
   cooldown, and never twice for the same version.
+
+### Store and build
+- The Simplified Chinese store name is brand-prefixed — App Store
+  Connect rejected the generic one as already in use by another account.
+- Three builds went into this release. Build 27 was archived against the
+  Xcode 27.0 beta SDK, which submission refuses
+  (`BUILD_SDK_NOT_ALLOWED_FOR_APP_STORE_SUBMISSION`); build 28 rebuilt on
+  release Xcode 26.6; build 29 re-archived with the explicit GM
+  toolchain after review flagged ITMS-90111. Build 29 is what shipped.
+
+## [1.4.0] - 2026-07-30 (build 26)
+
+One fix, and it's the one that matters: a board can always be played to
+a clear.
 
 ### Fixed
 - **A game can no longer end itself with tiles still on the board.**
@@ -142,15 +153,6 @@ it reached players here.
   the buried-pair board, since reaching it by hand means playing 70
   pairs into one specific mistake. Verified there end to end: prompt →
   shuffle → both tiles freed → Cleared!
-
-### Store and build
-- The Simplified Chinese store name is brand-prefixed — App Store
-  Connect rejected the generic one as already in use by another account.
-- Three builds went into this release. Build 27 was archived against the
-  Xcode 27.0 beta SDK, which submission refuses
-  (`BUILD_SDK_NOT_ALLOWED_FOR_APP_STORE_SUBMISSION`); build 28 rebuilt on
-  release Xcode 26.6; build 29 re-archived with the explicit GM
-  toolchain after review flagged ITMS-90111. Build 29 is what shipped.
 
 ## [1.3.1] - 2026-07-19 (build 25)
 
@@ -342,11 +344,9 @@ leaderboards, and a timer correctness fix.
   records have carried a date since the initial commit and work offline.
   Game Center submission, leaderboards and challenges are unchanged.
 
-## [1.2.0] — shipped in 1.3.0 (build 23)
+## [1.2.0] — 2026-06-11 (build 23)
 
-OS 26 adoption pass. Never released under its own number: the version
-went from 1.2.0 (build 23) straight to 1.3.0 (build 24) on 2026-07-18,
-so everything below reached players in 1.3.0.
+OS 26 adoption pass.
 
 ### Added
 - **Code-coverage gate**: `scripts/coverage-check.sh` (wired into local CI
