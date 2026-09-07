@@ -266,7 +266,7 @@ the App Store listing refresh filed separately below.
   `.build-screenshots-*`, and the iPad simulator is the M5 (the M4 model
   no longer exists in the installed runtime).
 
-## [1.3.0] - 2026-07-18
+## [1.3.0] - 2026-07-18 (build 24)
 
 Variety pass: a new mode, Game Center achievements and per-mode
 leaderboards, and a timer correctness fix.
@@ -342,9 +342,11 @@ leaderboards, and a timer correctness fix.
   records have carried a date since the initial commit and work offline.
   Game Center submission, leaderboards and challenges are unchanged.
 
-## [1.2.0] — Unreleased
+## [1.2.0] — shipped in 1.3.0 (build 23)
 
-OS 26 adoption pass.
+OS 26 adoption pass. Never released under its own number: the version
+went from 1.2.0 (build 23) straight to 1.3.0 (build 24) on 2026-07-18,
+so everything below reached players in 1.3.0.
 
 ### Added
 - **Code-coverage gate**: `scripts/coverage-check.sh` (wired into local CI
