@@ -2,7 +2,7 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [1.5.2] - Unreleased (build 31)
+## [1.5.2] - 2026-09-06 (build 31, submitted as ASC build 36)
 
 ### Fixed
 - **A window resize no longer freezes the board on iPadOS.** Resizing
