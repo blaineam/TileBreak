@@ -120,7 +120,7 @@ private struct AchievementRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
             "\(achievement.title). \(achievement.detail) "
-            + (isUnlocked ? "Unlocked." : "Locked.")
+            + (isUnlocked ? String(localized: "Unlocked.") : String(localized: "Locked."))
         )
     }
 }

@@ -216,18 +216,35 @@ private struct ShimmerTitle: View {
             .shadow(color: .black.opacity(0.55), radius: 8, x: 0, y: 4)
             .shadow(color: accent.opacity(0.35), radius: 20, x: 0, y: 0)
             .onAppear {
+                if Self.stillForScreenshots { return }
                 withAnimation(.linear(duration: 2.8)
                     .delay(0.8).repeatForever(autoreverses: false)) {
                     shimmerX = 1.0
                 }
             }
     }
+
+    /// Debug-only `-TilebreakStillTitle`: the store-screenshot rig parks the
+    /// shimmer off the wordmark. A grab taken mid-sweep leaves a white ghost
+    /// or knocks letters out of "Tilebreak", and no single capture moment is
+    /// reliably between sweeps. Never set in Release builds.
+    private static var stillForScreenshots: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-TilebreakStillTitle")
+        #else
+        false
+        #endif
+    }
 }
 
 /// "Match. Combo. Clear." with a subtle reveal of each word.
 private struct AnimatedTagline: View {
     @State private var revealed = false
-    private let words = ["Match.", "Combo.", "Clear."]
+    private let words = [
+        String(localized: "Match."),
+        String(localized: "Combo."),
+        String(localized: "Clear.")
+    ]
 
     var body: some View {
         HStack(spacing: 6) {
@@ -252,7 +269,7 @@ private struct AnimatedTagline: View {
 
 /// Primary CTA with a gentle breathing scale + glow pulse.
 private struct BreathingButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let accent: Color
     let action: () -> Void
@@ -292,7 +309,7 @@ private struct BreathingButton: View {
 }
 
 private struct SecondaryLabel: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     var body: some View {
         HStack(spacing: 10) {
@@ -314,7 +331,7 @@ private struct SecondaryLabel: View {
 }
 
 private struct CompactButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let action: () -> Void
     var body: some View {

@@ -61,15 +61,15 @@ struct TileFaceSet: Sendable, Identifiable, Hashable {
 enum TileFaceCatalog {
     static let classic = TileFaceSet(
         id: .classic,
-        displayName: "Classic",
-        subtitle: "Traditional Mahjong tiles",
+        displayName: String(localized: "Classic"),
+        subtitle: String(localized: "Traditional Mahjong tiles"),
         producer: { tile in TileFace.classic(tile) }
     )
 
     static let symbols = TileFaceSet(
         id: .symbols,
-        displayName: "Icons",
-        subtitle: "SF Symbol icons — modern look",
+        displayName: String(localized: "Icons"),
+        subtitle: String(localized: "SF Symbol icons — modern look"),
         producer: { tile in
             let (name, color) = SymbolFaces.faceFor(tile)
             return TileFace.symbol(name, color: color)
@@ -78,8 +78,8 @@ enum TileFaceCatalog {
 
     static let garden = TileFaceSet(
         id: .garden,
-        displayName: "Garden",
-        subtitle: "Flowers, animals, weather",
+        displayName: String(localized: "Garden"),
+        subtitle: String(localized: "Flowers, animals, weather"),
         producer: { tile in
             let (name, color) = GardenFaces.faceFor(tile)
             return TileFace.symbol(name, color: color)
@@ -88,8 +88,8 @@ enum TileFaceCatalog {
 
     static let animals = TileFaceSet(
         id: .animals,
-        displayName: "Animals",
-        subtitle: "42 critters in full color",
+        displayName: String(localized: "Animals"),
+        subtitle: String(localized: "42 critters in full color"),
         producer: { tile in
             TileFace.text(AnimalFaces.glyph(for: tile),
                           color: UIColor(white: 0.20, alpha: 1.0))

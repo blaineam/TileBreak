@@ -2,6 +2,44 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.5.3] - 2026-09-23
+
+### Fixed
+- **The whole game is now translated.** Only Settings, a few overlay
+  headlines and the achievement counter were localized before; in the
+  other eight languages the HUD (Time / Score / Combo / Left), the tool
+  bar (Hint / Undo / Shuffle / Pause), the pause and dead-end overlays,
+  the end-of-game summary and its personal-best comparisons, all 19
+  achievement names and goals, the tutorial, the home screen buttons and
+  tagline, and the name of every mode, layout, theme, face set and rule
+  variant still rendered in English. Those strings were plain `String`
+  values (model names, and components whose `title: String` made `Text`
+  render them verbatim), so the compiler never extracted them and the
+  String Catalog never saw them. Model names now use
+  `String(localized:)`, the shared button/stat components take
+  `LocalizedStringKey`, and 134 new catalog entries carry hand-checked
+  translations for zh-Hans, ja, de, fr, es, ko, pt-BR and it. Layout and
+  face-set names match the App Store copy in each language.
+- German and Italian store copy now use the same mode names as the game
+  (Klassik, Classica).
+
+### Changed
+- App Store screenshots re-captured for all nine listing locales on
+  iPhone and iPad (9 scenes each), so every localized listing shows the
+  game in its own language instead of falling back to the English set.
+  The device now sits a little smaller on the canvas so the frame no
+  longer crowds the edges.
+- Screenshot rig (`Tools/capture_screenshots.sh`): dedicated
+  "Tilebreak Shots" simulators instead of shared ones; the iPad switches
+  its own system language per locale, because iPadOS prints the date
+  beside the clock in the *system* language ("9:41 AM Wed Sep 23" was
+  showing on the German listing); a Debug-only `-TilebreakStillTitle`
+  flag parks the home wordmark's shimmer, which otherwise ghosted or
+  knocked letters out of "Tilebreak" in some frames; a board warm-up
+  after each language reboot plus a blank-frame check catch the
+  half-drawn first scene; and `TB_ONLY_SCENES` / `TB_ONLY_DEVICES`
+  retake single frames without a full run.
+
 ## [1.5.2] - 2026-09-06 (build 31, submitted as ASC build 36)
 
 ### Fixed

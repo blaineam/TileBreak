@@ -144,7 +144,7 @@ private enum MusicCharacters {
 
 enum ThemeCatalog {
     static let ivory = Theme(
-        id: .ivory, displayName: "Ivory",
+        id: .ivory, displayName: String(localized: "Ivory"),
         tileFace: UIColor(red: 0.98, green: 0.96, blue: 0.91, alpha: 1.0),
         tileBevel: UIColor(red: 0.79, green: 0.75, blue: 0.66, alpha: 1.0),
         tileStroke: UIColor(white: 0.45, alpha: 0.7),
@@ -159,7 +159,7 @@ enum ThemeCatalog {
     )
 
     static let jade = Theme(
-        id: .jade, displayName: "Jade",
+        id: .jade, displayName: String(localized: "Jade"),
         tileFace: UIColor(red: 0.85, green: 0.92, blue: 0.82, alpha: 1.0),
         tileBevel: UIColor(red: 0.50, green: 0.66, blue: 0.50, alpha: 1.0),
         tileStroke: UIColor(red: 0.20, green: 0.30, blue: 0.22, alpha: 0.85),
@@ -174,7 +174,7 @@ enum ThemeCatalog {
     )
 
     static let midnight = Theme(
-        id: .midnight, displayName: "Midnight",
+        id: .midnight, displayName: String(localized: "Midnight"),
         tileFace: UIColor(red: 0.12, green: 0.14, blue: 0.20, alpha: 1.0),
         tileBevel: UIColor(red: 0.06, green: 0.07, blue: 0.10, alpha: 1.0),
         tileStroke: UIColor(red: 0.45, green: 0.55, blue: 0.85, alpha: 0.9),
@@ -189,7 +189,7 @@ enum ThemeCatalog {
     )
 
     static let cherry = Theme(
-        id: .cherry, displayName: "Cherry",
+        id: .cherry, displayName: String(localized: "Cherry"),
         tileFace: UIColor(red: 0.99, green: 0.93, blue: 0.94, alpha: 1.0),
         tileBevel: UIColor(red: 0.85, green: 0.66, blue: 0.70, alpha: 1.0),
         tileStroke: UIColor(red: 0.55, green: 0.30, blue: 0.38, alpha: 0.85),
@@ -204,7 +204,7 @@ enum ThemeCatalog {
     )
 
     static let lantern = Theme(
-        id: .lantern, displayName: "Lantern",
+        id: .lantern, displayName: String(localized: "Lantern"),
         tileFace: UIColor(red: 0.97, green: 0.91, blue: 0.80, alpha: 1.0),
         tileBevel: UIColor(red: 0.70, green: 0.50, blue: 0.30, alpha: 1.0),
         tileStroke: UIColor(red: 0.45, green: 0.20, blue: 0.10, alpha: 0.90),
@@ -219,7 +219,7 @@ enum ThemeCatalog {
     )
 
     static let cyber = Theme(
-        id: .cyber, displayName: "Cyber",
+        id: .cyber, displayName: String(localized: "Cyber"),
         tileFace: UIColor(red: 0.10, green: 0.08, blue: 0.18, alpha: 1.0),
         tileBevel: UIColor(red: 0.05, green: 0.04, blue: 0.10, alpha: 1.0),
         tileStroke: UIColor(red: 1.00, green: 0.20, blue: 0.85, alpha: 1.0),

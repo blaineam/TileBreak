@@ -31,13 +31,14 @@ struct HUDView: View {
 }
 
 private struct Stat: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     let accent: Color
 
     var body: some View {
         VStack(spacing: 2) {
-            Text(label.uppercased())
+            Text(label)
+                .textCase(.uppercase)
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.5))
                 .tracking(0.8)

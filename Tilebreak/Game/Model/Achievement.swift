@@ -78,24 +78,24 @@ enum AchievementCatalog {
 
         Achievement(
             id: .firstClear,
-            title: "First Light",
-            detail: "Clear your first board.",
+            title: String(localized: "First Light"),
+            detail: String(localized: "Clear your first board."),
             systemImage: "sparkles",
             mode: nil,
             isSatisfied: { $0.result.won && $0.totalClears >= 1 }
         ),
         Achievement(
             id: .tenClears,
-            title: "Regular",
-            detail: "Clear 10 boards.",
+            title: String(localized: "Regular"),
+            detail: String(localized: "Clear 10 boards."),
             systemImage: "square.stack.3d.up.fill",
             mode: nil,
             isSatisfied: { $0.totalClears >= 10 }
         ),
         Achievement(
             id: .fiftyClears,
-            title: "Devoted",
-            detail: "Clear 50 boards.",
+            title: String(localized: "Devoted"),
+            detail: String(localized: "Clear 50 boards."),
             systemImage: "crown.fill",
             mode: nil,
             isSatisfied: { $0.totalClears >= 50 }
@@ -108,8 +108,8 @@ enum AchievementCatalog {
 
         Achievement(
             id: .arcadeSprint,
-            title: "Sprint",
-            detail: "Clear any Arcade board in under 3 minutes.",
+            title: String(localized: "Sprint"),
+            detail: String(localized: "Clear any Arcade board in under 3 minutes."),
             systemImage: "hare.fill",
             mode: .arcade,
             isSatisfied: {
@@ -118,8 +118,8 @@ enum AchievementCatalog {
         ),
         Achievement(
             id: .arcadeBlitz,
-            title: "Blitz",
-            detail: "Clear any Arcade board in under 90 seconds.",
+            title: String(localized: "Blitz"),
+            detail: String(localized: "Clear any Arcade board in under 90 seconds."),
             systemImage: "bolt.fill",
             mode: .arcade,
             isSatisfied: {
@@ -128,8 +128,8 @@ enum AchievementCatalog {
         ),
         Achievement(
             id: .classicSpeedrun,
-            title: "Clockwork",
-            detail: "Clear a Classic board in under 8 minutes.",
+            title: String(localized: "Clockwork"),
+            detail: String(localized: "Clear a Classic board in under 8 minutes."),
             systemImage: "stopwatch.fill",
             mode: .classic,
             isSatisfied: {
@@ -141,16 +141,16 @@ enum AchievementCatalog {
 
         Achievement(
             id: .flawless,
-            title: "Flawless",
-            detail: "Clear a board without a hint, undo or shuffle.",
+            title: String(localized: "Flawless"),
+            detail: String(localized: "Clear a board without a hint, undo or shuffle."),
             systemImage: "diamond.fill",
             mode: nil,
             isSatisfied: { $0.result.won && $0.result.usedNoTools }
         ),
         Achievement(
             id: .noUndoClassic,
-            title: "No Second Guesses",
-            detail: "Clear a Classic board without a single undo.",
+            title: String(localized: "No Second Guesses"),
+            detail: String(localized: "Clear a Classic board without a single undo."),
             systemImage: "arrow.uturn.backward.circle",
             mode: .classic,
             isSatisfied: {
@@ -159,8 +159,8 @@ enum AchievementCatalog {
         ),
         Achievement(
             id: .toolFreeStreak,
-            title: "Purist",
-            detail: "Clear 3 boards in a row without using any tools.",
+            title: String(localized: "Purist"),
+            detail: String(localized: "Clear 3 boards in a row without using any tools."),
             systemImage: "leaf.fill",
             mode: nil,
             isSatisfied: { $0.toolFreeStreak >= 3 }
@@ -170,16 +170,16 @@ enum AchievementCatalog {
 
         Achievement(
             id: .combo8,
-            title: "On a Roll",
-            detail: "Reach an 8x combo.",
+            title: String(localized: "On a Roll"),
+            detail: String(localized: "Reach an 8x combo."),
             systemImage: "flame.fill",
             mode: nil,
             isSatisfied: { $0.result.bestCombo >= 8 }
         ),
         Achievement(
             id: .combo12,
-            title: "Unbroken",
-            detail: "Reach a 12x combo.",
+            title: String(localized: "Unbroken"),
+            detail: String(localized: "Reach a 12x combo."),
             systemImage: "flame.circle.fill",
             mode: nil,
             isSatisfied: { $0.result.bestCombo >= 12 }
@@ -189,8 +189,8 @@ enum AchievementCatalog {
 
         Achievement(
             id: .everyArcadeLayout,
-            title: "Arcade Tour",
-            detail: "Clear every Arcade layout at least once.",
+            title: String(localized: "Arcade Tour"),
+            detail: String(localized: "Clear every Arcade layout at least once."),
             systemImage: "map.fill",
             mode: .arcade,
             isSatisfied: { ctx in
@@ -199,8 +199,8 @@ enum AchievementCatalog {
         ),
         Achievement(
             id: .everyClassicLayout,
-            title: "Grand Tour",
-            detail: "Clear every Classic layout at least once.",
+            title: String(localized: "Grand Tour"),
+            detail: String(localized: "Clear every Classic layout at least once."),
             systemImage: "globe.asia.australia.fill",
             mode: .classic,
             isSatisfied: { ctx in
@@ -209,8 +209,8 @@ enum AchievementCatalog {
         ),
         Achievement(
             id: .bothModes,
-            title: "Well Rounded",
-            detail: "Clear a board in both Classic and Arcade.",
+            title: String(localized: "Well Rounded"),
+            detail: String(localized: "Clear a board in both Classic and Arcade."),
             systemImage: "arrow.triangle.2.circlepath",
             mode: nil,
             isSatisfied: { $0.clears(in: .classic) >= 1 && $0.clears(in: .arcade) >= 1 }
@@ -220,16 +220,16 @@ enum AchievementCatalog {
 
         Achievement(
             id: .score25k,
-            title: "High Roller",
-            detail: "Score 25,000 in a single Classic game.",
+            title: String(localized: "High Roller"),
+            detail: String(localized: "Score 25,000 in a single Classic game."),
             systemImage: "chart.line.uptrend.xyaxis",
             mode: .classic,
             isSatisfied: { $0.result.mode == .classic && $0.result.score >= 25_000 }
         ),
         Achievement(
             id: .arcadeScore15k,
-            title: "Arcade Ace",
-            detail: "Score 15,000 in a single Arcade game.",
+            title: String(localized: "Arcade Ace"),
+            detail: String(localized: "Score 15,000 in a single Arcade game."),
             systemImage: "star.circle.fill",
             mode: .arcade,
             isSatisfied: { $0.result.mode == .arcade && $0.result.score >= 15_000 }
@@ -239,24 +239,24 @@ enum AchievementCatalog {
 
         Achievement(
             id: .threeDayStreak,
-            title: "Habit",
-            detail: "Play on 3 days in a row.",
+            title: String(localized: "Habit"),
+            detail: String(localized: "Play on 3 days in a row."),
             systemImage: "calendar",
             mode: nil,
             isSatisfied: { $0.dayStreak >= 3 }
         ),
         Achievement(
             id: .sevenDayStreak,
-            title: "Ritual",
-            detail: "Play on 7 days in a row.",
+            title: String(localized: "Ritual"),
+            detail: String(localized: "Play on 7 days in a row."),
             systemImage: "calendar.badge.checkmark",
             mode: nil,
             isSatisfied: { $0.dayStreak >= 7 }
         ),
         Achievement(
             id: .comebackClear,
-            title: "Rescued",
-            detail: "Clear a board after shuffling out of a dead end.",
+            title: String(localized: "Rescued"),
+            detail: String(localized: "Clear a board after shuffling out of a dead end."),
             systemImage: "shuffle",
             mode: nil,
             isSatisfied: { $0.result.won && $0.result.shufflesUsed >= 1 }

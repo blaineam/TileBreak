@@ -40,7 +40,7 @@ struct PauseOverlay: View {
 }
 
 struct BigButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let prominent: Bool
     let action: () -> Void

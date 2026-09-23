@@ -59,12 +59,13 @@ struct EndOverlay: View {
                                 game.bestCombo > $0.bestCombo
                             } ?? false)
                     StatRow(label: "Matches",
-                            value: "\(game.matches) of \(game.matches + game.remainingTiles / 2)",
+                            value: String(localized: "\(game.matches) of \(game.matches + game.remainingTiles / 2)"),
                             best: nil, bestSetOn: nil, beatBest: false)
                     if game.undosUsed + game.hintsUsed + game.shufflesUsed > 0 {
                         StatRow(
                             label: "Tools used",
-                            value: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S",
+                            value: String(localized: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S",
+                                          comment: "Tools used: hints (H), undos (U), shuffles (S)"),
                             best: nil, bestSetOn: nil, beatBest: false
                         )
                     }
@@ -171,7 +172,7 @@ private struct HighScoreBadge: View {
 }
 
 private struct StatRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     /// Personal best for this stat, formatted. Nil hides the comparison
     /// (no previous record for this stat yet).
@@ -186,15 +187,18 @@ private struct StatRow: View {
     /// "best 12,340 · Jun 3, 2026" / "new best · was 12,340 (Jun 3, 2026)"
     private var comparisonText: String? {
         guard let best else { return nil }
-        let when = bestSetOn.map { " (\($0))" } ?? ""
-        if beatBest { return "new best · was \(best)\(when)" }
-        let suffix = bestSetOn.map { " · \($0)" } ?? ""
-        return "best \(best)\(suffix)"
+        if beatBest {
+            if let bestSetOn { return String(localized: "new best · was \(best) (\(bestSetOn))") }
+            return String(localized: "new best · was \(best)")
+        }
+        if let bestSetOn { return String(localized: "best \(best) · \(bestSetOn)") }
+        return String(localized: "best \(best)")
     }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(label.uppercased())
+            Text(label)
+                .textCase(.uppercase)
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .tracking(0.8)
                 .foregroundStyle(.white.opacity(0.55))

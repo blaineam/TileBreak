@@ -14,15 +14,15 @@ enum MatchRules: String, Sendable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .american: return "American"
-        case .strict: return "Strict"
+        case .american: return String(localized: "American")
+        case .strict: return String(localized: "Strict")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .american: return "Flowers ↔ flowers, seasons ↔ seasons"
-        case .strict: return "Identical tiles only"
+        case .american: return String(localized: "Flowers ↔ flowers, seasons ↔ seasons")
+        case .strict: return String(localized: "Identical tiles only")
         }
     }
 

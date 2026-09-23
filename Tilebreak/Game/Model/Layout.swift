@@ -177,7 +177,7 @@ enum LayoutCatalog {
                 }
             }
         }
-        return Layout(id: .garden, displayName: "Garden", positions: positions)
+        return Layout(id: .garden, displayName: String(localized: "Garden"), positions: positions)
     }()
 
     /// 144-tile narrow brick pyramid. Each upper tile bridges the seam
@@ -209,7 +209,7 @@ enum LayoutCatalog {
                 }
             }
         }
-        return Layout(id: .pyramid, displayName: "Pyramid", positions: positions)
+        return Layout(id: .pyramid, displayName: String(localized: "Pyramid"), positions: positions)
     }()
 
     /// Canonical 144-tile turtle, portrait-oriented.
@@ -249,7 +249,7 @@ enum LayoutCatalog {
         }
         // Layer 4 — capstone bridging Z=3's seam.
         positions.append(Position(x: 6, y: 13, z: 4))
-        return Layout(id: .turtle, displayName: "Turtle", positions: positions)
+        return Layout(id: .turtle, displayName: String(localized: "Turtle"), positions: positions)
     }()
 
     // MARK: - New layouts
@@ -320,7 +320,7 @@ enum LayoutCatalog {
             }
         }
 
-        return Layout(id: .cross, displayName: "Cross", positions: positions)
+        return Layout(id: .cross, displayName: String(localized: "Cross"), positions: positions)
     }()
 
     /// 144-tile concentric-diamond tower.
@@ -349,7 +349,7 @@ enum LayoutCatalog {
         positions += diamondPositions(radius: 4, z: 1, centerX: cx, centerY: cy)
         positions += diamondPositions(radius: 2, z: 2, centerX: cx, centerY: cy)
         positions += diamondPositions(radius: 1, z: 3, centerX: cx, centerY: cy)
-        return Layout(id: .diamond, displayName: "Diamond", positions: positions)
+        return Layout(id: .diamond, displayName: String(localized: "Diamond"), positions: positions)
     }()
 
     /// 144-tile brick-stacked layout. Each upper tile rests on exactly
@@ -380,7 +380,7 @@ enum LayoutCatalog {
                 }
             }
         }
-        return Layout(id: .bricks, displayName: "Bricks", positions: positions)
+        return Layout(id: .bricks, displayName: String(localized: "Bricks"), positions: positions)
     }()
 
     /// 144-tile narrow tower with brick-stacked caps. Each upper layer
@@ -405,7 +405,7 @@ enum LayoutCatalog {
                 positions.append(Position(x: 6 + col * 2, y: 6 + row * 2, z: 2))
             }
         }
-        return Layout(id: .tower, displayName: "Tower", positions: positions)
+        return Layout(id: .tower, displayName: String(localized: "Tower"), positions: positions)
     }()
 
     // MARK: - Arcade layouts
@@ -422,7 +422,7 @@ enum LayoutCatalog {
     /// - Z 1: 5 × 4 = 20 (bricked onto the seams below)
     /// - Z 2: 4 × 4 = 16
     static let blossom = Layout(
-        id: .blossom, displayName: "Blossom", mode: .arcade,
+        id: .blossom, displayName: String(localized: "Blossom"), mode: .arcade,
         positions: stack([
             Layer(6, 6),
             Layer(5, 4, x: 1, y: 2),
@@ -435,7 +435,7 @@ enum LayoutCatalog {
     /// - Z 1: 4 × 4 = 16
     /// - Z 2: 2 × 4 =  8
     static let lantern = Layout(
-        id: .lantern, displayName: "Lantern", mode: .arcade,
+        id: .lantern, displayName: String(localized: "Lantern"), mode: .arcade,
         positions: stack([
             Layer(6, 6),
             Layer(4, 4, x: 2, y: 2),
@@ -449,7 +449,7 @@ enum LayoutCatalog {
     /// - Z 2: 4 × 2 =  8
     /// - Z 3: 3 × 2 =  6 (bricked)
     static let bridge = Layout(
-        id: .bridge, displayName: "Bridge", mode: .arcade,
+        id: .bridge, displayName: String(localized: "Bridge"), mode: .arcade,
         positions: stack([
             Layer(6, 4),
             Layer(5, 2, x: 1, y: 2),
@@ -484,7 +484,7 @@ enum LayoutCatalog {
         positions += stack([Layer(2, 2, x: 4, y: 4)]).map {
             Position(x: $0.x, y: $0.y, z: 2)
         }
-        return Layout(id: .kite, displayName: "Kite", mode: .arcade, positions: positions)
+        return Layout(id: .kite, displayName: String(localized: "Kite"), mode: .arcade, positions: positions)
     }()
 
     // MARK: - Arcade layouts, expansion
@@ -500,7 +500,7 @@ enum LayoutCatalog {
 
     /// 24 tiles — the shortest board in the game, four columns wide.
     static let pebble = Layout(
-        id: .pebble, displayName: "Pebble", mode: .arcade,
+        id: .pebble, displayName: String(localized: "Pebble"), mode: .arcade,
         positions: stack([
             Layer(4, 4),
             Layer(3, 2, x: 1, y: 2),
@@ -510,7 +510,7 @@ enum LayoutCatalog {
 
     /// 28 tiles — wide and flat, with a single off-centre cap.
     static let domino = Layout(
-        id: .domino, displayName: "Domino", mode: .arcade,
+        id: .domino, displayName: String(localized: "Domino"), mode: .arcade,
         positions: stack([
             Layer(6, 4),
             Layer(2, 2, x: 4, y: 2)
@@ -519,7 +519,7 @@ enum LayoutCatalog {
 
     /// 30 tiles — a gate: solid lintel over two uprights.
     static let torii = Layout(
-        id: .torii, displayName: "Torii", mode: .arcade,
+        id: .torii, displayName: String(localized: "Torii"), mode: .arcade,
         positions: mask(["######",
                          "######",
                          "##..##",
@@ -536,7 +536,7 @@ enum LayoutCatalog {
     /// T rather than a chevron: the eye joined the wide middle band, not
     /// the gap. A solid taper reads as the arrowhead it's named for.
     static let chevron = Layout(
-        id: .chevron, displayName: "Chevron", mode: .arcade,
+        id: .chevron, displayName: String(localized: "Chevron"), mode: .arcade,
         positions: mask(["######",
                          "######",
                          ".####.",
@@ -555,7 +555,7 @@ enum LayoutCatalog {
     /// hovering with nothing beneath — caught by
     /// `ArcadeLayoutTests.test_noTileFloatsAboveAGap`.
     static let ladder = Layout(
-        id: .ladder, displayName: "Ladder", mode: .arcade,
+        id: .ladder, displayName: String(localized: "Ladder"), mode: .arcade,
         positions: mask(["####",
                          "#..#",
                          "####",
@@ -571,7 +571,7 @@ enum LayoutCatalog {
 
     /// 40 tiles — an archway with an open doorway beneath it.
     static let arch = Layout(
-        id: .arch, displayName: "Arch", mode: .arcade,
+        id: .arch, displayName: String(localized: "Arch"), mode: .arcade,
         positions: mask([".####.",
                          "######",
                          "##..##",
@@ -589,7 +589,7 @@ enum LayoutCatalog {
     /// has something to rest on. A one-tile-thick ring can't be stacked
     /// at all: everything above the opening would be floating.
     static let ring = Layout(
-        id: .ring, displayName: "Ring", mode: .arcade,
+        id: .ring, displayName: String(localized: "Ring"), mode: .arcade,
         positions: mask(["######",
                          "######",
                          "##..##",
@@ -602,7 +602,7 @@ enum LayoutCatalog {
 
     /// 46 tiles — a plus sign with a stacked centre.
     static let plus = Layout(
-        id: .plus, displayName: "Plus", mode: .arcade,
+        id: .plus, displayName: String(localized: "Plus"), mode: .arcade,
         positions: mask(["..##..",
                          "..##..",
                          "######",
@@ -622,7 +622,7 @@ enum LayoutCatalog {
     /// obvious idea — capping the narrow waist — puts a tile over a
     /// two-wide pinch with nothing under it.
     static let hourglass = Layout(
-        id: .hourglass, displayName: "Hourglass", mode: .arcade,
+        id: .hourglass, displayName: String(localized: "Hourglass"), mode: .arcade,
         positions: mask(["######",
                          "######",
                          ".####.",
@@ -638,7 +638,7 @@ enum LayoutCatalog {
 
     /// 56 tiles — a staircase climbing left to right.
     static let steps = Layout(
-        id: .steps, displayName: "Steps", mode: .arcade,
+        id: .steps, displayName: String(localized: "Steps"), mode: .arcade,
         positions: mask(["######",
                          "######",
                          "######",
@@ -654,7 +654,7 @@ enum LayoutCatalog {
 
     /// 64 tiles — a broad base under a two-tier crown.
     static let crown = Layout(
-        id: .crown, displayName: "Crown", mode: .arcade,
+        id: .crown, displayName: String(localized: "Crown"), mode: .arcade,
         positions: stack([
             Layer(6, 6),
             Layer(5, 4, x: 1, y: 2),
@@ -667,7 +667,7 @@ enum LayoutCatalog {
     /// size: this is the board for a player who wants a long game
     /// without the 144-tile squint.
     static let mosaic = Layout(
-        id: .mosaic, displayName: "Mosaic", mode: .arcade,
+        id: .mosaic, displayName: String(localized: "Mosaic"), mode: .arcade,
         positions: stack([
             Layer(6, 8),
             Layer(5, 4, x: 1, y: 4),
@@ -764,7 +764,7 @@ enum LayoutCatalog {
     /// "Random" instead of whichever concrete layout was picked).
     static func displayName(for id: Layout.ID) -> String {
         switch id {
-        case .random, .arcadeRandom: return "Random"
+        case .random, .arcadeRandom: return String(localized: "Random")
         default: return layout(for: id).displayName
         }
     }
@@ -777,9 +777,11 @@ enum LayoutCatalog {
             let counts = mode(for: id).layouts.map(\.tileCount)
             let low = counts.min() ?? 0
             let high = counts.max() ?? 0
-            return low == high ? "\(low) tiles" : "\(low)–\(high) tiles"
+            return low == high
+                ? String(localized: "\(low) tiles")
+                : String(localized: "\(low)–\(high) tiles")
         default:
-            return "\(layout(for: id).tileCount) tiles"
+            return String(localized: "\(layout(for: id).tileCount) tiles")
         }
     }
 }

@@ -168,8 +168,8 @@ private struct ProgressDots: View {
 
 private struct TutorialStep {
     let icon: String
-    let title: String
-    let body: String
+    let title: LocalizedStringKey
+    let body: LocalizedStringKey
     let illustration: TutorialIllustration.Kind
 }
 
@@ -296,7 +296,7 @@ private struct MiniTile: View {
     let theme: Theme
     var glow: Bool = false
     var dimmed: Bool = false
-    var label: String? = nil
+    var label: LocalizedStringKey? = nil
 
     // Size class, not device idiom — small iPadOS windows are .compact and
     // need the iPhone-tuned tile sizes or a row of tiles overflows the
@@ -359,7 +359,7 @@ private struct MiniTile: View {
 
 private struct ToolBadge: View {
     let icon: String
-    let label: String
+    let label: LocalizedStringKey
     let cost: String
     var body: some View {
         VStack(spacing: 4) {

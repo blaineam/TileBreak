@@ -19,15 +19,15 @@ enum GameMode: String, Codable, CaseIterable, Sendable, Hashable {
 
     var displayName: String {
         switch self {
-        case .classic: return "Classic"
-        case .arcade:  return "Arcade"
+        case .classic: return String(localized: "Classic")
+        case .arcade:  return String(localized: "Arcade")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .classic: return "The full 144-tile board"
-        case .arcade:  return "Fewer, bigger tiles"
+        case .classic: return String(localized: "The full 144-tile board")
+        case .arcade:  return String(localized: "Fewer, bigger tiles")
         }
     }
 

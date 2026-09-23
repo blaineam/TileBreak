@@ -44,7 +44,7 @@ struct HUDControls: View {
 }
 
 private struct ControlButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let badge: String?
     let disabled: Bool
