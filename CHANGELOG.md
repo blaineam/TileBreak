@@ -2,7 +2,7 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [1.5.3] - 2026-09-23
+## [1.5.3] - 2026-09-23 (Xcode Cloud build 38, submitted for review)
 
 ### Fixed
 - **The whole game is now translated.** Only Settings, a few overlay
