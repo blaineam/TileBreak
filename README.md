@@ -7,9 +7,9 @@ A polished modern Mahjong solitaire for iPhone and iPad. Tap two matching free t
 [**Download on the App Store →**](https://apps.apple.com/us/app/tile-break-mahjong/id6772609707)
 
 <p align="center">
-  <img src="screenshots/iphone-6.9/01-home-brand.png" width="220" alt="Home" />
-  <img src="screenshots/iphone-6.9/02-garden-ivory-classic.png" width="220" alt="Garden + Classic" />
-  <img src="screenshots/iphone-6.9/06-pyramid-cyber-animals.png" width="220" alt="Pyramid + Cyber + Animals" />
+  <img src="screenshots/iphone-6.9/09-home-modes.png" width="220" alt="Home, with Classic and Arcade modes" />
+  <img src="screenshots/iphone-6.9/02-classic-garden.png" width="220" alt="Classic mode: the Garden layout" />
+  <img src="screenshots/iphone-6.9/01-arcade-blossom.png" width="220" alt="Arcade mode: the Blossom layout" />
 </p>
 
 ## What it is
