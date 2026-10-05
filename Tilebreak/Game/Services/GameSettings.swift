@@ -8,7 +8,7 @@ import Observation
 final class GameSettings {
     static let shared = GameSettings()
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
 
     private enum Key {
         static let rules = "tilebreak.rules"
@@ -91,7 +91,10 @@ final class GameSettings {
         didSet { defaults.set(hasSeenTutorial, forKey: "tilebreak.tutorialSeen") }
     }
 
-    init() {
+    /// `defaults` is a test seam; the app always uses `.standard` via
+    /// ``shared``.
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         let raw = defaults.string(forKey: Key.rules) ?? MatchRules.american.rawValue
         self.rules = MatchRules(rawValue: raw) ?? .american
         self.hapticsEnabled = defaults.object(forKey: Key.haptics) as? Bool ?? true

@@ -7,11 +7,16 @@ enum PersistenceStore {
     private static let savedGameFile = "saved_game.json"
     private static let highScoresFile = "high_scores.json"
 
+    /// Test seam: when set, every JSON file lives here instead of the
+    /// app's Documents directory. Always nil in the shipping app.
+    nonisolated(unsafe) static var directoryOverride: URL?
+
     private static var documentsDir: URL {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        directoryOverride
+            ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
 
-    private static func url(for name: String) -> URL {
+    static func url(for name: String) -> URL {
         documentsDir.appendingPathComponent(name)
     }
 

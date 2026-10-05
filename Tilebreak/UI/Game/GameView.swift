@@ -365,7 +365,7 @@ struct GameView: View {
     }
 
     private func snapshotToDisk() {
-        guard !game.didWin, !game.didDeadlock, game.matches > 0 else { return }
+        guard game.shouldPersistSnapshot else { return }
         PersistenceStore.saveGame(game.snapshot())
     }
 
@@ -393,39 +393,25 @@ struct GameView: View {
     }
 
     private func recordHighScore() {
-        let entry = HighScoreEntry(
-            layoutId: game.layoutId,
-            score: game.score,
-            elapsedSeconds: game.elapsed,
-            bestCombo: max(1, game.bestCombo),
-            matches: game.matches
-        )
+        let result = game.result()
         var list = PersistenceStore.loadHighScores()
-        // Capture the standing bests *before* inserting this game, so the
-        // end screen reports the record this game was measured against
-        // rather than comparing the new score with itself.
-        previousBests = EndOverlay.PreviousBests(
-            score: list.bestEntry(for: game.layoutId),
-            time: list.bestTimeEntry(for: game.layoutId),
-            combo: list.bestComboEntry(for: game.layoutId)
+        // The bookkeeping itself (bests captured *before* the insert,
+        // rank, Arcade layouts-cleared count including this game) lives
+        // in GameEndRecorder so it can be unit-tested.
+        let record = GameEndRecorder.recordHighScore(
+            result,
+            into: &list,
+            achievements: PersistenceStore.loadAchievements()
         )
-        newHighScoreRank = list.insert(entry)
+        previousBests = record.previousBests
+        newHighScoreRank = record.rank
         PersistenceStore.saveHighScores(list)
         // Mirror to Game Center if the player is signed in. Routing to
         // the right boards — and size-adjusting Arcade's values so every
         // Arcade layout shares one fair board — is GameCenterID's job.
-        //
-        // Arcade's layouts-cleared board needs the count *including* this
-        // game. `recordAchievements()` folds the result into the
-        // persisted record, but it runs after this, so the count is
-        // derived here rather than depending on which of the two goes
-        // first.
-        let result = game.result()
-        var cleared = PersistenceStore.loadAchievements().layoutsCleared
-        if result.won { cleared.insert(result.layoutId) }
         GameCenterService.shared.submit(
             result: result,
-            arcadeLayoutsCleared: cleared.count { LayoutCatalog.mode(for: $0) == .arcade }
+            arcadeLayoutsCleared: record.arcadeLayoutsCleared
         )
     }
 

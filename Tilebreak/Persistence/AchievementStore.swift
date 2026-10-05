@@ -92,9 +92,7 @@ extension PersistenceStore {
     private static var achievementsFile: String { "achievements.json" }
 
     static func loadAchievements() -> AchievementProgress {
-        let url = FileManager.default
-            .urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent(achievementsFile)
+        let url = url(for: achievementsFile)
         guard let data = try? Data(contentsOf: url),
               let progress = try? JSONDecoder().decode(AchievementProgress.self, from: data)
         else { return AchievementProgress() }
@@ -102,9 +100,7 @@ extension PersistenceStore {
     }
 
     static func saveAchievements(_ progress: AchievementProgress) {
-        let url = FileManager.default
-            .urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent(achievementsFile)
+        let url = url(for: achievementsFile)
         if let data = try? JSONEncoder().encode(progress) {
             try? data.write(to: url, options: [.atomic])
         }

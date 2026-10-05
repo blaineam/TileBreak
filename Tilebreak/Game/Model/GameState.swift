@@ -308,6 +308,14 @@ final class GameState {
         return true
     }
 
+    /// True when this game is worth writing to disk for a later Resume:
+    /// it is still live (not cleared, not dead-ended) and the player has
+    /// made at least one match. An untouched deal isn't worth resuming,
+    /// and a finished game must never come back as a Resume prompt.
+    var shouldPersistSnapshot: Bool {
+        !didWin && !didDeadlock && matches > 0
+    }
+
     /// Builds a snapshot suitable for persistence.
     func snapshot() -> SavedGame {
         SavedGame(

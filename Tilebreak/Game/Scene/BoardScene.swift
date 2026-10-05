@@ -198,7 +198,8 @@ final class BoardScene: SKScene {
         origin = metrics.origin
     }
 
-    private func point(for position: Position) -> CGPoint {
+    /// Internal (not private) so tests can check node placement.
+    func point(for position: Position) -> CGPoint {
         let tw = tileSize.width
         let th = tileSize.height
         let x = origin.x + (CGFloat(position.x) / 2.0) * tw + tw / 2
@@ -354,7 +355,8 @@ final class BoardScene: SKScene {
         }
     }
 
-    private func topTile(at p: CGPoint) -> TileNode? {
+    /// Internal (not private) so tests can hit-test without synthesizing UITouch.
+    func topTile(at p: CGPoint) -> TileNode? {
         var best: TileNode?
         var bestZ: CGFloat = -.greatestFiniteMagnitude
         for node in tileNodes.values {
