@@ -37,9 +37,11 @@ set -euo pipefail
 
 # ── The ratchet. Only raise, never lower. ──
 # Measured 77.1% app-logic on 2026-06-11 (after GameStateTests lifted
-# GameState 0% → 73% and ScoreEngine 0% → 100%). MIN sits ~2% under the
-# measurement to absorb test-host-launch noise in Persistence files.
-MIN_COVERAGE="${MIN_COVERAGE:-75}"
+# GameState 0% → 73% and ScoreEngine 0% → 100%), then 91.65% on
+# 2026-10-05 after the persistence/game-flow/end-recorder suites. MIN sits
+# ~2% under the measurement to absorb test-host-launch noise in
+# Persistence files.
+MIN_COVERAGE="${MIN_COVERAGE:-89}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SCHEME="Tilebreak"
