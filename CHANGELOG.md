@@ -14,6 +14,9 @@ All notable changes to Tilebreak are documented here.
 ### Testing
 - 76 new unit tests (197 total) and Soren suites `ios`, `ipad` and
   `coverage`; app-logic coverage 77% -> 91.6%.
+- The generated-board proof test replays each proof through the real
+  game, and re-deals (up to three times) a board the bounded proof
+  search can't settle, which made it fail about once per hundred runs.
 
 ## [1.5.3] - 2026-09-23 (Xcode Cloud build 38, submitted for review)
 

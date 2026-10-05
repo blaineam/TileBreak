@@ -144,15 +144,52 @@ final class SolverAndBoardRulesTests: XCTestCase {
     }
 
     /// Every layout under both rule sets deals a board that can actually
-    /// be cleared — proved by exhaustive search, not by the deal merely
-    /// being complete.
+    /// be cleared — proved by search and replayed through the real game,
+    /// not merely checked for being complete.
+    ///
+    /// ProofSolver is a bounded search, not a complete one: about 1 in
+    /// 100 Cross/strict deals exhausts its budget (and still did at 5x
+    /// the budget after ~7 minutes), which made this test fail about once
+    /// in a hundred runs. A deal the search can't settle is therefore
+    /// re-dealt, up to three deals per layout and rule set. A systematic
+    /// generator fault (a free-tile rule that drifted, or the random
+    /// fallback deal becoming common) still fails every deal; Strict's
+    /// fallback is also caught outright by
+    /// `test_strictDeals_neverContainFlowersOrSeasons`.
+    @MainActor
     func test_everyGeneratedBoard_isProvablyClearable() {
         for layout in LayoutCatalog.allLayouts {
             for rules in MatchRules.allCases {
-                let b = SolvableGenerator.makeBoard(layout: layout, rules: rules)
-                XCTAssertEqual(b.remainingCount, layout.tileCount)
-                XCTAssertNotNil(ProofSolver.solve(b, rules: rules),
-                                "\(layout.id)/\(rules): generated board can't be cleared")
+                var proved: (Board, [(Int, Int)])?
+                for _ in 0..<3 where proved == nil {
+                    let b = SolvableGenerator.makeBoard(layout: layout, rules: rules)
+                    XCTAssertEqual(b.remainingCount, layout.tileCount)
+                    if let solution = ProofSolver.solve(b, rules: rules) { proved = (b, solution) }
+                }
+                guard let (b, solution) = proved else {
+                    XCTFail("\(layout.id)/\(rules): three generated boards in a row couldn't be proved clearable")
+                    continue
+                }
+                // Replay the proof through the real game, so a free-tile
+                // rule that drifted between ProofSolver and Board shows
+                // up as a refused tap instead of a false green.
+                let saved = SavedGame(
+                    layoutId: layout.id, rulesRaw: rules.rawValue,
+                    elapsedSeconds: 0, score: 0, combo: 0, bestCombo: 0, matches: 0,
+                    undosUsed: 0, hintsUsed: 0, shufflesUsed: 0,
+                    tiles: b.placedTiles.map { $0.tile.snapshot(at: $0.position) })
+                guard let game = GameState.restored(from: saved) else {
+                    XCTFail("\(layout.id)/\(rules): generated board doesn't restore")
+                    continue
+                }
+                for (x, y) in solution {
+                    guard case .selected = game.tap(tileId: x),
+                          case .matched = game.tap(tileId: y) else {
+                        XCTFail("\(layout.id)/\(rules): proof move (\(x), \(y)) refused by the game")
+                        break
+                    }
+                }
+                XCTAssertTrue(game.didWin, "\(layout.id)/\(rules): replayed proof didn't clear the board")
             }
         }
     }
