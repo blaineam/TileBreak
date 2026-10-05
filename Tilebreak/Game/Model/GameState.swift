@@ -326,15 +326,23 @@ final class GameState {
     }
 
     /// Reconstructs a game from a snapshot. Returns nil if the snapshot
-    /// references an unknown layout/rules or any tile fails to parse.
+    /// references an unknown layout/rules, any tile fails to parse, or a
+    /// tile sits on a position the layout doesn't have.
     static func restored(from saved: SavedGame,
                          clock: @escaping @Sendable () -> Date = Date.init) -> GameState? {
         let layout = LayoutCatalog.layout(for: saved.layoutId)
         guard let rules = MatchRules(rawValue: saved.rulesRaw) else { return nil }
+        // Positions are checked against the layout here, because `Board`
+        // treats an off-layout position as a programmer error and traps —
+        // a damaged file (or a layout reshaped by an update) must reject
+        // the save, not crash the app on Resume.
+        let slots = Set(layout.positions)
         var tiles: [Position: Tile] = [:]
         for snap in saved.tiles {
             guard let tile = Tile(from: snap) else { return nil }
-            tiles[Position(x: snap.x, y: snap.y, z: snap.z)] = tile
+            let position = Position(x: snap.x, y: snap.y, z: snap.z)
+            guard slots.contains(position) else { return nil }
+            tiles[position] = tile
         }
         let state = GameState(layout: layout, rules: rules, clock: clock)
         state.board = Board(layout: layout, tiles: tiles)
