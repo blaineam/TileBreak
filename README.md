@@ -75,6 +75,24 @@ open Tilebreak.xcodeproj
 
 iOS 26+, Xcode 26+, paid developer account for device deploy (GameKit + iCloud entitlements).
 
+## Testing
+
+`TilebreakTests` (XCTest, hosted in the app, no UI tests) covers the game
+logic end to end: full clears under both rule sets, every tool and its
+penalty, deadlock and rescue, disk persistence of saves, scores and
+achievements, settings, face sets and the Classic renderer, the
+SpriteKit board's hit-testing, and the translation catalog. Every
+generated layout is proven clearable by a search solver in
+`TilebreakTests/TestSupport.swift`.
+
+```bash
+# Unit suite (iPhone), iPad suite, and the app-logic coverage ratchet
+node ../_shared/soren/soren.mjs run Tilebreak ios ipad coverage
+
+# The ratchet on its own (fails below MIN_COVERAGE; reuses a booted iPhone simulator)
+./scripts/coverage-check.sh
+```
+
 ## Tooling
 
 - `Tools/generate_icon.swift` — procedural app icon, regenerable

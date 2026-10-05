@@ -49,13 +49,20 @@ XCRESULT="/tmp/tilebreak-coverage-$$.xcresult"
 
 echo "=== Tilebreak app-logic coverage gate (min ${MIN_COVERAGE}%) ==="
 
-SIM_NAME="$(xcrun simctl list devices available 2>/dev/null \
-    | grep -E '^\s+iPhone' | head -1 | sed -E 's/^ +//; s/ \([0-9A-F-]+\).*//')"
-if [ -z "$SIM_NAME" ]; then
+# Prefer an iPhone simulator that is already booted (several sessions share
+# this machine, and booting another one costs everyone); fall back to the
+# first available iPhone. SIM_ID overrides both. Selected by UDID because
+# simulator names are not unique (e.g. two "iPhone 17 Pro" devices).
+pick_iphone() {
+    grep -E '^\s+iPhone' | head -1 | grep -oE '\([0-9A-F-]{36}\)' | tr -d '()'  || true
+}
+SIM_ID="${SIM_ID:-$(xcrun simctl list devices booted available 2>/dev/null | pick_iphone)}"
+SIM_ID="${SIM_ID:-$(xcrun simctl list devices available 2>/dev/null | pick_iphone)}"
+if [ -z "$SIM_ID" ]; then
     echo "  no iOS simulator available → skipping coverage gate (exit 0)."
     exit 0
 fi
-echo "  simulator: $SIM_NAME"
+echo "  simulator: $SIM_ID"
 
 cd "$ROOT"
 if command -v xcodegen >/dev/null 2>&1; then
@@ -69,7 +76,7 @@ if ! xcodebuild test \
         -project "Tilebreak.xcodeproj" \
         -scheme "$SCHEME" \
         -only-testing:"$TEST_TARGET" \
-        -destination "platform=iOS Simulator,name=$SIM_NAME" \
+        -destination "platform=iOS Simulator,id=$SIM_ID" \
         -enableCodeCoverage YES \
         -parallel-testing-enabled NO \
         -derivedDataPath "$DD" \

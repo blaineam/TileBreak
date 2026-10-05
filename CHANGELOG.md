@@ -2,6 +2,19 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [Unreleased]
+
+### Fixed
+- **Resume no longer crashes on a damaged save.** A `saved_game.json`
+  whose tiles sat on positions the layout doesn't have (file damage, or
+  a layout reshaped by an update) tripped a precondition in `Board` and
+  crashed the app on Resume. The save is now rejected like any other
+  unreadable one.
+
+### Testing
+- 76 new unit tests (197 total) and Soren suites `ios`, `ipad` and
+  `coverage`; app-logic coverage 77% -> 91.6%.
+
 ## [1.5.3] - 2026-09-23 (Xcode Cloud build 38, submitted for review)
 
 ### Fixed
