@@ -77,7 +77,7 @@ iOS 26+, Xcode 26+, paid developer account for device deploy (GameKit + iCloud e
 
 ## Testing
 
-`TilebreakTests` (XCTest, hosted in the app, no UI tests) covers the game
+`TilebreakTests` (XCTest, hosted in the app) covers the game
 logic end to end: full clears under both rule sets, every tool and its
 penalty, deadlock and rescue, disk persistence of saves, scores and
 achievements, settings, face sets and the Classic renderer, the
@@ -85,9 +85,24 @@ SpriteKit board's hit-testing, and the translation catalog. Every
 generated layout is proven clearable by a search solver in
 `TilebreakTests/TestSupport.swift`.
 
+`TilebreakUITests` (XCUITest) drives every screen on iPhone and iPad:
+home, first-run tutorial, the board (select, invalid pair, match, hint,
+undo, shuffle), pause, the dead-end rescue, win and loss screens, settings,
+high scores, achievements, the screenshot rig's launch routes, and iPad
+rotation mid-game. It launches the app with `-UITestMode`, a Debug-only
+mode (`Tilebreak/App/UITestMode.swift`) that uses a temporary store seeded
+from a fixture (`-UITestFixture empty|scores|savedGame|nearlyClear|deadEnd`),
+throwaway settings (Arcade / Pebble, sound off), no Game Center and no
+review prompt. SpriteKit tiles are exposed to XCUITest by a Debug-only
+accessibility layer (`tile.<id>`, value `free`/`blocked` + `selected`/
+`hinted`); taps land on the real board. None of it exists in Release.
+
 ```bash
 # Unit suite (iPhone), iPad suite, and the app-logic coverage ratchet
 node ../_shared/soren/soren.mjs run Tilebreak ios ipad coverage
+
+# UI suites (iPhone, iPad)
+node ../_shared/soren/soren.mjs run Tilebreak ui ui-ipad
 
 # The ratchet on its own (fails below MIN_COVERAGE; reuses a booted iPhone simulator)
 ./scripts/coverage-check.sh
