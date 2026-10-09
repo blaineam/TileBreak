@@ -85,6 +85,17 @@ final class GameTests: TilebreakUITestCase {
         waitForLabel(hud("score"), "3950")
         waitForLabel(hud("combo"), "—")
         XCTAssertFalse(button("control.undo").isEnabled)
+
+        // The restored pair is really back on the board: it can be matched
+        // again, and the game can still be cleared.
+        waitForValue(tile(1), "free")
+        tapTile(1)
+        waitForValue(tile(1), "free, selected")
+        tapTile(2)
+        waitForLabel(hud("left"), "2")
+        tapTile(3)
+        tapTile(4)
+        waitForLabel(text("end.title"), "Cleared!")
     }
 
     func testHintCostsThirtyAndHighlightsAFreePair() {
