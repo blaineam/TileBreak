@@ -6,9 +6,21 @@ struct TilebreakApp: App {
     // .game gates are looser than .utility (5 launches / 2 days / 5 wins):
     // a board cleared is a "job done" moment a player reaches far sooner than
     // a file manager's first successful sync.
+    #if DEBUG
+    @StateObject private var rating = UITestMode.isActive
+        ? UITestMode.makeRatingManager()
+        : RatingManager(gates: .game)
+    #else
     @StateObject private var rating = RatingManager(gates: .game)
+    #endif
 
     init() {
+        #if DEBUG
+        // `-UITestMode` (XCUITest only): temp store + fixture, throwaway
+        // settings, no Game Center. See UITestMode.swift.
+        UITestMode.prepareIfActive()
+        if UITestMode.isActive { return }
+        #endif
         // Kick off Game Center auth as early as possible per Apple's
         // GameKit guidance. The handler runs asynchronously; if the
         // player declines or isn't signed in, the rest of the app just

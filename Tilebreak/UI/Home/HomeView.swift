@@ -87,7 +87,7 @@ struct HomeView: View {
             if hasSavedGame {
                 BreathingButton(
                     title: "Resume", systemImage: "play.fill",
-                    accent: settings.theme.accentColor
+                    accent: settings.theme.accentColor, id: "home.resume"
                 ) {
                     Haptics.shared.tileTap()
                     onNavigate(.game(resume: true))
@@ -101,30 +101,31 @@ struct HomeView: View {
                                    systemImage: "plus.circle.fill")
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("home.newGame")
             } else {
                 BreathingButton(
                     title: "Play", systemImage: "play.fill",
-                    accent: settings.theme.accentColor
+                    accent: settings.theme.accentColor, id: "home.play"
                 ) {
                     Haptics.shared.tileTap()
                     onNavigate(.game(resume: false))
                 }
             }
             HStack(spacing: 10) {
-                CompactButton(title: "Scores", systemImage: "trophy.fill") {
+                CompactButton(title: "Scores", systemImage: "trophy.fill", id: "home.scores") {
                     if GameCenterService.shared.isAuthenticated {
                         GameCenterService.shared.showDashboard()
                     } else {
                         onNavigate(.highScores)
                     }
                 }
-                CompactButton(title: "Goals", systemImage: "rosette") {
+                CompactButton(title: "Goals", systemImage: "rosette", id: "home.goals") {
                     onNavigate(.achievements)
                 }
-                CompactButton(title: "How to", systemImage: "questionmark.circle.fill") {
+                CompactButton(title: "How to", systemImage: "questionmark.circle.fill", id: "home.howTo") {
                     onNavigate(.tutorial(thenStartGame: false))
                 }
-                CompactButton(title: "Settings", systemImage: "gearshape.fill") {
+                CompactButton(title: "Settings", systemImage: "gearshape.fill", id: "home.settings") {
                     onNavigate(.settings)
                 }
             }
@@ -166,12 +167,14 @@ private struct ModeSwitcher: View {
                     .accessibilityLabel("\(candidate.displayName) mode")
                     .accessibilityHint(candidate.subtitle)
                     .accessibilityAddTraits(mode == candidate ? [.isSelected] : [])
+                    .accessibilityIdentifier("home.mode.\(candidate.rawValue)")
                 }
             }
             Text(mode.subtitle)
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundStyle(.white.opacity(0.5))
                 .transition(.opacity)
+                .accessibilityIdentifier("home.mode.subtitle")
         }
     }
 }
@@ -231,6 +234,7 @@ private struct ShimmerTitle: View {
     private static var stillForScreenshots: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-TilebreakStillTitle")
+            || UITestMode.isActive
         #else
         false
         #endif
@@ -272,6 +276,7 @@ private struct BreathingButton: View {
     let title: LocalizedStringKey
     let systemImage: String
     let accent: Color
+    let id: String
     let action: () -> Void
     @State private var pulse = false
 
@@ -300,7 +305,9 @@ private struct BreathingButton: View {
             .scaleEffect(pulse ? 1.025 : 1.0)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
         .onAppear {
+            guard !AppMotion.isParked else { return }
             withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
                 pulse = true
             }
@@ -333,6 +340,7 @@ private struct SecondaryLabel: View {
 private struct CompactButton: View {
     let title: LocalizedStringKey
     let systemImage: String
+    let id: String
     let action: () -> Void
     var body: some View {
         Button {
@@ -357,6 +365,7 @@ private struct CompactButton: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
     }
 }
 
@@ -367,6 +376,7 @@ private struct FooterPrivacy: View {
                 .font(.system(size: 11, weight: .semibold))
             Text("No ads · No tracking · Plays offline")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .accessibilityIdentifier("home.footer")
         }
         .foregroundStyle(.white.opacity(0.5))
     }

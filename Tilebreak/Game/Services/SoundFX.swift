@@ -40,6 +40,9 @@ final class SoundFX {
                 players.append(p)
             }
             try engine.start()
+            #if DEBUG
+            if AudioSessionSetup.debugMuted { engine.mainMixerNode.outputVolume = 0 }
+            #endif
             for p in players { p.play() }
             started = true
         } catch {
@@ -56,6 +59,11 @@ final class SoundFX {
         nextPlayer = (nextPlayer + 1) % players.count
         player.scheduleBuffer(buffer, at: nil, options: .interrupts, completionHandler: nil)
     }
+
+    #if DEBUG
+    /// Debug-only: whether the engine has been started by a sound.
+    var debugIsStarted: Bool { started }
+    #endif
 
     func playTap() { play(tapBuffer) }
     func playMatch(combo: Int) {

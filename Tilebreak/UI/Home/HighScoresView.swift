@@ -18,6 +18,7 @@ struct HighScoresView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .accessibilityIdentifier("scores.mode")
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .onChange(of: selectedMode) { _, newMode in
@@ -33,6 +34,7 @@ struct HighScoresView: View {
                     }
                 }
                 .pickerStyle(.menu)
+                .accessibilityIdentifier("scores.layout")
                 .padding(.horizontal, 16)
                 .padding(.top, 4)
 
@@ -45,6 +47,7 @@ struct HighScoresView: View {
                             .font(.system(size: 50, weight: .light))
                             .foregroundStyle(.white.opacity(0.35))
                         Text("No scores yet")
+                            .accessibilityIdentifier("scores.empty")
                             .font(.system(size: 17, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white.opacity(0.65))
                         Text("Clear a board on this layout to set your first high score.")
@@ -96,6 +99,7 @@ private struct ScoreRow: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(entry.score)")
+                    .accessibilityIdentifier("scores.row.\(rank)")
                     .font(.system(size: 20, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .monospacedDigit()

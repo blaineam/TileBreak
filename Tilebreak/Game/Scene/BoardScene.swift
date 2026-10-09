@@ -88,6 +88,9 @@ final class BoardScene: SKScene {
             addTile(placed)
         }
         applyStackZOrder()
+        #if DEBUG
+        onNodesRebuilt?()
+        #endif
     }
 
     /// Re-renders existing tile positions (e.g. after a shuffle).
@@ -105,6 +108,9 @@ final class BoardScene: SKScene {
         for placed in board.placedTiles { addTile(placed) }
         applyStackZOrder()
         flashShuffle()
+        #if DEBUG
+        onNodesRebuilt?()
+        #endif
     }
 
     override func didChangeSize(_ oldSize: CGSize) {
@@ -354,6 +360,32 @@ final class BoardScene: SKScene {
             SoundFX.shared.playMatch(combo: comboLevel)
         }
     }
+
+    #if DEBUG
+    // MARK: UI-test bridge (Debug only)
+
+    /// Called after every full node rebuild (populate, shuffle refresh,
+    /// resize). Lets the UI-test accessibility bridge re-read frames.
+    var onNodesRebuilt: (() -> Void)?
+
+    /// Where a tile node currently sits, in scene coordinates.
+    struct TileFrame: Equatable {
+        let id: Int
+        let center: CGPoint
+        let size: CGSize
+    }
+
+    /// Frames of every tile node on the board. SpriteKit nodes are
+    /// invisible to XCUITest, so `-UITestMode` overlays one accessibility
+    /// element per tile at these frames (see `TileAccessibilityBridge`).
+    func tileFrames() -> [Int: TileFrame] {
+        var out: [Int: TileFrame] = [:]
+        for (id, node) in tileNodes {
+            out[id] = TileFrame(id: id, center: node.position, size: node.tileSize)
+        }
+        return out
+    }
+    #endif
 
     /// Internal (not private) so tests can hit-test without synthesizing UITouch.
     func topTile(at p: CGPoint) -> TileNode? {

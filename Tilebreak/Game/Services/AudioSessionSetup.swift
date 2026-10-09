@@ -33,6 +33,14 @@ enum AudioSessionSetup {
         }
     }
 
+    #if DEBUG
+    /// Debug-only: silences the music and sound-effect mixers while still
+    /// running the whole synthesis/scheduling path. On under `-UITestMode`
+    /// (and set by unit tests), so test runs never play through the Mac's
+    /// speakers. Compiled out of Release.
+    nonisolated(unsafe) static var debugMuted = UITestMode.isActive
+    #endif
+
     /// True when another app (Music, podcasts, etc.) is currently playing.
     /// Our ``MusicEngine`` defers startup when this is true.
     static var isOtherAudioPlaying: Bool {

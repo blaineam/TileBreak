@@ -22,9 +22,11 @@ struct SettingsView: View {
                         Text("Mode")
                     }
                     .pickerStyle(.segmented)
+                    .accessibilityIdentifier("settings.mode")
                     Text(settings.mode.subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("settings.modeSubtitle")
                 }
 
                 Section("Layout") {
@@ -38,17 +40,21 @@ struct SettingsView: View {
                         Text("Board shape")
                     }
                     .pickerStyle(.menu)
+                    .accessibilityIdentifier("settings.layout")
                     Text(LayoutCatalog.tileCountDescription(for: settings.activeLayoutId))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("settings.layoutCount")
                     if settings.activeLayoutId == settings.mode.randomLayoutId {
                         Text("A new shape is chosen each game.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("settings.layoutNote")
                     } else {
                         Text("Switching starts a fresh game with the new shape.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("settings.layoutNote")
                     }
                 }
 
@@ -61,9 +67,11 @@ struct SettingsView: View {
                         Text("Variant")
                     }
                     .pickerStyle(.segmented)
+                    .accessibilityIdentifier("settings.rules")
                     Text(settings.rules.subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("settings.rulesSubtitle")
                 }
 
                 Section("Theme") {
@@ -75,6 +83,7 @@ struct SettingsView: View {
                         Text("Visual style")
                     }
                     .pickerStyle(.menu)
+                    .accessibilityIdentifier("settings.themePicker")
                     ThemeSwatchRow(selected: $settings.themeId)
                 }
 
@@ -87,16 +96,21 @@ struct SettingsView: View {
                         Text("Face set")
                     }
                     .pickerStyle(.segmented)
+                    .accessibilityIdentifier("settings.faceSet")
                     Text(TileFaceCatalog.set(for: settings.faceSetId).subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("settings.faceSetSubtitle")
                     FacePreviewRow(faceSetId: settings.faceSetId, theme: settings.theme)
                 }
 
                 Section("Feedback") {
                     Toggle("Haptics", isOn: $settings.hapticsEnabled)
+                        .accessibilityIdentifier("settings.haptics")
                     Toggle("Sound effects", isOn: $settings.sfxEnabled)
+                        .accessibilityIdentifier("settings.sfx")
                     Toggle("Music", isOn: $settings.musicEnabled)
+                        .accessibilityIdentifier("settings.music")
                     Button {
                         Haptics.shared.tileTap()
                         SoundFX.shared.playMatch(combo: 3)
@@ -104,6 +118,7 @@ struct SettingsView: View {
                         Label("Test sound", systemImage: "speaker.wave.2.fill")
                     }
                     .disabled(!settings.sfxEnabled)
+                    .accessibilityIdentifier("settings.testSound")
                 }
 
                 Section("Help") {
@@ -113,6 +128,7 @@ struct SettingsView: View {
                     } label: {
                         Label("Show tutorial", systemImage: "questionmark.circle.fill")
                     }
+                    .accessibilityIdentifier("settings.showTutorial")
                 }
 
                 Section("Privacy") {
@@ -252,6 +268,9 @@ private struct ThemeSwatchRow: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(theme.displayName)
+                .accessibilityAddTraits(selected == id ? [.isSelected] : [])
+                .accessibilityIdentifier("settings.theme.\(id.rawValue)")
             }
         }
         .frame(maxWidth: .infinity)

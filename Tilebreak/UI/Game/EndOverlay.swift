@@ -29,6 +29,7 @@ struct EndOverlay: View {
                 Text(isWin ? "Cleared!" : "No moves left")
                     .font(.system(size: 32, weight: .heavy, design: .rounded))
                     .foregroundStyle(isWin ? .yellow : .orange)
+                    .accessibilityIdentifier("end.title")
                 Text(isWin ? "Nicely done." : "Try a shuffle next time.")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.7))
@@ -36,6 +37,7 @@ struct EndOverlay: View {
                 if let rank = newHighScoreRank, isWin {
                     HighScoreBadge(rank: rank)
                         .padding(.top, 2)
+                        .accessibilityIdentifier("end.highScoreBadge")
                 }
 
                 VStack(spacing: 8) {
@@ -43,30 +45,35 @@ struct EndOverlay: View {
                             value: "\(game.score)",
                             best: previousBests?.score.map { "\($0.score)" },
                             bestSetOn: previousBests?.score?.whenDescription,
-                            beatBest: previousBests?.score.map { game.score > $0.score } ?? false)
+                            beatBest: previousBests?.score.map { game.score > $0.score } ?? false,
+                            id: "end.score")
                     StatRow(label: "Time",
                             value: formatted(game.elapsed),
                             best: previousBests?.time.map { formatted($0.elapsedSeconds) },
                             bestSetOn: previousBests?.time?.whenDescription,
                             beatBest: isWin && (previousBests?.time.map {
                                 game.elapsed < $0.elapsedSeconds
-                            } ?? false))
+                            } ?? false),
+                            id: "end.time")
                     StatRow(label: "Best combo",
                             value: "x\(max(1, game.bestCombo))",
                             best: previousBests?.combo.map { "x\($0.bestCombo)" },
                             bestSetOn: previousBests?.combo?.whenDescription,
                             beatBest: previousBests?.combo.map {
                                 game.bestCombo > $0.bestCombo
-                            } ?? false)
+                            } ?? false,
+                            id: "end.combo")
                     StatRow(label: "Matches",
                             value: String(localized: "\(game.matches) of \(game.matches + game.remainingTiles / 2)"),
-                            best: nil, bestSetOn: nil, beatBest: false)
+                            best: nil, bestSetOn: nil, beatBest: false,
+                            id: "end.matches")
                     if game.undosUsed + game.hintsUsed + game.shufflesUsed > 0 {
                         StatRow(
                             label: "Tools used",
                             value: String(localized: "\(game.hintsUsed)H · \(game.undosUsed)U · \(game.shufflesUsed)S",
                                           comment: "Tools used: hints (H), undos (U), shuffles (S)"),
-                            best: nil, bestSetOn: nil, beatBest: false
+                            best: nil, bestSetOn: nil, beatBest: false,
+                            id: "end.tools"
                         )
                     }
                 }
@@ -74,11 +81,12 @@ struct EndOverlay: View {
 
                 if !newAchievements.isEmpty {
                     UnlockedBanner(achievements: newAchievements)
+                        .accessibilityIdentifier("end.unlockedBanner")
                 }
 
                 BigButton(title: "Play again",
                           systemImage: "arrow.clockwise.circle.fill",
-                          prominent: true, action: onPlayAgain)
+                          prominent: true, id: "end.playAgain", action: onPlayAgain)
                 // Classic only: the challenge definition is backed by the
                 // Classic Best Score board, so challenging a friend from
                 // an Arcade game would ask them to beat a 48-72 tile
@@ -87,13 +95,13 @@ struct EndOverlay: View {
                     && GameCenterService.shared.isAuthenticated {
                     BigButton(title: "Challenge a friend",
                               systemImage: "person.2.fill",
-                              prominent: false) {
+                              prominent: false, id: "end.challenge") {
                         GameCenterService.shared.issueChallenge(result: game.result())
                     }
                 }
                 BigButton(title: "Home",
                           systemImage: "house.fill",
-                          prominent: false, action: onHome)
+                          prominent: false, id: "end.home", action: onHome)
             }
             .padding(24)
             .background(
@@ -183,6 +191,9 @@ private struct StatRow: View {
     /// True when the current game beat the player's personal best —
     /// the row gets a gold tint so a new record is unmistakable.
     let beatBest: Bool
+    /// Accessibility identifier stem for UI tests: `<id>` on the value,
+    /// `<id>.best` on the comparison line. No visual effect.
+    let id: String
 
     /// "best 12,340 · Jun 3, 2026" / "new best · was 12,340 (Jun 3, 2026)"
     private var comparisonText: String? {
@@ -208,11 +219,13 @@ private struct StatRow: View {
                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                     .foregroundStyle(beatBest ? Color.yellow : .white)
                     .monospacedDigit()
+                    .accessibilityIdentifier(id)
                 if let comparisonText {
                     Text(comparisonText)
                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .foregroundStyle(beatBest ? Color.yellow.opacity(0.95) : .white.opacity(0.78))
                         .multilineTextAlignment(.trailing)
+                        .accessibilityIdentifier("\(id).best")
                 }
             }
         }

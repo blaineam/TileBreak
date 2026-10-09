@@ -62,6 +62,7 @@ struct TutorialView: View {
                     .foregroundStyle(.white.opacity(0.7))
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
+                    .accessibilityIdentifier("tutorial.skip")
                 }
                 Spacer(minLength: 12)
                 ZStack {
@@ -97,6 +98,7 @@ struct TutorialView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("tutorial.next")
                 .padding(.horizontal, 28)
                 .padding(.bottom, 36)
             }
@@ -136,6 +138,7 @@ private struct StepContent: View {
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(.yellow)
                 Text(step.title)
+                    .accessibilityIdentifier("tutorial.title")
                     .font(.system(size: 26, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)

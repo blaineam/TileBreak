@@ -10,7 +10,7 @@ struct FloatingMotes: View {
     var count: Int = 24
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: false)) { context in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: AppMotion.isParked)) { context in
             Canvas { ctx, size in
                 let t = context.date.timeIntervalSinceReferenceDate
                 for i in 0..<count {

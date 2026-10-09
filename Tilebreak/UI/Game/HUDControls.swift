@@ -9,28 +9,32 @@ struct HUDControls: View {
         HStack(spacing: 10) {
             ControlButton(
                 title: "Hint", systemImage: "lightbulb.fill",
-                badge: "-\(ScoreEngine.hintPenalty)", disabled: !canTool
+                badge: "-\(ScoreEngine.hintPenalty)", disabled: !canTool,
+                id: "control.hint"
             ) {
                 Haptics.shared.tileTap()
                 _ = game.useHint()
             }
             ControlButton(
                 title: "Undo", systemImage: "arrow.uturn.backward",
-                badge: "-\(ScoreEngine.undoPenalty)", disabled: !game.canUndo
+                badge: "-\(ScoreEngine.undoPenalty)", disabled: !game.canUndo,
+                id: "control.undo"
             ) {
                 Haptics.shared.tileTap()
                 _ = game.useUndo()
             }
             ControlButton(
                 title: "Shuffle", systemImage: "shuffle",
-                badge: "-\(ScoreEngine.shufflePenalty)", disabled: !canTool
+                badge: "-\(ScoreEngine.shufflePenalty)", disabled: !canTool,
+                id: "control.shuffle"
             ) {
                 Haptics.shared.tileTap()
                 _ = game.useShuffle()
             }
             ControlButton(
                 title: "Pause", systemImage: "pause.fill",
-                badge: nil, disabled: game.didWin || game.didDeadlock
+                badge: nil, disabled: game.didWin || game.didDeadlock,
+                id: "control.pause"
             ) {
                 Haptics.shared.tileTap()
                 onPause()
@@ -48,6 +52,7 @@ private struct ControlButton: View {
     let systemImage: String
     let badge: String?
     let disabled: Bool
+    let id: String
     let action: () -> Void
 
     var body: some View {
@@ -76,5 +81,6 @@ private struct ControlButton: View {
         }
         .buttonStyle(.plain)
         .disabled(disabled)
+        .accessibilityIdentifier(id)
     }
 }

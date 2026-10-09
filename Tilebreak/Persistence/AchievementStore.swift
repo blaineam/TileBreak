@@ -30,6 +30,14 @@ struct AchievementProgress: Codable, Sendable {
 
     init() {}
 
+    #if DEBUG
+    /// Debug-only fixture seam (UI-test mode): a record with exactly these
+    /// unlocks and nothing else. Compiled out of Release.
+    init(debugUnlocked: [Achievement.ID: Date]) {
+        self.unlocked = debugUnlocked
+    }
+    #endif
+
     func isUnlocked(_ id: Achievement.ID) -> Bool { unlocked[id] != nil }
     func unlockDate(_ id: Achievement.ID) -> Date? { unlocked[id] }
 

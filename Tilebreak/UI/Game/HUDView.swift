@@ -5,12 +5,15 @@ struct HUDView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Stat(label: "Time", value: formattedTime(game.elapsed), accent: .white)
-            Stat(label: "Score", value: "\(game.score)", accent: .yellow)
+            Stat(label: "Time", value: formattedTime(game.elapsed), accent: .white,
+                 id: "hud.time")
+            Stat(label: "Score", value: "\(game.score)", accent: .yellow, id: "hud.score")
             Stat(label: "Combo",
                  value: game.combo > 0 ? "x\(game.combo)" : "—",
-                 accent: game.combo >= 3 ? .orange : .white)
-            Stat(label: "Left", value: "\(game.remainingTiles)", accent: .white)
+                 accent: game.combo >= 3 ? .orange : .white,
+                 id: "hud.combo")
+            Stat(label: "Left", value: "\(game.remainingTiles)", accent: .white,
+                 id: "hud.left")
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 12)
@@ -34,6 +37,7 @@ private struct Stat: View {
     let label: LocalizedStringKey
     let value: String
     let accent: Color
+    let id: String
 
     var body: some View {
         VStack(spacing: 2) {
@@ -47,6 +51,7 @@ private struct Stat: View {
                 .foregroundStyle(accent)
                 .monospacedDigit()
                 .contentTransition(.numericText())
+                .accessibilityIdentifier(id)
         }
         .frame(maxWidth: .infinity)
     }

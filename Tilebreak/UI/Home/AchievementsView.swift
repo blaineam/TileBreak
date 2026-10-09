@@ -58,6 +58,7 @@ private struct ProgressHeader: View {
         )
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(unlocked) of \(total) achievements unlocked")
+        .accessibilityIdentifier("achievements.progress")
     }
 }
 
@@ -122,6 +123,7 @@ private struct AchievementRow: View {
             "\(achievement.title). \(achievement.detail) "
             + (isUnlocked ? String(localized: "Unlocked.") : String(localized: "Locked."))
         )
+        .accessibilityIdentifier("achievement.\(achievement.id.rawValue)")
     }
 }
 

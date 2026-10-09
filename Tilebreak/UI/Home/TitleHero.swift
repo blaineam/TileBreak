@@ -71,7 +71,7 @@ struct TitleHero: View {
     }
 
     private func heroCluster(baseW: CGFloat, baseH: CGFloat) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: false)) { context in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: AppMotion.isParked)) { context in
             let t = context.date.timeIntervalSinceReferenceDate
             let theme = settings.theme
             let faceSet = settings.faceSet

@@ -15,14 +15,15 @@ struct PauseOverlay: View {
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .padding(.bottom, 8)
+                    .accessibilityIdentifier("pause.title")
                 BigButton(title: "Resume", systemImage: "play.fill",
-                          prominent: true, action: onResume)
+                          prominent: true, id: "pause.resume", action: onResume)
                 BigButton(title: "How to play", systemImage: "questionmark.circle.fill",
-                          prominent: false, action: onHowToPlay)
+                          prominent: false, id: "pause.howTo", action: onHowToPlay)
                 BigButton(title: "Restart", systemImage: "arrow.clockwise",
-                          prominent: false, action: onRestart)
+                          prominent: false, id: "pause.restart", action: onRestart)
                 BigButton(title: "Quit", systemImage: "xmark",
-                          prominent: false, action: onQuit)
+                          prominent: false, id: "pause.quit", action: onQuit)
             }
             .padding(24)
             .background(
@@ -43,6 +44,8 @@ struct BigButton: View {
     let title: LocalizedStringKey
     let systemImage: String
     let prominent: Bool
+    /// Accessibility identifier for UI tests; no visual effect.
+    var id: String? = nil
     let action: () -> Void
 
     var body: some View {
@@ -70,5 +73,6 @@ struct BigButton: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(id ?? "")
     }
 }

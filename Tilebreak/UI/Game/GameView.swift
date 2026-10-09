@@ -32,6 +32,10 @@ struct GameView: View {
     @State private var rescueUnavailable: Bool = false
     @Bindable private var settings = GameSettings.shared
     @Environment(\.scenePhase) private var scenePhase
+    #if DEBUG
+    /// UI-test bridge: bumped after every board node rebuild.
+    @State private var tileBridgeGeneration = 0
+    #endif
 
     /// Called when the user chooses "Quit" so the host can pop back home.
     let onQuit: () -> Void
@@ -57,6 +61,12 @@ struct GameView: View {
             ThemedBackground(theme: settings.theme)
             SpriteView(scene: scene, options: [.ignoresSiblingOrder, .allowsTransparency])
                 .ignoresSafeArea()
+            #if DEBUG
+            if UITestMode.isActive {
+                TileAccessibilityBridge(game: game, scene: scene,
+                                        generation: tileBridgeGeneration)
+            }
+            #endif
             VStack(spacing: 10) {
                 HUDView(game: game)
                     .padding(.horizontal, 14)
@@ -282,6 +292,14 @@ struct GameView: View {
         scene.onMatchScored = { _, _ in
             game.lastAward
         }
+        #if DEBUG
+        if UITestMode.isActive {
+            scene.onNodesRebuilt = {
+                Task { @MainActor in tileBridgeGeneration &+= 1 }
+            }
+            tileBridgeGeneration &+= 1
+        }
+        #endif
 
         // Resume the clock only when we're genuinely on screen and active.
         // `scenePhase` is deliberately not the sole authority here: a

@@ -66,6 +66,28 @@ final class MusicEngine: @unchecked Sendable {
         queue.async { [self] in self.stopInternal() }
     }
 
+    #if DEBUG
+    // MARK: - Test seams (Debug only)
+
+    /// Starts playback for `theme` regardless of the Music setting or
+    /// other apps' audio, so unit tests can drive the real scheduler.
+    @MainActor
+    func debugStart(theme: Theme) {
+        let snapshot = theme
+        queue.async { [self] in
+            self.theme = snapshot
+            self.startInternal()
+        }
+    }
+
+    /// Blocks until every queued start/stop/theme change has run, then
+    /// reports whether the engine is playing and how many bars it has
+    /// scheduled since the last (re)start.
+    func debugSnapshot() -> (isRunning: Bool, scheduledBars: Int) {
+        queue.sync { (isRunning, scheduledBars) }
+    }
+    #endif
+
     // MARK: - System audio observer
 
     private func installSecondaryAudioObserver() {
@@ -127,6 +149,9 @@ final class MusicEngine: @unchecked Sendable {
         melodyNextBarSample = 0
         bassNextBarSample = 0
         engine.mainMixerNode.outputVolume = theme.musicCharacter.masterVolume
+        #if DEBUG
+        if AudioSessionSetup.debugMuted { engine.mainMixerNode.outputVolume = 0 }
+        #endif
 
         melodyNode.play()
         bassNode.play()

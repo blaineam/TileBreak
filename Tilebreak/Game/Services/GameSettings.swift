@@ -6,7 +6,12 @@ import Observation
 @Observable
 @MainActor
 final class GameSettings {
+    #if DEBUG
+    /// UI-test mode swaps in throwaway defaults (see UITestMode.swift).
+    static let shared = GameSettings(defaults: UITestMode.settingsDefaults ?? .standard)
+    #else
     static let shared = GameSettings()
+    #endif
 
     private let defaults: UserDefaults
 
