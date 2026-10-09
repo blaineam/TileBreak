@@ -232,6 +232,11 @@ struct GameView: View {
         .onChange(of: game.shuffleGeneration) { _, _ in
             scene.refreshAfterShuffle(game.board)
         }
+        .onChange(of: game.undoGeneration) { _, _ in
+            // Undo restored a matched pair: rebuild from the live state so
+            // the two tiles are back on screen (and tappable).
+            scene.syncToLiveState(force: true)
+        }
         .onChange(of: settings.themeId) { _, _ in
             scene.populate(with: game.board, theme: settings.theme, faceSet: settings.faceSet)
             MusicEngine.shared.updateTheme(settings.theme)

@@ -65,6 +65,7 @@
 		A2914CFDCF4D8BC84DDD9123 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26121B7DF5CEEA2B7BCA601E /* Haptics.swift */; };
 		A726F00EBC56D99D464D5647 /* TileSideShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BF0EB0FD845A61BCEB6B69 /* TileSideShape.swift */; };
 		A8AD32F3943B536DE60049A4 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7372D9907863EDB2099F80D7 /* TutorialView.swift */; };
+		A9AC055B86C5A3227E96CDC5 /* UndoRedrawTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC62A42AB8380EA75FC64205 /* UndoRedrawTests.swift */; };
 		ABAA552425C83F4190C8FDE5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9102B4C72FF2863FA332344 /* Theme.swift */; };
 		B0F9987F6C9B4BBE004DFF03 /* BoardMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4713AE1E0F6746C771815920 /* BoardMetrics.swift */; };
 		B11AB73F127CBB297F93F24C /* HUDControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C1E9A79B82FC9B8609938B /* HUDControls.swift */; };
@@ -186,6 +187,7 @@
 		A2EE1B301C9C65DA4FE4E66D /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
 		A345AD42E1B16A8CB9DBF302 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		A92D373EFDD0657997005B31 /* GameSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSettings.swift; sourceTree = "<group>"; };
+		AC62A42AB8380EA75FC64205 /* UndoRedrawTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoRedrawTests.swift; sourceTree = "<group>"; };
 		AEB295F6F5B1CCD5D8952C54 /* GameClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameClockTests.swift; sourceTree = "<group>"; };
 		B10BB00B4C919C261220BB16 /* PauseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PauseOverlay.swift; sourceTree = "<group>"; };
 		B552786FB672025FE58B4A2B /* AchievementsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsTests.swift; sourceTree = "<group>"; };
@@ -420,6 +422,7 @@
 				334A28AA08FDB81F3F46738E /* SolverAndBoardRulesTests.swift */,
 				A345AD42E1B16A8CB9DBF302 /* TestSupport.swift */,
 				5A67940A04EE3701473FF2E0 /* TileFaceAndThemeTests.swift */,
+				AC62A42AB8380EA75FC64205 /* UndoRedrawTests.swift */,
 			);
 			path = TilebreakTests;
 			sourceTree = "<group>";
@@ -716,6 +719,7 @@
 				9CA0BFEE2B35B65B06E391CC /* SolverAndBoardRulesTests.swift in Sources */,
 				3D0098BCA157854110C40079 /* TestSupport.swift in Sources */,
 				2BC5553616A433F8D50AF803 /* TileFaceAndThemeTests.swift in Sources */,
+				A9AC055B86C5A3227E96CDC5 /* UndoRedrawTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

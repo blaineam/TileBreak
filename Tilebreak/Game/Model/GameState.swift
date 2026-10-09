@@ -101,6 +101,11 @@ final class GameState {
     /// Monotonic counter that bumps every time the board is re-laid by a
     /// shuffle. The view observes this to trigger a scene refresh.
     private(set) var shuffleGeneration: Int = 0
+    /// Bumps every time Undo puts a matched pair back on the board. The
+    /// view observes this to redraw the restored tiles — without it they
+    /// came back in the model only: invisible, untappable, and still
+    /// counted in "Left", so the board could never be cleared.
+    private(set) var undoGeneration: Int = 0
 
     private(set) var didWin: Bool = false
     private(set) var didDeadlock: Bool = false
@@ -293,6 +298,7 @@ final class GameState {
             board.restore(second)
             matches = max(0, matches - 1)
             score = max(0, score - award)
+            undoGeneration += 1
         case .hint, .shuffle:
             break
         }
