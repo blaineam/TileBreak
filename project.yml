@@ -68,3 +68,19 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.TilebreakTests
         GENERATE_INFOPLIST_FILE: YES
+
+  # XCUITest suite. Drives the app under `-UITestMode` (Debug-only; see
+  # Tilebreak/App/UITestMode.swift). Run with -only-testing:TilebreakUITests
+  # (Soren suites `ui` and `ui-ipad`).
+  TilebreakUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: TilebreakUITests
+    dependencies:
+      - target: Tilebreak
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.TilebreakUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Tilebreak
