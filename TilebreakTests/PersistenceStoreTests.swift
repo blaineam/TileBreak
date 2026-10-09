@@ -11,19 +11,19 @@ final class PersistenceStoreTests: XCTestCase {
 
     private var dir: URL!
 
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    override func setUp() async throws {
+        try await super.setUp()
         dir = FileManager.default.temporaryDirectory
             .appendingPathComponent("PersistenceStoreTests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         PersistenceStore.directoryOverride = dir
     }
 
-    override func tearDownWithError() throws {
+    override func tearDown() async throws {
         PersistenceStore.directoryOverride = nil
         try? FileManager.default.removeItem(at: dir)
         dir = nil
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
 
     private func file(_ name: String) -> URL { dir.appendingPathComponent(name) }
