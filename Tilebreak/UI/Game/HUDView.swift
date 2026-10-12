@@ -2,9 +2,14 @@ import SwiftUI
 
 struct HUDView: View {
     @Bindable var game: GameState
+    /// Stack the stats in a column (wide landscape layout).
+    var vertical = false
 
     var body: some View {
-        HStack(spacing: 12) {
+        let layout = vertical
+            ? AnyLayout(VStackLayout(spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             Stat(label: "Time", value: formattedTime(game.elapsed), accent: .white,
                  id: "hud.time")
             Stat(label: "Score", value: "\(game.score)", accent: .yellow, id: "hud.score")

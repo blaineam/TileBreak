@@ -51,14 +51,25 @@ struct BoardMetrics: Equatable, Sendable {
     /// values: the HUD doesn't grow with screen size, so scaling the
     /// reserves by height over-reserved ~190pt top and ~206pt bottom and
     /// left the board far too short to fill the width.
-    init(layout: Layout, size: CGSize, isPad: Bool) {
+    /// Explicit space kept clear of the board on each edge, for the wide
+    /// two-column layout where the HUD sits in a side column instead of
+    /// bars above and below. When nil the stacked (phone / portrait)
+    /// reserves below apply, unchanged.
+    struct Reserves: Equatable, Sendable {
+        var top: CGFloat
+        var leading: CGFloat
+        var bottom: CGFloat
+        var trailing: CGFloat
+    }
+
+    init(layout: Layout, size: CGSize, isPad: Bool, reserves: Reserves? = nil) {
         let bounds = layout.bounds
         let cols = CGFloat(bounds.xRange.upperBound - bounds.xRange.lowerBound) / 2.0
         let rows = CGFloat(bounds.yRange.upperBound - bounds.yRange.lowerBound) / 2.0
         let zMax = CGFloat(bounds.zMax)
 
-        let rawTop: CGFloat = isPad ? 100 : max(118, size.height * 0.135)
-        let rawBottom: CGFloat = isPad ? 120 : max(128, size.height * 0.150)
+        let rawTop: CGFloat = reserves?.top ?? (isPad ? 100 : max(118, size.height * 0.135))
+        let rawBottom: CGFloat = reserves?.bottom ?? (isPad ? 120 : max(128, size.height * 0.150))
         // A resizable iPadOS window can be shorter than the fixed HUD
         // reserves — and a scene caught mid-transition can report a size
         // near zero. Unclamped, the reserves then exceed the height and
@@ -70,9 +81,10 @@ struct BoardMetrics: Equatable, Sendable {
         let reserveScale = min(1, (size.height * 0.55) / max(1, rawTop + rawBottom))
         let topReserve = rawTop * reserveScale
         let bottomReserve = rawBottom * reserveScale
-        let sideMargin: CGFloat = size.width * 0.010
+        let leftEdge: CGFloat = reserves?.leading ?? size.width * 0.010
+        let rightEdge: CGFloat = reserves?.trailing ?? size.width * 0.010
 
-        let availableW = max(1, size.width - sideMargin * 2)
+        let availableW = max(1, size.width - leftEdge - rightEdge)
         let availableH = max(1, size.height - topReserve - bottomReserve)
 
         let effectiveRows = rows + zMax * Self.liftRatio
@@ -92,7 +104,7 @@ struct BoardMetrics: Equatable, Sendable {
 
         let totalW = cols * tileW
         let totalH = rows * tileH + zMax * stackLift
-        let originX = (size.width - totalW) / 2
+        let originX = leftEdge + (availableW - totalW) / 2
             - CGFloat(bounds.xRange.lowerBound) / 2.0 * tileW
         let centerY = bottomReserve + availableH / 2
         let originY = centerY - totalH / 2

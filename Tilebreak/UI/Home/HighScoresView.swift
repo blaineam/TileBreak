@@ -58,13 +58,20 @@ struct HighScoresView: View {
                         Spacer()
                     }
                 } else {
-                    ScrollView {
-                        LazyVStack(spacing: 8) {
-                            ForEach(Array(entries.enumerated()), id: \.element.id) { idx, entry in
-                                ScoreRow(rank: idx + 1, entry: entry)
+                    GeometryReader { proxy in
+                        let columns = PlayLayout.isWide(proxy.size) ? 2 : 1
+                        ScrollView {
+                            LazyVGrid(
+                                columns: Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top),
+                                               count: columns),
+                                spacing: 8
+                            ) {
+                                ForEach(Array(entries.enumerated()), id: \.element.id) { idx, entry in
+                                    ScoreRow(rank: idx + 1, entry: entry)
+                                }
                             }
+                            .padding(16)
                         }
-                        .padding(16)
                     }
                 }
             }

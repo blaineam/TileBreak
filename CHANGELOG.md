@@ -4,6 +4,17 @@ All notable changes to Tilebreak are documented here.
 
 ## [Unreleased]
 
+### Changed
+- **Wide landscape screens use their width.** On a wide canvas (the
+  iPhone Duo unfolded, an iPad held sideways, a phone on its side) the
+  game is now two columns: the HUD stats stacked down the left with the
+  Hint / Undo / Shuffle / Pause buttons in a 2x2 grid beneath them, and
+  the board scaled up to the full height beside them. Achievements and
+  High Scores lists switch to two columns. Decided from the size the
+  screen is given, not the size class; portrait and phone layouts are
+  unchanged, and the trailing safe-area (Duo clock/Wi-Fi column) is kept
+  clear.
+
 ### Fixed
 - **Resume no longer crashes on a damaged save.** A `saved_game.json`
   whose tiles sat on positions the layout doesn't have (file damage, or

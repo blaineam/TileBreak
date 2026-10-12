@@ -13,20 +13,32 @@ struct AchievementsView: View {
     var body: some View {
         ZStack {
             settings.theme.backgroundGradient.ignoresSafeArea()
-            ScrollView {
-                LazyVStack(spacing: 10) {
-                    ProgressHeader(unlocked: unlockedCount, total: totalCount,
-                                   accent: settings.theme.accentColor)
-                        .padding(.bottom, 4)
+            GeometryReader { proxy in
+                // Wide landscape canvases (Duo inner panel, iPad sideways)
+                // get two columns of rows; everything else is the single
+                // column it always was.
+                let columns = PlayLayout.isWide(proxy.size) ? 2 : 1
+                ScrollView {
+                    VStack(spacing: 10) {
+                        ProgressHeader(unlocked: unlockedCount, total: totalCount,
+                                       accent: settings.theme.accentColor)
+                            .padding(.bottom, 4)
 
-                    ForEach(AchievementCatalog.all) { achievement in
-                        AchievementRow(
-                            achievement: achievement,
-                            unlockedOn: progress.unlockDate(achievement.id)
-                        )
+                        LazyVGrid(
+                            columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top),
+                                           count: columns),
+                            spacing: 10
+                        ) {
+                            ForEach(AchievementCatalog.all) { achievement in
+                                AchievementRow(
+                                    achievement: achievement,
+                                    unlockedOn: progress.unlockDate(achievement.id)
+                                )
+                            }
+                        }
                     }
+                    .padding(16)
                 }
-                .padding(16)
             }
         }
         .navigationTitle("Achievements")

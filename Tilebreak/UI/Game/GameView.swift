@@ -67,16 +67,50 @@ struct GameView: View {
                                         generation: tileBridgeGeneration)
             }
             #endif
-            VStack(spacing: 10) {
-                HUDView(game: game)
-                    .padding(.horizontal, 14)
-                    .padding(.top, 6)
-                Spacer()
-                HUDControls(game: game) {
-                    pause()
+            GeometryReader { proxy in
+                let wide = PlayLayout.isWide(proxy.size)
+                Group {
+                    if wide {
+                        // Two columns: HUD stats and tools down the left,
+                        // the board scaled up to the full height beside
+                        // them. This view sits inside the safe area, so
+                        // the Duo's clock/Wi-Fi column on the trailing
+                        // edge stays clear of everything.
+                        HStack(spacing: 0) {
+                            VStack(spacing: 12) {
+                                Spacer(minLength: 0)
+                                HUDView(game: game, vertical: true)
+                                HUDControls(game: game, grid: true) {
+                                    pause()
+                                }
+                                Spacer(minLength: 0)
+                            }
+                            .frame(width: PlayLayout.sideColumnWidth)
+                            .padding(.leading, PlayLayout.gutter)
+                            Spacer(minLength: 0)
+                        }
+                    } else {
+                        VStack(spacing: 10) {
+                            HUDView(game: game)
+                                .padding(.horizontal, 14)
+                                .padding(.top, 6)
+                            Spacer()
+                            HUDControls(game: game) {
+                                pause()
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.bottom, 16)
+                        }
+                    }
                 }
-                .padding(.horizontal, 14)
-                .padding(.bottom, 16)
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .onAppear { applyReserves(wide: wide, insets: proxy.safeAreaInsets) }
+                .onChange(of: wide) { _, now in
+                    applyReserves(wide: now, insets: proxy.safeAreaInsets)
+                }
+                .onChange(of: proxy.safeAreaInsets) { _, now in
+                    applyReserves(wide: wide, insets: now)
+                }
             }
 
             if showPause {
@@ -264,6 +298,23 @@ struct GameView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    /// Tells the board where the wide layout's side column ends. Reserves
+    /// are in scene space, which spans the full screen, so the safe-area
+    /// insets are added back in. nil restores the stacked reserves.
+    private func applyReserves(wide: Bool, insets: EdgeInsets) {
+        guard wide else {
+            scene.reserves = nil
+            return
+        }
+        let g = PlayLayout.gutter
+        scene.reserves = BoardMetrics.Reserves(
+            top: insets.top + g,
+            leading: insets.leading + g + PlayLayout.sideColumnWidth + g,
+            bottom: insets.bottom + g,
+            trailing: insets.trailing + g
+        )
     }
 
     private func setup() {

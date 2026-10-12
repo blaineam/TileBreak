@@ -60,6 +60,14 @@ final class BoardScene: SKScene {
     /// test can assert a rebuild preserves the highlight.
     private(set) var selectedId: Int?
     private var hintedIds: Set<Int> = []
+    /// Wide-layout edge reserves (scene space). nil = the stacked phone /
+    /// portrait reserves. Changing it rebuilds the board.
+    var reserves: BoardMetrics.Reserves? {
+        didSet {
+            guard reserves != oldValue, hasBuiltForPresentedSize || currentBoard != nil else { return }
+            syncToLiveState(force: true)
+        }
+    }
     var theme: Theme = ThemeCatalog.ivory
     var faceSet: TileFaceSet = TileFaceCatalog.classic
 
@@ -197,7 +205,8 @@ final class BoardScene: SKScene {
         let metrics = BoardMetrics(
             layout: layout,
             size: size,
-            isPad: UIDevice.current.userInterfaceIdiom == .pad
+            isPad: UIDevice.current.userInterfaceIdiom == .pad,
+            reserves: reserves
         )
         tileSize = metrics.tileSize
         stackLift = metrics.stackLift

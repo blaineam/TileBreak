@@ -3,10 +3,15 @@ import SwiftUI
 /// Bottom action bar — Hint, Undo, Shuffle, Pause.
 struct HUDControls: View {
     @Bindable var game: GameState
+    /// Lay the buttons out 2x2 (wide landscape side column) instead of a row.
+    var grid = false
     let onPause: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        let layout = grid
+            ? AnyLayout(GridLayout2x2())
+            : AnyLayout(HStackLayout(spacing: 10))
+        layout {
             ControlButton(
                 title: "Hint", systemImage: "lightbulb.fill",
                 badge: "-\(ScoreEngine.hintPenalty)", disabled: !canTool,
@@ -44,6 +49,28 @@ struct HUDControls: View {
 
     private var canTool: Bool {
         !game.didWin && !game.didDeadlock
+    }
+}
+
+/// Four equal cells in two columns, two rows.
+private struct GridLayout2x2: SwiftUI.Layout {
+    let spacing: CGFloat = 10
+    func sizeThatFits(proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout ()) -> CGSize {
+        let w = proposal.width ?? 180
+        let cellW = (w - spacing) / 2
+        let cellH = subviews.map { $0.sizeThatFits(.init(width: cellW, height: nil)).height }.max() ?? 0
+        let rows = (subviews.count + 1) / 2
+        return CGSize(width: w, height: CGFloat(rows) * cellH + CGFloat(max(0, rows - 1)) * spacing)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: LayoutSubviews, cache: inout ()) {
+        let cellW = (bounds.width - spacing) / 2
+        let cellH = subviews.map { $0.sizeThatFits(.init(width: cellW, height: nil)).height }.max() ?? 0
+        for (i, sub) in subviews.enumerated() {
+            let x = bounds.minX + CGFloat(i % 2) * (cellW + spacing)
+            let y = bounds.minY + CGFloat(i / 2) * (cellH + spacing)
+            sub.place(at: CGPoint(x: x, y: y), anchor: .topLeading,
+                      proposal: .init(width: cellW, height: cellH))
+        }
     }
 }
 
