@@ -39,7 +39,8 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-Tilebreak now speaks your language everywhere. The in-game controls, the scoreboard, the end-of-game summary, all 19 achievements, the tutorial and the names of every layout, theme and tile set were still in English in the other eight languages. They are now fully translated into Simplified Chinese, Japanese, German, French, Spanish, Korean, Brazilian Portuguese and Italian.
+Optimized for iPhone Duo. Open or folded, Tilebreak now makes the most of the screen: on a wide canvas such as the unfolded inner display, the game splits into two columns, with your stats and the Hint, Undo, Shuffle and Pause buttons on the left and a larger board beside them. Achievements and High Scores switch to two columns too, and the same layout works on an iPad held sideways.
+• Fixed a crash when resuming a damaged saved game.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

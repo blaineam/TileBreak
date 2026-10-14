@@ -4,6 +4,15 @@ All notable changes to Tilebreak are documented here.
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-10-14
+
+Optimized for iPhone Duo.
+
+### Added
+- **Optimized for iPhone Duo.** Wide-canvas layouts for the opened Duo and
+  iPad landscape, plus iPhone Duo App Store screenshots in all nine listing
+  languages.
+
 ### Changed
 - **Wide landscape screens use their width.** On a wide canvas (the
   iPhone Duo unfolded, an iPad held sideways, a phone on its side) the
