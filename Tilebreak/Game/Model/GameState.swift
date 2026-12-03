@@ -416,7 +416,7 @@ private enum Move {
     case shuffle
 }
 
-enum TapOutcome: Sendable {
+enum TapOutcome: Sendable, Equatable {
     case ignored
     case selected
     case deselected
