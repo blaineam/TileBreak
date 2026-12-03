@@ -25,12 +25,17 @@ packages:
     url: https://github.com/blaineam/MillerKit
     from: "1.1.0"
 
+  # Cross-play lobby client (relay + LobbyView). Local path: lives in the Tether repo.
+  TetherKit:
+    path: ../Tether/swift/TetherKit
+
 targets:
 
   Tilebreak:
     type: application
     dependencies:
       - package: MillerKit
+      - package: TetherKit
     platform: iOS
     sources:
       - path: Tilebreak

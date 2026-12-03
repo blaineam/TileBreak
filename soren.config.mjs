@@ -15,6 +15,7 @@ export default {
   name: 'Tilebreak',
   suites: {
     ios: {
+      buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPhone 17 Pro, iOS 27.0
@@ -25,6 +26,7 @@ export default {
       tags: ['regression'],
     },
     ipad: {
+      buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPad Pro 13-inch (M5), iOS 27.0 — exercises the iPad idiom paths in
@@ -36,6 +38,7 @@ export default {
       tags: ['regression'],
     },
     ui: {
+      buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPhone 17 Pro, iOS 27.0
@@ -46,6 +49,7 @@ export default {
       tags: ['regression'],
     },
     'ui-ipad': {
+      buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPad Pro 13-inch (M5), iOS 27.0 — adds the rotation tests.

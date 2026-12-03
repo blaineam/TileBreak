@@ -57,6 +57,10 @@ struct RootView: View {
                             path.removeLast()
                         }
                     }
+                case .friends:
+                    FriendsView()
+                        .navigationBarBackButtonHidden(true)
+                        .toolbar(.hidden, for: .navigationBar)
                 case .highScores:
                     HighScoresView()
                 case .achievements:
@@ -188,4 +192,5 @@ enum HomeDestination: Hashable {
     case tutorial(thenStartGame: Bool)
     case highScores
     case achievements
+    case friends
 }

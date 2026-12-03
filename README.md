@@ -27,6 +27,7 @@ A clean, ad-free, offline Mahjong solitaire that respects your time and your bat
 - **Tools** — Hint, Undo, Shuffle; each costs score so they're a real trade-off. Shuffle re-deals in place when it can and **relocates** the remaining tiles when their positions have no solution left (a pair buried under itself, say), so a board can always be played to a clear and the game never ends itself with tiles still on it
 - **Game Center** — 6 leaderboards and 19 achievements. Classic keeps its original score/time/combo boards. Arcade has three: best score, fastest clear, and layouts cleared. Arcade's score and time are **size-adjusted to a 72-tile reference**, so a 24-tile Pebble clear and an 84-tile Mosaic clear are directly comparable on one board and the layout stops being the thing the board measures. Plus native challenges to friends
 - **Personal-best comparison** — the end screen shows your record next to each stat, *when* you set it, and highlights a new best
+- **Play with friends** — invite-by-link cross-play via [TetherKit](../Tether/swift/TetherKit): host a lobby, share the link or QR, and friends join from iOS or any browser (Android included). Co-op (one shared board, host-ordered moves) or Race (identical seeded boards). The engine path is `Game/CrossPlay/` (`SeededGame` is a clock-free transcription of the Rust core's `Game`, verified against its golden vectors); UI is `UI/CrossPlay/`. Needs the Tether repo checked out next to this one (`project.yml` references it as a local package) and a network; solo play is unchanged and still offline. Friend games never touch Game Center or the local score tables
 - **19 achievements** — speed, precision, combo, exploration and persistence goals, with a gallery showing what's still locked. Tracked locally and mirrored to Game Center, so they work offline and for players who never sign in
 
 ## Built with
@@ -50,10 +51,12 @@ Tilebreak/
 │   ├── Rules/           MatchRules, Solver, SolvableGenerator
 │   ├── Scene/           BoardScene (SpriteKit), TileNode, ParticleEffects
 │   ├── Scoring/         ScoreEngine — combo, time bonus, tool penalties
+│   ├── CrossPlay/       Seeded engine, wire format and session for Play with friends
 │   └── Services/        Music, sound FX, haptics, Game Center, settings
 ├── UI/
 │   ├── Home/            TitleHero (animated tile cluster), home screen
 │   ├── Game/            HUD, controls, pause / end / deadlock overlays
+│   ├── CrossPlay/       Play with friends: lobby wrapper and shared-board play view
 │   ├── Settings/        Theme / face / layout / rules pickers
 │   ├── Components/      Shared TileSideShape (used by every SwiftUI tile preview)
 │   └── Onboarding/      First-launch tutorial

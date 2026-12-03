@@ -111,6 +111,15 @@ struct HomeView: View {
                     onNavigate(.game(resume: false))
                 }
             }
+            Button {
+                Haptics.shared.tileTap()
+                onNavigate(.friends)
+            } label: {
+                SecondaryLabel(title: "Play with friends",
+                               systemImage: "person.2.fill")
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home.friends")
             HStack(spacing: 10) {
                 CompactButton(title: "Scores", systemImage: "trophy.fill", id: "home.scores") {
                     if GameCenterService.shared.isAuthenticated {

@@ -55,7 +55,7 @@ private struct Mote {
     let maxAlpha: Double
 
     static func deterministic(seed: Int, in size: CGSize) -> Mote {
-        var rng = SeededRNG(seed: UInt64(seed) &* 0x9E37_79B9_7F4A_7C15)
+        var rng = MotesRNG(seed: UInt64(seed) &* 0x9E37_79B9_7F4A_7C15)
         return Mote(
             baseX: CGFloat(rng.nextDouble()) * size.width,
             radius: CGFloat(rng.nextDouble(in: 1.2...3.4)),
@@ -68,7 +68,7 @@ private struct Mote {
     }
 }
 
-private struct SeededRNG {
+private struct MotesRNG {
     var state: UInt64
     init(seed: UInt64) { self.state = seed == 0 ? 1 : seed }
     mutating func next() -> UInt64 {

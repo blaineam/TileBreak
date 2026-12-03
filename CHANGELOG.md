@@ -4,6 +4,24 @@ All notable changes to Tilebreak are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Play with friends.** A new button on the home screen opens an
+  invite-by-link lobby: create a game, share the link or QR code, and
+  friends join from iOS or any browser (an Android phone needs nothing
+  installed). Play **Co-op** on one shared board (everyone makes pairs, the
+  host keeps the order) or **Race** on an identical board each (first to
+  clear wins), with a live scoreboard for every player. Reconnects, host
+  hand-over, late joiners and an offline message are handled; the rest of
+  the app still plays offline. Game Center leaderboards, achievements and
+  saved games are untouched: friend games are not recorded.
+- **Seeded deals.** A new engine path deals a board from a seed (a fixed
+  random stream and fixed iteration order), so the same seed, layout and
+  rules give the identical board on every device. It is verified against
+  the golden vectors of the shared Rust core and the WASM build the web page
+  ships (boards, solver, reshuffles, scripted games, and the exact state
+  hash). Solo games still use the existing generator.
+- Localized in all nine languages.
+
 ## [1.5.4] - 2026-10-14
 
 Optimized for iPhone Duo.
