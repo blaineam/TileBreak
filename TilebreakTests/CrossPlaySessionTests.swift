@@ -8,6 +8,7 @@ final class CrossPlaySessionTests: XCTestCase {
 
     /// Two (or more) sessions joined by an in-memory relay: broadcasts reach everyone else,
     /// directed sends reach one peer. Delivery is queued to avoid re-entrancy.
+    @MainActor
     final class Hub {
         var sessions: [Int: CrossPlaySession] = [:]
         var queue: [(from: Int, to: Int?, msg: TilebreakMsg)] = []
