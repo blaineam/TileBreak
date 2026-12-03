@@ -178,7 +178,7 @@ final class CrossPlayGoldenTests: XCTestCase {
             XCTAssertEqual(g.stateJSON(), c["final"] as? String)
         }
         XCTAssertGreaterThan(checked, 300)
-        XCTAssertGreaterThan(full, 40)
+        XCTAssertGreaterThan(full, 15)   // fixture carries 19 full web snapshots
     }
 
     func test_restoreRejectsGarbage() throws {

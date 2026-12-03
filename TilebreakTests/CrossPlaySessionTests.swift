@@ -220,11 +220,11 @@ final class CrossPlaySessionTests: XCTestCase {
 
     func test_race_standingsOrder() {
         let s = CrossPlaySession(send: { _, _ in })
-        s.onMessage(from: 0, .start(.init(seed: "1", layout: "garden", rules: "american", mode: "race")))
         func p(_ r: Int, _ sc: Int, won: Bool = false, t: Int = 0) -> TilebreakMsg.Progress {
             .init(remaining: r, score: sc, matches: 0, won: won, deadlocked: false, time: t)
         }
-        s.setIdentity(me: 9, host: 0)
+        s.setIdentity(me: 9, host: 0)   // a start is only honoured from the known host
+        s.onMessage(from: 0, .start(.init(seed: "1", layout: "garden", rules: "american", mode: "race")))
         s.onMessage(from: 1, .prog(p(50, 100)))
         s.onMessage(from: 2, .prog(p(50, 900)))
         s.onMessage(from: 3, .prog(p(0, 1, won: true, t: 90_000)))
