@@ -37,6 +37,11 @@ struct FriendsPlayView: View {
             }
             if let g = game, g.didWin || g.didDeadlock { resultCard(g) }
         }
+        .background(GeometryReader { proxy in
+            Color.clear
+                .onAppear { applyReserves(proxy.safeAreaInsets) }
+                .onChange(of: proxy.safeAreaInsets) { _, i in applyReserves(i) }
+        })
         .onAppear(perform: setup)
         .onChange(of: session.revision) { _, _ in
             scene.inputEnabled = (game.map { !$0.isOver } ?? false)
@@ -274,6 +279,13 @@ struct FriendsPlayView: View {
     private func fmt(_ ms: UInt64) -> String {
         let s = Int(ms / 1000)
         return String(format: "%d:%02d", s / 60, s % 60)
+    }
+
+    /// Keep the board clear of the top bar + HUD + scoreboard above it and the
+    /// controls below (the scene itself runs full-bleed under them).
+    private func applyReserves(_ insets: EdgeInsets) {
+        scene.reserves = BoardMetrics.Reserves(top: insets.top + 190, leading: 8,
+                                               bottom: insets.bottom + 100, trailing: 8)
     }
 
     private func setup() {

@@ -50,7 +50,7 @@ final class CrossPlayModel {
     init(baseURL: URL = CrossPlayModel.relayURL(), lobby: Lobby? = nil, settings: GameSettings = .shared,
          defaults: UserDefaults = .standard) {
         let saved = defaults.string(forKey: Self.nameKey) ?? ""
-        self.lobby = lobby ?? Lobby(baseURL: baseURL, displayName: Self.cleanName(saved))
+        self.lobby = lobby ?? Lobby(baseURL: baseURL, displayName: Self.cleanName(saved), invitePath: "/tilebreak/")
         gameMode = settings.mode
         layoutChoice = settings.mode.randomLayoutId
         rules = settings.rules
