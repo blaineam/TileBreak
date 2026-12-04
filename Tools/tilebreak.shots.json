@@ -1,0 +1,204 @@
+{
+ "targets": [
+  {
+   "app": "com.blainemiller.Tilebreak",
+   "boot": true,
+   "appearance": "light",
+   "seed": {
+    "tilebreak.tutorialSeen": true,
+    "tilebreak.music": false,
+    "tilebreak.haptics": true,
+    "tilebreak.sfx": true,
+    "tilebreak.rules": "american"
+   },
+   "minBytes": 300000,
+   "locales": "${HANK_LOCALES}",
+   "key": "iphone-6.9",
+   "device": "${DEVICE_IPHONE_6_9}",
+   "guard": {
+    "appName": "Tilebreak",
+    "strip": 0.06
+   }
+  },
+  {
+   "app": "com.blainemiller.Tilebreak",
+   "boot": true,
+   "appearance": "light",
+   "seed": {
+    "tilebreak.tutorialSeen": true,
+    "tilebreak.music": false,
+    "tilebreak.haptics": true,
+    "tilebreak.sfx": true,
+    "tilebreak.rules": "american"
+   },
+   "minBytes": 300000,
+   "locales": "${HANK_LOCALES}",
+   "key": "ipad-13",
+   "device": "${DEVICE_IPAD_13}",
+   "guard": {
+    "appName": "Tilebreak",
+    "strip": 0.032
+   },
+   "systemLanguage": true,
+   "guardLocales": false,
+   "afterLanguage": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute game"
+    },
+    {
+     "do": "wait",
+     "ms": 12000
+    },
+    {
+     "do": "terminate",
+     "app": "com.blainemiller.Tilebreak"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "name": "arcade-blossom",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.mode": "arcade",
+    "tilebreak.arcadeLayout": "blossom",
+    "tilebreak.theme": "cherry",
+    "tilebreak.faceSet": "garden"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute game {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "classic-garden",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.mode": "classic",
+    "tilebreak.layout": "garden",
+    "tilebreak.theme": "ivory",
+    "tilebreak.faceSet": "classic"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute game {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "arcade-torii",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.mode": "arcade",
+    "tilebreak.arcadeLayout": "torii",
+    "tilebreak.theme": "midnight",
+    "tilebreak.faceSet": "animals"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute game {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "arcade-crown",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.arcadeLayout": "crown",
+    "tilebreak.theme": "cyber",
+    "tilebreak.faceSet": "symbols"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute game {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "endgame",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.theme": "jade"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakEndOverlayPreview win {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "achievements",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.theme": "lantern"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute achievements {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "scores-classic",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.mode": "classic",
+    "tilebreak.layout": "garden",
+    "tilebreak.theme": "ivory"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute scores {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "scores-arcade",
+   "settleMs": 3000,
+   "seed": {
+    "tilebreak.mode": "arcade",
+    "tilebreak.arcadeLayout": "blossom",
+    "tilebreak.theme": "cherry"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute scores {locale_args}"
+    }
+   ],
+   "settle": true
+  },
+  {
+   "name": "home-modes",
+   "settleMs": 7500,
+   "seed": {
+    "tilebreak.mode": "arcade",
+    "tilebreak.theme": "ivory"
+   },
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Tilebreak -TilebreakLaunchRoute home -TilebreakStillTitle 1 {locale_args}"
+    }
+   ],
+   "settle": true
+  }
+ ]
+}

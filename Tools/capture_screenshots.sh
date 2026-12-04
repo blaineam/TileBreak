@@ -85,7 +85,7 @@ for devs in json.load(sys.stdin)['devices'].values():
     echo "$udid"
 }
 
-OUT_DIR="$PROJECT_ROOT/screenshots"
+OUT_DIR="${SHOTS_OUT:-$PROJECT_ROOT/screenshots}"
 # NB: only the per-device output dirs are cleared (below), not the whole
 # screenshots/ tree — sibling assets like "App Store Screenshots/" must survive.
 
