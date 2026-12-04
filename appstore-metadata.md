@@ -39,8 +39,7 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-Optimized for iPhone Duo. Open or folded, Tilebreak now makes the most of the screen: on a wide canvas such as the unfolded inner display, the game splits into two columns, with your stats and the Hint, Undo, Shuffle and Pause buttons on the left and a larger board beside them. Achievements and High Scores switch to two columns too, and the same layout works on an iPad held sideways.
-• Fixed a crash when resuming a damaged saved game.
+New: Play with friends. Tap the new button on the home screen, create a game and share the invite link or QR code. Friends join with a tap, no account needed. Play Co-op on one shared board, where everyone makes pairs together, or Race to clear an identical board first. A live scoreboard shows how everyone is doing, and anyone who joins late or drops out can rejoin. Friend games are not recorded, so your high scores, achievements and saved games stay as they were.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
