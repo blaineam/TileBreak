@@ -28,3 +28,5 @@ Tilebreak[[:space:]]*.xcodeproj/
 Packages/
 Package.resolved
 .build/
+
+soren-artifacts/
