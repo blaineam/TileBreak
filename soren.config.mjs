@@ -8,9 +8,8 @@
 // Tilebreak/App/UITestMode.swift). Its iPad-only rotation tests skip on
 // the iPhone.
 //
-// Simulators are picked by UDID, not name: this machine has two
-// "iPhone 17 Pro" and two "iPad Pro 13-inch (M5)" iOS 27 simulators, and
-// soren's best-effort `simctl boot <name>` could start the wrong one.
+// The iPhone suites name a per-app simulator, which Soren maps to its pooled
+// device. The iPad ones are picked by UDID.
 export default {
   name: 'Tilebreak',
   suites: {
@@ -22,8 +21,8 @@ export default {
       buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
-      // iPhone 17 Pro, iOS 27.0
-      destination: 'platform=iOS Simulator,id=D2C65898-4792-4779-AF15-FAD0F363DA53',
+      // Soren gives a per-app name the pooled iPhone 17 Pro.
+      destination: 'platform=iOS Simulator,name=Tilebreak UI iPhone 17 Pro',
       xcodegen: true,
       extraArgs: ['-only-testing:TilebreakTests', '-parallel-testing-enabled', 'NO'],
       description: 'TilebreakTests unit suite on iPhone simulator',
@@ -45,8 +44,8 @@ export default {
       buildGroup: 'ios',   // one compile shared by ios, ipad, ui, ui-ipad (same scheme, platform, signing)
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
-      // iPhone 17 Pro, iOS 27.0
-      destination: 'platform=iOS Simulator,id=D2C65898-4792-4779-AF15-FAD0F363DA53',
+      // Soren gives a per-app name the pooled iPhone 17 Pro.
+      destination: 'platform=iOS Simulator,name=Tilebreak UI iPhone 17 Pro',
       xcodegen: true,
       extraArgs: ['-only-testing:TilebreakUITests', '-parallel-testing-enabled', 'NO'],
       description: 'TilebreakUITests XCUITest suite on iPhone simulator',
