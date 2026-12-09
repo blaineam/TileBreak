@@ -52,7 +52,8 @@ enum TilebreakMsg: GameMessage, Equatable {
     /// JS may hand numbers over as doubles (`1000` vs `1000.0`); accept either.
     private static func int(_ c: KeyedDecodingContainer<K>, _ key: K) -> Int? {
         if let i = try? c.decodeIfPresent(Int.self, forKey: key) { return i }
-        if let d = try? c.decodeIfPresent(Double.self, forKey: key) { return Int(d) }
+        // `Int(d)` traps on NaN/inf/out-of-range, so a crafted 1e300 from a peer would crash us.
+        if let d = try? c.decodeIfPresent(Double.self, forKey: key) { return Int(exactly: d.rounded(.towardZero)) }
         return nil
     }
 

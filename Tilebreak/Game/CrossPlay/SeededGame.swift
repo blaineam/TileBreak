@@ -189,7 +189,13 @@ struct SeededGame: Sendable {
               let rows = root["tiles"] as? [[[String: Any]]] else { return false }
         let layout = LayoutCatalog.layout(for: lid)
         let slots = Set(layout.positions)
-        func int(_ d: [String: Any], _ k: String) -> Int? { (d[k] as? NSNumber)?.intValue }
+        func int(_ d: [String: Any], _ k: String) -> Int? {
+            // Reject non-integral / out-of-range doubles instead of letting NSNumber truncate them.
+            guard let n = d[k] as? NSNumber else { return nil }
+            let v = n.doubleValue
+            guard v.isFinite, v >= -9e15, v <= 9e15 else { return nil }
+            return n.intValue
+        }
         func readTile(_ d: [String: Any]) -> Tile? {
             guard let id = int(d, "id"), let rank = int(d, "rank"), let s = d["suit"] as? String,
                   let suit = Tile.Suit(rawValue: s) else { return nil }
@@ -231,7 +237,7 @@ struct SeededGame: Sendable {
         shufflesUsed = int(root, "shuffles_used") ?? 0; lastAward = int(root, "last_award") ?? 0
         shuffleGeneration = int(root, "shuffle_generation") ?? 0; undoGeneration = int(root, "undo_generation") ?? 0
         didWin = root["did_win"] as? Bool ?? false; didDeadlock = root["did_deadlock"] as? Bool ?? false
-        lastMatchMs = UInt64((root["last_match_ms"] as? NSNumber)?.int64Value ?? 0)
+        lastMatchMs = UInt64(max(0, int(root, "last_match_ms") ?? 0))
         history = hist
         return true
     }

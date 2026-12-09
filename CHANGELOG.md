@@ -4,6 +4,9 @@ All notable changes to Tilebreak are documented here.
 
 ## [Unreleased]
 
+### Security
+- Play with friends: a crafted message from another player (an absurdly large number in a move, or a negative timestamp in a board snapshot) could crash the app. Such values are now rejected instead.
+
 ### Added
 - **Play with friends.** A new button on the home screen opens an
   invite-by-link lobby: create a game, share the link or QR code, and
