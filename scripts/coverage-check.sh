@@ -115,6 +115,8 @@ EXCLUDE = [
     # GitHub); its sources are not Tilebreak app logic and only appear in
     # the report nondeterministically depending on checkout location.
     "*/MillerKit/*", "*/SourcePackages/*", "*/checkouts/*",
+    # Sibling Tether package (TetherKit, with its own tests) is shared cross-play transport, not Tilebreak app logic.
+    "*/Tether/swift/*",
 ]
 files = {}
 for t in d["targets"]:
