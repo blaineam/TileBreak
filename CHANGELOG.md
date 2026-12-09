@@ -2,7 +2,7 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [Unreleased]
+## [1.5.6] - 2026-12-09
 
 ### Security
 - Play with friends: a crafted message from another player (an absurdly large number in a move, or a negative timestamp in a board snapshot) could crash the app. Such values are now rejected instead.

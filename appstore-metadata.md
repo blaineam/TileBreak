@@ -39,7 +39,7 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-New: Play with friends. Tap the new button on the home screen, create a game and share the invite link or QR code. Friends join with a tap, no account needed. Play Co-op on one shared board, where everyone makes pairs together, or Race to clear an identical board first. A live scoreboard shows how everyone is doing, and anyone who joins late or drops out can rejoin. Friend games are not recorded, so your high scores, achievements and saved games stay as they were.
+Security and stability: Tilebreak now safely rejects crafted or damaged messages from other players in Play with friends, so another player can no longer crash your game. A damaged saved game with impossible values is also repaired when you resume it.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
