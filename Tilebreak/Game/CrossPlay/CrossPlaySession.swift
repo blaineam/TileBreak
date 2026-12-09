@@ -243,7 +243,7 @@ final class CrossPlaySession {
             guard from == hostId, let s = CrossPlaySetup(b) else { return }
             _ = begin(s, state: b.state, seq: b.seq ?? 0, t: b.t ?? 0,
                       counts: Self.intKeyed(b.counts))
-        case .tryOp(let op, let id, let a, let b):
+        case .tryOp(let op, _, let a, let b):
             guard isHost, setup?.mode == .coop, game != nil else { return }
             let act: CrossPlayAction?
             switch op {
