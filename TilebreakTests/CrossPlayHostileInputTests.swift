@@ -48,7 +48,7 @@ final class CrossPlayHostileInputTests: XCTestCase {
     }
 
     /// A damaged saved_game.json (huge / non-finite counters) must restore to sane values, not trap later.
-    func testRestoredSaveClampsHostileCounters() throws {
+    @MainActor func testRestoredSaveClampsHostileCounters() throws {
         let slots = LayoutCatalog.layout(for: .garden).positions
         let saved = SavedGame(layoutId: .garden, rulesRaw: MatchRules.american.rawValue, elapsedSeconds: 1e300,
                               score: Int.max, combo: Int.max, bestCombo: Int.max, matches: Int.min,
