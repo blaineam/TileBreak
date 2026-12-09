@@ -86,7 +86,7 @@ struct FriendsPlayView: View {
     /// Frozen finish time for the local board, so the HUD stops once it is over.
     private var finishedMs: UInt64? {
         guard let g = game, g.isOver, session.mode == .race else { return nil }
-        return session.progress[session.meId].map { UInt64($0.time) }
+        return session.progress[session.meId].map { UInt64(max(0, $0.time)) }
     }
 
     private func stat(_ label: LocalizedStringKey, _ value: String, id: String) -> some View {
@@ -112,7 +112,7 @@ struct FriendsPlayView: View {
                 ForEach(raceRows) { r in
                     let pr = r.progress
                     row(name: model.name(for: r.id), me: r.id == model.lobby.myId,
-                        trailing: pr.won ? Text("Cleared \(fmt(UInt64(pr.time)))")
+                        trailing: pr.won ? Text("Cleared \(fmt(UInt64(max(0, pr.time))))")
                             : pr.deadlocked ? Text("Stuck") : Text("\(pr.remaining) left"),
                         fraction: 1 - Double(pr.remaining) / total, tint: pr.won ? .green : Self.accent2)
                 }
@@ -223,7 +223,7 @@ struct FriendsPlayView: View {
                             HStack {
                                 Text(verbatim: "\(i + 1). \(model.name(for: r.id))").font(.footnote.weight(.medium)).lineLimit(1)
                                 Spacer()
-                                (r.progress.won ? Text(verbatim: fmt(UInt64(r.progress.time))) : Text("\(r.progress.remaining) left"))
+                                (r.progress.won ? Text(verbatim: fmt(UInt64(max(0, r.progress.time)))) : Text("\(r.progress.remaining) left"))
                                     .font(.footnote.monospacedDigit()).foregroundStyle(.white.opacity(0.7))
                             }
                         }

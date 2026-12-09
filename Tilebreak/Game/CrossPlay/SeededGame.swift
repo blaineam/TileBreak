@@ -206,7 +206,8 @@ struct SeededGame: Sendable {
             return Position(x: x, y: y, z: z)
         }
         func readPlaced(_ any: Any?) -> PlacedTile? {
-            guard let a = any as? [[String: Any]], a.count == 2, let p = readPos(a[0]), let t = readTile(a[1]) else { return nil }
+            guard let a = any as? [[String: Any]], a.count == 2, let p = readPos(a[0]), slots.contains(p),
+                  let t = readTile(a[1]) else { return nil }
             return PlacedTile(tile: t, position: p)
         }
         var tiles: [Position: Tile] = [:]

@@ -57,6 +57,11 @@ enum TilebreakMsg: GameMessage, Equatable {
         return nil
     }
 
+    /// A count or duration from a peer: 0 when missing, negative or absurd (so it is always safe to widen to `UInt64`).
+    private static func nonNegative(_ c: KeyedDecodingContainer<K>, _ key: K) -> Int {
+        min(max(0, int(c, key) ?? 0), 1_000_000_000_000)
+    }
+
     private static func body(_ c: KeyedDecodingContainer<K>) throws -> Body {
         Body(seed: try c.decode(String.self, forKey: .seed), layout: try c.decode(String.self, forKey: .layout),
              rules: try c.decode(String.self, forKey: .rules), mode: try c.decode(String.self, forKey: .mode),
@@ -80,10 +85,11 @@ enum TilebreakMsg: GameMessage, Equatable {
                           t: t, by: by, hash: try c.decode(String.self, forKey: .h))
         case "tb-sync": self = .sync
         case "tb-prog":
-            self = .prog(Progress(remaining: Self.int(c, .r) ?? 0, score: Self.int(c, .s) ?? 0,
-                                  matches: Self.int(c, .m) ?? 0, won: (try? c.decodeIfPresent(Bool.self, forKey: .w)) ?? false,
+            // Peer-supplied: a negative time/count would trap the `UInt64(...)` formatting in the UI.
+            self = .prog(Progress(remaining: Self.nonNegative(c, .r), score: Self.int(c, .s) ?? 0,
+                                  matches: Self.nonNegative(c, .m), won: (try? c.decodeIfPresent(Bool.self, forKey: .w)) ?? false,
                                   deadlocked: (try? c.decodeIfPresent(Bool.self, forKey: .d)) ?? false,
-                                  time: Self.int(c, .t) ?? 0))
+                                  time: Self.nonNegative(c, .t)))
         case let other: self = .unknown(other)
         }
     }
