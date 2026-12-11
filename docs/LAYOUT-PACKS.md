@@ -1,0 +1,77 @@
+# Tilebreak Layout Packs: design and 24-pack roadmap
+
+Status: DESIGN for owner review (2026-12-10). Nothing here is built yet.
+Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Animals) already exists on branch `game-packs` and stays as is.
+
+## 1. Product model
+
+- A **Layout Pack** is a themed bundle: **6 layouts** (3 Arcade, 3 Classic), its own **music** (scale, tempo, timbre) and its own **background**, all sharing one theme. The shapes are tile arrangements that form the theme (a koi pond, a rocket, a pagoda).
+- **Buy one pack, own it forever**: one non-consumable per pack, `com.blainemiller.Tilebreak.pack.<slug>`, about $1.99 (owner to confirm). Family-shareable.
+- **Player Won subscription** unlocks **every pack, including ones released later, while subscribed**. Cancel and the packs that were only unlocked by the subscription lock again; packs bought outright stay. Subscription only, no lifetime (owner rule). A player who just wants a few packs never needs the subscription.
+- Rule in code: `isUnlocked(pack) = owns(pack) || suite.covers(Tilebreak)` (the Suite adapter ORs in; see the `PackEntitlementSource` seam in `Store/`).
+- The free app keeps today's 18 layouts, 6 themes and every mode. Packs are extras only: no consumables, no timers, no ads, no dark patterns. Every paywall carries the optional-support note (9 locales).
+- Quarterly cadence: new packs ship about every quarter. Each release is only data (see section 3) plus store copy, no new engine work.
+
+## 2. Behaviour details (decisions to confirm)
+
+1. **Friends games:** a host can start any layout they own; guests play it without owning it (the pack is "borrowed" for that game), then see a "Get this pack" prompt afterwards. This is the best organic teaser and keeps cross-play unblocked. Needs the Tether work (project_tether_crossplay) to carry the layout in the invite; the Rust core and Android port must know the same layouts.
+2. **Lapse:** a saved game on a now-locked layout stays visible and can be finished; starting a new one shows the pack sheet. High scores, bests and achievements earned stay.
+3. **Leaderboards and achievements:** Game Center boards are already pooled per mode (not per layout), so new layouts need no new boards. "Clear every layout" achievements would count only owned/earned layouts; do not add per-pack achievements until the owner decides.
+4. **Previews:** every locked pack shows its shapes, plays its music for a few seconds and previews its background before purchase. Locked layouts can be browsed, not played.
+5. **Music and backgrounds** unlock together with the layouts, per pack. The pack theme also appears in the in-game theme list while owned.
+6. **Pricing check** before launch: pack price vs the subscription price (so 4+ packs makes the sub the better deal) and whether a one-time "Starter 3-pack" is wanted. No lifetime all-packs bundle (would undercut the sub).
+
+## 3. Engineering plan (template, then the other games reuse it)
+
+1. `Layout.ID` is a closed enum with hand-written position code. Move to a **string-keyed layout registry** loaded from data (ASCII layer masks, the format `Layout.mask(_:z:)` already uses), one JSON per pack: `{slug, name, layouts:[{id, mode, layers}], music, background}`. The Rust core, WASM build and Android read the same JSON so layouts cannot drift.
+2. A **layout validator** (Soren unit suite) that, for every layout in every pack: has an even tile count that matches its mode, positions are legal and unique, the solver finds a solvable deal for 200 seeds, the golden vectors agree between Swift and Rust.
+3. `PackStore` (StoreKit products fetched together, one `Transaction.currentEntitlements` pass) + `PackSheet` (grid of packs with preview, price, restore, support note) + Suite adapter caching `covers(bundleID:)`.
+4. Music: reuse `MusicCharacter` (mode, root, tempo, timbre) as data per pack; background: procedural gradient + layered shapes (no bundled image assets, as today).
+5. Tests per pack data, store logic and UI (Soren `ios`/`ui` in the Hank guest). CHANGELOG and docs per release.
+6. Authoring tool: an in-repo script renders a pack's six layouts as PNG contact sheets for owner review before they ship.
+
+## 4. Release plan
+
+- **Launch (quarter 1):** Zen Garden, Ocean Deep, Cosmos, Enchanted Forest, Castle & Dragons, Tokyo Neon (6 packs, 36 layouts).
+- Then **2 packs per quarter** (about 2.5 years for the 24), timed to seasons (see the table). Owner can slow to 1 per quarter; the plan holds either way.
+
+## 5. The 24 packs
+
+Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Music = scale/instrument; background = what the board sits on.
+
+| # | Pack (slug) | Arcade layouts | Classic layouts | Music | Background | Season |
+|---|---|---|---|---|---|---|
+| 1 | Zen Garden (`zen`) | Koi, Lotus, Stone Lantern | Pagoda, Rock Garden, Torii Path | Koto and shakuhachi, pentatonic, slow | Raked sand and moss at dusk | Q1 |
+| 2 | Ocean Deep (`ocean`) | Jellyfish, Seahorse, Anchor | Whale, Shipwreck, Coral Reef | Muted pads and sonar pings, minor | Dark blue water with rising bubbles | Q1 |
+| 3 | Cosmos (`cosmos`) | Rocket, Saturn, Comet | Space Station, Galaxy Spiral, Moon Base | Synth arpeggios, airy and wide | Starfield and slow nebula | Q1 |
+| 4 | Enchanted Forest (`forest`) | Mushroom, Owl, Acorn | Great Oak, Fairy Ring, Deer Glade | Flute and harp, major pentatonic | Misty woods with fireflies | Q1 |
+| 5 | Castle and Dragons (`castle`) | Shield, Sword, Crown | Castle, Dragon, Drawbridge | Lute and low brass, modal | Stone hall with torchlight | Q1 |
+| 6 | Tokyo Neon (`neon`) | Vending Machine, Cat Sign, Ramen Bowl | Skyline, Shibuya Crossing, Tower | Synthwave, 100+ bpm | Rainy neon street | Q1 |
+| 7 | Desert Oasis (`desert`) | Palm, Camel, Scarab | Dunes, Caravan, Oasis Town | Oud and hand drums, phrygian feel | Warm dunes and heat shimmer | Q2 |
+| 8 | Arctic Aurora (`arctic`) | Penguin, Igloo, Snowflake | Polar Bear, Ice Shelf, Aurora Ribbon | Glass bells and soft strings | Night sky with aurora bands | Q2 |
+| 9 | Carnival (`carnival`) | Balloon, Ticket, Clown Hat | Ferris Wheel, Big Top, Carousel | Calliope and brass band, bouncy | Striped tent and string lights | Q2 |
+| 10 | Wild West (`west`) | Cactus, Boot, Sheriff Star | Saloon, Train, Canyon Bridge | Slide guitar and banjo | Sunset mesa | Q2 |
+| 11 | Jungle Temple (`jungle`) | Toucan, Idol, Vine | Stepped Temple, Waterfall, Serpent | Marimba and drums | Dense canopy and mist | Q3 |
+| 12 | Steampunk Workshop (`steam`) | Gear, Key, Goggles | Airship, Clock Tower, Locomotive | Music box and pizzicato | Brass pipes and amber gauges | Q3 |
+| 13 | Haunted Manor (`haunted`) | Bat, Pumpkin, Ghost | Manor, Graveyard, Cauldron | Theremin and low strings, minor | Moonlit fog | Q3 (autumn) |
+| 14 | Harvest Festival (`harvest`) | Apple, Scarecrow, Wheat | Barn, Windmill, Hay Maze | Fiddle and accordion | Golden field at dusk | Q3 (autumn) |
+| 15 | Winter Holidays (`winter`) | Mitten, Star, Gingerbread | Snow Village, Sleigh, Tree | Sleigh bells and celesta | Falling snow, warm windows | Q4 |
+| 16 | Pirate Cove (`pirate`) | Skull, Compass, Parrot | Galleon, Treasure Map, Lighthouse | Sea shanty and concertina | Moonlit cove | Q4 |
+| 17 | Ancient Egypt (`egypt`) | Ankh, Eye, Cat | Great Pyramid, Sphinx, Obelisk | Harp and reed pipe | Nile at sunrise | Q4 |
+| 18 | Mount Olympus (`olympus`) | Laurel, Lyre, Owl | Parthenon, Chariot, Colossus | Lyre and aulos, dorian | Marble steps in clouds | Q1 |
+| 19 | Viking Longship (`viking`) | Rune, Helm, Raven | Longship, Great Hall, Mountain Fjord | Drone and bone flute, deep | Fjord under northern lights | Q1 |
+| 20 | Dinosaur Valley (`dino`) | Egg, Footprint, Fern | T-Rex, Brachiosaurus, Volcano | Tribal drums, low and heavy | Volcanic jungle haze | Q2 |
+| 21 | Music Hall (`music`) | Note, Treble Clef, Violin | Grand Piano, Orchestra, Concert Hall | Chamber strings playing along | Velvet curtains and stage light | Q2 |
+| 22 | Toy Box (`toybox`) | Block, Robot, Kite | Train Set, Castle of Blocks, Rocking Horse | Toy piano and glockenspiel | Nursery shelves, soft colours | Q3 |
+| 23 | Alpine Village (`alpine`) | Edelweiss, Cowbell, Chalet | Matterhorn, Cable Car, Village Square | Yodel-free zither and horns | Snowy peaks at golden hour | Q4 |
+| 24 | Pixel Arcade (`pixel`) | Joystick, Heart, Invader | Pac Maze, Platformer Level, Boss Fight | 8-bit chiptune | CRT scanlines and pixel starfield | Q3 |
+
+(Names are working titles; every shape must pass the solvability validator and read clearly at phone size, so the actual shapes may change during authoring.)
+
+## 6. Open questions for the owner
+
+1. Pack price ($1.99?) and whether the first pack is free as a taste.
+2. Launch with 6 packs, or fewer, polished ones?
+3. Friends-game "borrow" rule (section 2.1): yes?
+4. Do the Cherry/Lantern/Cyber themes and Garden/Animals faces in the existing Collection stay a separate $2.99, or become part of pack #1?
+5. Other games get the same model (Zap, Pinline, Kern, Tri-Add, Ridgeshot, Parlor): per-game themed packs, or Tilebreak only for now?
