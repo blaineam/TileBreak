@@ -6,7 +6,8 @@ Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Ani
 ## 1. Product model
 
 - A **Layout Pack** is a themed bundle: **6 layouts** (3 Arcade, 3 Classic), its own **music** (scale, tempo, timbre) and its own **background**, all sharing one theme. The shapes are tile arrangements that form the theme (a koi pond, a rocket, a pagoda).
-- **Buy one pack, own it forever**: one non-consumable per pack, `com.blainemiller.Tilebreak.pack.<slug>`, about $1.99 (owner to confirm). Family-shareable.
+- **Buy one pack, own it forever**: one non-consumable per pack, `com.blainemiller.Tilebreak.pack.<slug>`, **$1.99** (owner decision 2026-12-10). Family-shareable.
+- **One free pack of your choice**: every player may claim any single pack for free, so they pick the one they want most. Stored as a claim (pack slug) in the keychain plus iCloud key-value store so it survives reinstall and syncs across devices; it is a one-time choice, shown in the pack sheet as "Choose your free pack". The claim is local entitlement only (no StoreKit product), and it is not changed once made. Player Won subscribers can still claim it, and keep that pack if they cancel.
 - **Player Won subscription** unlocks **every pack, including ones released later, while subscribed**. Cancel and the packs that were only unlocked by the subscription lock again; packs bought outright stay. Subscription only, no lifetime (owner rule). A player who just wants a few packs never needs the subscription.
 - Rule in code: `isUnlocked(pack) = owns(pack) || suite.covers(Tilebreak)` (the Suite adapter ORs in; see the `PackEntitlementSource` seam in `Store/`).
 - The free app keeps today's 18 layouts, 6 themes and every mode. Packs are extras only: no consumables, no timers, no ads, no dark patterns. Every paywall carries the optional-support note (9 locales).
@@ -19,7 +20,7 @@ Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Ani
 3. **Leaderboards and achievements:** Game Center boards are already pooled per mode (not per layout), so new layouts need no new boards. "Clear every layout" achievements would count only owned/earned layouts; do not add per-pack achievements until the owner decides.
 4. **Previews:** every locked pack shows its shapes, plays its music for a few seconds and previews its background before purchase. Locked layouts can be browsed, not played.
 5. **Music and backgrounds** unlock together with the layouts, per pack. The pack theme also appears in the in-game theme list while owned.
-6. **Pricing check** before launch: pack price vs the subscription price (so 4+ packs makes the sub the better deal) and whether a one-time "Starter 3-pack" is wanted. No lifetime all-packs bundle (would undercut the sub).
+6. **Pricing check** before launch: $1.99 pack price vs the subscription price (so 4+ packs makes the sub the better deal) and whether a one-time "Starter 3-pack" is wanted. No lifetime all-packs bundle (would undercut the sub).
 
 ## 3. Engineering plan (template, then the other games reuse it)
 
@@ -70,7 +71,7 @@ Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Mu
 
 ## 6. Open questions for the owner
 
-1. Pack price ($1.99?) and whether the first pack is free as a taste.
+1. ~~Pack price and a free pack~~ decided: $1.99, one free pack of the player's choice.
 2. Launch with 6 packs, or fewer, polished ones?
 3. Friends-game "borrow" rule (section 2.1): yes?
 4. Do the Cherry/Lantern/Cyber themes and Garden/Animals faces in the existing Collection stay a separate $2.99, or become part of pack #1?
