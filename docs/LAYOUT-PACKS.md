@@ -77,3 +77,13 @@ Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Mu
 3. ~~Friends-game borrow rule~~ decided: host only.
 4. Do the Cherry/Lantern/Cyber themes and Garden/Animals faces in the existing Collection stay a separate $2.99, or become part of pack #1?
 5. Other games get the same model (Zap, Pinline, Kern, Tri-Add, Ridgeshot, Parlor): per-game themed packs, or Tilebreak only for now?
+
+## 7. Freemium release procedure (owner: go, 2026-12-10)
+
+Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it goes freemium.
+1. Read the highest build number already in ASC (`/v1/builds?filter[app]=...&sort=-uploadedDate`). Set `CollectionAccess.firstPaidBuild` to that number + 1. Anyone who installed any earlier build paid and is grandfathered; any build from this one up is freemium. (Xcode Cloud stamps its run number over the committed build, so the freemium build's number is always at or above the threshold.)
+2. Push; let Xcode Cloud produce the freemium build; confirm its `preReleaseVersion` train and that its number is at or above the threshold.
+3. In ASC, create the pack IAPs (`create-iap.mjs`, attach review screenshots), then `rocket draft <app> <version>`, `rocket meta`, with store copy that labels paid features (2.3.2) and the optional-support note.
+4. `rocket submit <app> <version> --build <that run number>` so exactly that build is attached, never the newest by accident.
+5. Flip the base price to free with the same release (`rocket price <app> free --apply`), only when the owner approves the submission. Do not flip the price earlier: until the freemium build is live, new buyers must still get the paid app.
+6. After approval, verify on a clean device that a new free download is locked and an existing buyer keeps everything.
