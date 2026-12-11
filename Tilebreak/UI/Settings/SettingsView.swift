@@ -3,10 +3,30 @@ import SwiftUI
 import MillerKit
 struct SettingsView: View {
     @Bindable private var settings = GameSettings.shared
+    private let store = CollectionStore.shared
+    @State private var showCollection = false
     let onShowTutorial: () -> Void
 
     init(onShowTutorial: @escaping () -> Void = {}) {
         self.onShowTutorial = onShowTutorial
+    }
+
+    /// Picking a paid theme or face set while locked opens the sheet instead
+    /// of changing the setting.
+    private var themeSelection: Binding<Theme.ID> {
+        Binding(get: { settings.themeId }, set: { id in
+            if store.isUnlocked || CollectionAccess.isFree(id) { settings.themeId = id } else { showCollection = true }
+        })
+    }
+
+    private var faceSetSelection: Binding<TileFaceSet.ID> {
+        Binding(get: { settings.faceSetId }, set: { id in
+            if store.isUnlocked || CollectionAccess.isFree(id) { settings.faceSetId = id } else { showCollection = true }
+        })
+    }
+
+    private func lockedName(_ name: String, locked: Bool) -> String {
+        locked ? "\(name) 🔒" : name
     }
 
     var body: some View {
@@ -75,22 +95,24 @@ struct SettingsView: View {
                 }
 
                 Section("Theme") {
-                    Picker(selection: $settings.themeId) {
+                    Picker(selection: themeSelection) {
                         ForEach(Theme.ID.allCases, id: \.self) { id in
-                            Text(ThemeCatalog.theme(for: id).displayName).tag(id)
+                            Text(lockedName(ThemeCatalog.theme(for: id).displayName,
+                                            locked: !store.isUnlocked && !CollectionAccess.isFree(id))).tag(id)
                         }
                     } label: {
                         Text("Visual style")
                     }
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("settings.themePicker")
-                    ThemeSwatchRow(selected: $settings.themeId)
+                    ThemeSwatchRow(selected: themeSelection, unlocked: store.isUnlocked)
                 }
 
                 Section("Tile faces") {
-                    Picker(selection: $settings.faceSetId) {
+                    Picker(selection: faceSetSelection) {
                         ForEach(TileFaceSet.ID.allCases, id: \.self) { id in
-                            Text(TileFaceCatalog.set(for: id).displayName).tag(id)
+                            Text(lockedName(TileFaceCatalog.set(for: id).displayName,
+                                            locked: !store.isUnlocked && !CollectionAccess.isFree(id))).tag(id)
                         }
                     } label: {
                         Text("Face set")
@@ -102,6 +124,19 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("settings.faceSetSubtitle")
                     FacePreviewRow(faceSetId: settings.faceSetId, theme: settings.theme)
+                }
+
+                Section("Tilebreak Collection") {
+                    Button {
+                        showCollection = true
+                    } label: {
+                        Label(store.isUnlocked ? "Collection unlocked" : "Unlock the Collection",
+                              systemImage: store.isUnlocked ? "checkmark.seal.fill" : "sparkles")
+                    }
+                    .accessibilityIdentifier("settings.collection")
+                    Text("Optional. Three more themes and two more tile face sets. Every board and mode is free.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section("Feedback") {
@@ -147,6 +182,7 @@ struct SettingsView: View {
             }
             .scrollContentBackground(.hidden)
         }
+        .sheet(isPresented: $showCollection) { CollectionSheet(isPresented: $showCollection) }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -242,6 +278,7 @@ private struct TileFacePreview: View {
 /// Visual row of theme swatches; tap to switch.
 private struct ThemeSwatchRow: View {
     @Binding var selected: Theme.ID
+    let unlocked: Bool
 
     var body: some View {
         HStack(spacing: 10) {
@@ -260,7 +297,11 @@ private struct ThemeSwatchRow: View {
                                     .strokeBorder(theme.accentColor,
                                                   lineWidth: selected == id ? 3 : 1)
                             )
-                        if selected == id {
+                        if !unlocked && !CollectionAccess.isFree(id) {
+                            Image(systemName: "lock.fill")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(theme.accentColor)
+                        } else if selected == id {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 12, weight: .heavy))
                                 .foregroundStyle(theme.accentColor)

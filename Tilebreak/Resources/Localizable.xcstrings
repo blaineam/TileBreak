@@ -1838,6 +1838,64 @@
         }
       }
     },
+    "Cherry, Lantern and Cyber, each with its own music.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirsche, Laterne und Cyber, jeweils mit eigener Musik."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cherry, Lantern and Cyber, each with its own music."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cereza, Linterna y Cyber, cada uno con su propia música."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerise, Lanterne et Cyber, chacun avec sa propre musique."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciliegio, Lanterna e Cyber, ciascuno con la sua musica."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェリー、ランタン、サイバー。それぞれ専用の音楽付きです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "체리, 랜턴, 사이버. 각각 고유한 음악이 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cereja, Lanterna e Cyber, cada um com sua própria música."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "樱桃、灯笼和赛博，每款都有专属音乐。"
+          }
+        }
+      }
+    },
     "Chevron": {
       "localizations": {
         "de": {
@@ -3086,6 +3144,64 @@
         }
       }
     },
+    "Collection unlocked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung freigeschaltet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection unlocked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección desbloqueada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection débloquée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collezione sbloccata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コレクションをアンロック済み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컬렉션 잠금 해제됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coleção desbloqueada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏包已解锁"
+          }
+        }
+      }
+    },
     "Combo": {
       "localizations": {
         "de": {
@@ -3814,6 +3930,64 @@
         }
       }
     },
+    "Every board, mode, rule and leaderboard is free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Bretter, Modi, Regeln und Bestenlisten sind kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every board, mode, rule and leaderboard is free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los tableros, modos, reglas y clasificaciones son gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les plateaux, modes, règles et classements sont gratuits."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le tavole, modalità, regole e classifiche sono gratuite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての盤面、モード、ルール、ランキングは無料です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 보드, 모드, 규칙, 순위표는 무료입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os tabuleiros, modos, regras e rankings são gratuitos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有牌局、模式、规则和排行榜均免费。"
+          }
+        }
+      }
+    },
     "Face set": {
       "localizations": {
         "de": {
@@ -4434,6 +4608,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "花园"
+          }
+        }
+      }
+    },
+    "Garden and Animals. Classic and Icons stay free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garten und Tiere. Klassisch und Symbole bleiben kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garden and Animals. Classic and Icons stay free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardín y Animales. Clásico e Iconos siguen siendo gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardin et Animaux. Classique et Icônes restent gratuits."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giardino e Animali. Classico e Icone restano gratuiti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガーデンとアニマル。クラシックとアイコンは引き続き無料です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정원과 동물. 클래식과 아이콘은 계속 무료입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardim e Animais. Clássico e Ícones continuam gratuitos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "花园和动物。经典和图标继续免费。"
           }
         }
       }
@@ -6778,6 +7010,64 @@
         }
       }
     },
+    "No earlier purchase was found for this Apple Account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diesen Apple-Account wurde kein früherer Kauf gefunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No earlier purchase was found for this Apple Account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró ninguna compra anterior en esta cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun achat antérieur n'a été trouvé pour ce compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun acquisto precedente trovato per questo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Apple アカウントでは以前の購入が見つかりませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Apple 계정에서 이전 구입 내역을 찾을 수 없습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma compra anterior foi encontrada nesta Conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到此 Apple 账户的先前购买记录。"
+          }
+        }
+      }
+    },
     "No moves left": {
       "localizations": {
         "de": {
@@ -6934,6 +7224,64 @@
         }
       }
     },
+    "Nothing else changes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonst ändert sich nichts"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing else changes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada más cambia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d'autre ne change"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nient'altro cambia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかは何も変わりません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그 외에는 달라지는 것이 없습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada mais muda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他一切不变"
+          }
+        }
+      }
+    },
     "On a Roll": {
       "localizations": {
         "de": {
@@ -6982,6 +7330,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "势如破竹"
+          }
+        }
+      }
+    },
+    "One purchase, yours on every device signed in to your Apple Account. No subscription.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal kaufen und auf jedem Gerät mit deinem Apple-Account nutzen. Kein Abo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One purchase, yours on every device signed in to your Apple Account. No subscription."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una sola compra, tuya en todos los dispositivos con tu cuenta de Apple. Sin suscripción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul achat, valable sur tous les appareils connectés à votre compte Apple. Sans abonnement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo acquisto, valido su ogni dispositivo con il tuo account Apple. Nessun abbonamento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1回の購入で、Apple アカウントでサインインしているすべてのデバイスで使えます。サブスクリプションではありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 구매하면 Apple 계정으로 로그인한 모든 기기에서 사용할 수 있습니다. 구독이 아닙니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma única compra, válida em todos os dispositivos com sua Conta Apple. Sem assinatura."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次购买，在登录同一 Apple 账户的所有设备上使用。无需订阅。"
           }
         }
       }
@@ -7086,6 +7492,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "只能选空闲的牌"
+          }
+        }
+      }
+    },
+    "Optional. Three more themes and two more tile face sets. Every board and mode is free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Drei weitere Designs und zwei weitere Steinmotive. Alle Bretter und Modi sind kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Three more themes and two more tile face sets. Every board and mode is free."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Tres temas más y dos juegos de caras de ficha más. Todos los tableros y modos son gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. Trois thèmes de plus et deux jeux de faces de tuiles de plus. Tous les plateaux et modes sont gratuits."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Tre temi in più e due set di facce delle tessere in più. Tutte le tavole e le modalità sono gratuite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オプションです。テーマ 3 種類とタイル柄 2 種類が追加されます。すべての盤面とモードは無料です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 사항입니다. 테마 3개와 타일 면 세트 2개가 추가됩니다. 모든 보드와 모드는 무료입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Mais três temas e mais dois conjuntos de faces de peças. Todos os tabuleiros e modos são gratuitos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选。额外提供三款主题和两套牌面。所有牌局和模式均免费。"
           }
         }
       }
@@ -8490,6 +8954,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新开始"
+          }
+        }
+      }
+    },
+    "Restore Purchase": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchase"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer l'achat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina acquisto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구입 복원"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买"
           }
         }
       }
@@ -10262,6 +10784,64 @@
         }
       }
     },
+    "The Collection is completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sammlung ist völlig optional. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn dir Tilebreak nützlich ist, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Collection is completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La colección es totalmente opcional. Tilebreak es una de más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo y actualización de software. Si Tilebreak te resulta útil, se agradece, y la app gratuita sigue siendo gratuita de todos modos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La collection est entièrement facultatif. Tilebreak fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctions et les correctifs que chaque nouvel appareil et chaque mise à jour logicielle exigent. Si Tilebreak vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La collezione è del tutto facoltativo. Tilebreak è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Se Tilebreak ti è utile, è apprezzato, e l'app gratuita resta gratuita in ogni caso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コレクション はまったく任意です。Tilebreak は、1 人が空き時間に保守している 24 以上のアプリのひとつで、生活できるほどの収益にはなっていません。ご支援は、新機能の開発や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。Tilebreak が役に立つと感じたら、応援していただけると嬉しいです。無料版はこれからも無料のままです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컬렉션는 전적으로 선택 사항입니다. Tilebreak는 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 이을 만큼의 수입은 되지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기 및 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Tilebreak가 유용하다면 응원해 주시면 감사하겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Coleção é totalmente opcional. O Tilebreak é um de mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o bastante para viver. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Se o Tilebreak for útil para você, agradecemos, e o app gratuito continua gratuito de qualquer forma."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏包 完全是可选的。Tilebreak 是由一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Tilebreak 有用，我们非常感谢；无论如何，免费版都会一直免费。"
+          }
+        }
+      }
+    },
     "The full 144-tile board": {
       "localizations": {
         "de": {
@@ -10366,6 +10946,64 @@
         }
       }
     },
+    "Three more themes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drei weitere Designs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three more themes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tres temas más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois thèmes de plus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tre temi in più"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーマが 3 種類追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테마 3개 추가"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais três temas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "额外三款主题"
+          }
+        }
+      }
+    },
     "Tile faces": {
       "localizations": {
         "de": {
@@ -10420,6 +11058,122 @@
     },
     "Tilebreak": {
       "shouldTranslate": false
+    },
+    "Tilebreak Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak-Sammlung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak Collection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colección Tilebreak"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection Tilebreak"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collezione Tilebreak"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak コレクション"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak 컬렉션"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coleção Tilebreak"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak 收藏包"
+          }
+        }
+      }
+    },
+    "Tilebreak Collection is unlocked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tilebreak-Sammlung ist freigeschaltet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak Collection is unlocked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La colección Tilebreak está desbloqueada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La collection Tilebreak est débloquée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La collezione Tilebreak è sbloccata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak コレクションはアンロック済みです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak 컬렉션이 잠금 해제되었습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A coleção Tilebreak está desbloqueada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilebreak 收藏包已解锁"
+          }
+        }
+      }
     },
     "Time": {
       "localizations": {
@@ -10993,6 +11747,64 @@
         }
       }
     },
+    "Two more tile face sets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei weitere Steinmotive"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two more tile face sets"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos juegos de caras de ficha más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux jeux de faces de tuiles de plus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due set di facce delle tessere in più"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイル柄が 2 種類追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "타일 면 세트 2개 추가"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais dois conjuntos de faces de peças"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "额外两套牌面"
+          }
+        }
+      }
+    },
     "Unbroken": {
       "localizations": {
         "de": {
@@ -11093,6 +11905,122 @@
           "stringUnit": {
             "state": "translated",
             "value": "撤销"
+          }
+        }
+      }
+    },
+    "Unlock the Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung freischalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock the Collection"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear la colección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer la collection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca la collezione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コレクションをアンロック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "컬렉션 잠금 해제"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear a coleção"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁收藏包"
+          }
+        }
+      }
+    },
+    "Unlock the Collection for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung für %@ freischalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock the Collection for %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear la colección por %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer la collection pour %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca la collezione per %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コレクションを %@ でアンロック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 컬렉션 잠금 해제"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear a coleção por %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %@ 解锁收藏包"
           }
         }
       }

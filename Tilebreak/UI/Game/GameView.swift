@@ -278,6 +278,11 @@ struct GameView: View {
         .onChange(of: settings.faceSetId) { _, _ in
             scene.populate(with: game.board, theme: settings.theme, faceSet: settings.faceSet)
         }
+        .onChange(of: CollectionStore.shared.isUnlocked) { _, _ in
+            // The Collection was bought, restored or refunded: re-skin the board.
+            scene.populate(with: game.board, theme: settings.theme, faceSet: settings.faceSet)
+            MusicEngine.shared.updateTheme(settings.theme)
+        }
         .onChange(of: settings.activeLayoutId) { _, _ in
             // Layout change is a fresh game by definition — applies live.
             restart()

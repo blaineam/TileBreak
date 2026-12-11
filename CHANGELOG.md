@@ -5,6 +5,16 @@ All notable changes to Tilebreak are documented here.
 ## [Unreleased]
 
 ### Added
+- **Tilebreak Collection (optional, one-time).** The Cherry, Lantern and
+  Cyber themes and the Garden and Animals tile faces are now an optional
+  one-time purchase. Everything else is free: every board, mode, rule,
+  leaderboard and cross-play game, plus the Ivory, Jade and Midnight themes
+  and the Classic and Icons faces. Anyone who installed before the
+  Collection existed keeps everything. Nothing is consumable, there are no
+  timers and no ads; the sheet says plainly that it is optional and what it
+  funds. A saved paid choice falls back to a free one if the purchase is
+  refunded, without losing the choice. Entitlement sits behind a small
+  `PackEntitlementSource` so the Player Won bundle can unlock it later.
 - **Play with friends.** A new button on the home screen opens an
   invite-by-link lobby: create a game, share the link or QR code, and
   friends join from iOS or any browser (an Android phone needs nothing

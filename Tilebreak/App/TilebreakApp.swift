@@ -35,6 +35,7 @@ struct TilebreakApp: App {
                 .tint(.yellow)
                 .environmentObject(rating)
                 .task { rating.recordLaunch() }
+                .task { CollectionStore.shared.start() }
         }
     }
 }
