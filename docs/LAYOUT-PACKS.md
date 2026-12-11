@@ -16,7 +16,7 @@ Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Ani
 
 ## 2. Behaviour details (decisions to confirm)
 
-1. **Friends games:** a host can start any layout they own; guests play it without owning it (the pack is "borrowed" for that game), then see a "Get this pack" prompt afterwards. This is the best organic teaser and keeps cross-play unblocked. Needs the Tether work (project_tether_crossplay) to carry the layout in the invite; the Rust core and Android port must know the same layouts.
+1. **Friends games (owner confirmed 2026-12-10):** only the game starter needs the pack. Paid settings are gated at creation, never for an invited player; guests join and play any layout the host owns without owning it, then see a "Get this pack" prompt afterwards. This is the best organic teaser and keeps cross-play unblocked. Needs the Tether work (project_tether_crossplay) to carry the layout in the invite; the Rust core and Android port must know the same layouts.
 2. **Lapse:** a saved game on a now-locked layout stays visible and can be finished; starting a new one shows the pack sheet. High scores, bests and achievements earned stay.
 3. **Leaderboards and achievements:** Game Center boards are already pooled per mode (not per layout), so new layouts need no new boards. "Clear every layout" achievements would count only owned/earned layouts; do not add per-pack achievements until the owner decides.
 4. **Previews:** every locked pack shows its shapes, plays its music for a few seconds and previews its background before purchase. Locked layouts can be browsed, not played.
@@ -74,6 +74,6 @@ Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Mu
 
 1. ~~Pack price and a free pack~~ decided: $1.99, one free pack of the player's choice.
 2. Launch with 6 packs, or fewer, polished ones?
-3. Friends-game "borrow" rule (section 2.1): yes?
+3. ~~Friends-game borrow rule~~ decided: host only.
 4. Do the Cherry/Lantern/Cyber themes and Garden/Animals faces in the existing Collection stay a separate $2.99, or become part of pack #1?
 5. Other games get the same model (Zap, Pinline, Kern, Tri-Add, Ridgeshot, Parlor): per-game themed packs, or Tilebreak only for now?
