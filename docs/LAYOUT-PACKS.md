@@ -10,6 +10,7 @@ Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Ani
 - **One free pack of your choice**: every player may claim any single pack for free, so they pick the one they want most. Stored as a claim (pack slug) in the keychain plus iCloud key-value store so it survives reinstall and syncs across devices; it is a one-time choice, shown in the pack sheet as "Choose your free pack". The claim is local entitlement only (no StoreKit product), and it is not changed once made. Player Won subscribers can still claim it, and keep that pack if they cancel.
 - **Player Won subscription** unlocks **every pack, including ones released later, while subscribed**. Cancel and the packs that were only unlocked by the subscription lock again; packs bought outright stay. Subscription only, no lifetime (owner rule). A player who just wants a few packs never needs the subscription.
 - Rule in code: `isUnlocked(pack) = owns(pack) || suite.covers(Tilebreak)` (the Suite adapter ORs in; see the `PackEntitlementSource` seam in `Store/`).
+- **No grandfathering** (owner decision 2026-12-10): content that was free before the paywalls ship is paid for everyone, existing players included. The free core is what stays free.
 - The free app keeps today's 18 layouts, 6 themes and every mode. Packs are extras only: no consumables, no timers, no ads, no dark patterns. Every paywall carries the optional-support note (9 locales).
 - Quarterly cadence: new packs ship about every quarter. Each release is only data (see section 3) plus store copy, no new engine work.
 

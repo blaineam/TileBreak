@@ -9,8 +9,8 @@ All notable changes to Tilebreak are documented here.
   Cyber themes and the Garden and Animals tile faces are now an optional
   one-time purchase. Everything else is free: every board, mode, rule,
   leaderboard and cross-play game, plus the Ivory, Jade and Midnight themes
-  and the Classic and Icons faces. Anyone who installed before the
-  Collection existed keeps everything. Nothing is consumable, there are no
+  and the Classic and Icons faces. Themes and faces that were
+  free before are part of the Collection now, for everyone. Nothing is consumable, there are no
   timers and no ads; the sheet says plainly that it is optional and what it
   funds. A saved paid choice falls back to a free one if the purchase is
   refunded, without losing the choice. Entitlement sits behind a small

@@ -7,8 +7,8 @@
 //  and Animals tile faces. Every board, mode, rule, score and Game Center
 //  feature is free. Nothing here touches gameplay, so cross-play stays fair.
 //
-//  People who installed before the Collection existed keep everything
-//  (grandfathered by the build they first installed, from AppTransaction).
+//  Owner decision (2026-12-10): there is NO grandfathering. Themes and tile
+//  faces that used to be free are paid for everyone once this ships.
 //
 
 import Foundation
@@ -21,25 +21,11 @@ enum CollectionAccess {
     /// App Store product id of the one-time pack.
     static let productID = "com.blainemiller.Tilebreak.collection"
 
-    /// The first build that sells the Collection. Anyone whose original
-    /// install was an earlier build had every theme and face set for free and
-    /// keeps them. Set to the first Xcode Cloud run number that ships the
-    /// paywall (build numbers are the XCC run number) BEFORE releasing.
-    static let firstPaidBuild = 40
-
     static let freeThemes: [Theme.ID] = [.ivory, .jade, .midnight]
     static let freeFaceSets: [TileFaceSet.ID] = [.classic, .symbols]
 
     static func isFree(_ theme: Theme.ID) -> Bool { freeThemes.contains(theme) }
     static func isFree(_ faceSet: TileFaceSet.ID) -> Bool { freeFaceSets.contains(faceSet) }
-
-    /// `AppTransaction.originalAppVersion` is the CFBundleVersion of the first
-    /// install on iOS. Unknown or unparsable means not grandfathered.
-    static func isGrandfathered(originalAppVersion: String?) -> Bool {
-        guard let raw = originalAppVersion,
-              let build = Int(raw.trimmingCharacters(in: .whitespaces)) else { return false }
-        return build < firstPaidBuild
-    }
 
     /// The theme to actually use for a saved choice. A saved paid theme
     /// (refund, or the entitlement not yet confirmed) falls back to the first
@@ -57,7 +43,6 @@ enum CollectionAccess {
 
 /// Where entitlement facts come from, so tests can drive the store.
 protocol CollectionEntitlementSource {
-    func originalAppVersion() async -> String?
     func hasVerifiedPurchase() async -> Bool
     func product() async -> Product?
     func purchase() async throws -> Bool
@@ -65,11 +50,6 @@ protocol CollectionEntitlementSource {
 }
 
 struct StoreKitCollectionSource: CollectionEntitlementSource {
-    func originalAppVersion() async -> String? {
-        guard case .verified(let tx)? = try? await AppTransaction.shared else { return nil }
-        return tx.originalAppVersion
-    }
-
     func hasVerifiedPurchase() async -> Bool {
         for await result in Transaction.currentEntitlements {
             if case .verified(let tx) = result,
@@ -104,7 +84,7 @@ struct StoreKitCollectionSource: CollectionEntitlementSource {
 final class CollectionStore {
     static let shared = CollectionStore()
 
-    /// Owned the pack, grandfathered, or covered by a bundle.
+    /// Owned the pack, or covered by a bundle.
     private(set) var isUnlocked: Bool
     private(set) var product: Product?
     private(set) var isWorking = false
@@ -161,9 +141,7 @@ final class CollectionStore {
         #if DEBUG
         if Self.hermeticUnlocked { setOwned(true); return }
         #endif
-        let grandfathered = CollectionAccess.isGrandfathered(originalAppVersion: await source.originalAppVersion())
-        let purchased = await source.hasVerifiedPurchase()
-        setOwned(grandfathered || purchased)
+        setOwned(await source.hasVerifiedPurchase())
         if product == nil { product = await source.product() }
     }
 
