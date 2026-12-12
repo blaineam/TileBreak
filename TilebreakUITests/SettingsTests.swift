@@ -139,34 +139,3 @@ final class SettingsTests: TilebreakUITestCase {
         waitForGame(left: 144)
     }
 }
-
-// MARK: - Collection (optional one-time pack)
-
-extension SettingsTests {
-    /// Free app: a paid theme opens the sheet; the note says it is optional; nothing changes.
-    func testPaidThemeOpensTheCollectionSheetWhenFree() {
-        launch(route: "settings", extraArgs: ["-TilebreakUITestFree", "1"])
-        waitFor(app.navigationBars["Settings"])
-        waitFor(app.buttons["settings.theme.cyber"]).tap()
-        waitFor(app.staticTexts["CollectionTitle"])
-        XCTAssertTrue(app.staticTexts["CollectionSupportNote"].exists)
-        XCTAssertTrue(app.staticTexts["CollectionSupportNote"].label.contains("completely optional"))
-        XCTAssertTrue(app.buttons["CollectionRestoreButton"].exists)
-        app.buttons["CollectionDoneButton"].tap()
-        waitFor(app.navigationBars["Settings"])
-    }
-
-    func testFreeThemeNeverOpensTheSheetWhenFree() {
-        launch(route: "settings", extraArgs: ["-TilebreakUITestFree", "1"])
-        waitFor(app.navigationBars["Settings"])
-        waitFor(app.buttons["settings.theme.jade"]).tap()
-        XCTAssertFalse(app.staticTexts["CollectionTitle"].waitForExistence(timeout: 2))
-    }
-
-    func testHermeticModeRunsUnlocked() {
-        launch(route: "settings")
-        waitFor(app.navigationBars["Settings"])
-        waitFor(app.buttons["settings.theme.cyber"]).tap()
-        XCTAssertFalse(app.staticTexts["CollectionTitle"].waitForExistence(timeout: 2))
-    }
-}

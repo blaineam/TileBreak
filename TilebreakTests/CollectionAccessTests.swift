@@ -3,56 +3,70 @@ import StoreKit
 @testable import Tilebreak
 
 final class CollectionAccessTests: XCTestCase {
-    func testFreeAndPaidSplit() {
-        XCTAssertEqual(Set(CollectionAccess.freeThemes), [.ivory, .jade, .midnight])
-        XCTAssertEqual(Set(CollectionAccess.freeFaceSets), [.classic, .symbols])
-        XCTAssertFalse(CollectionAccess.isFree(Theme.ID.cyber))
-        XCTAssertFalse(CollectionAccess.isFree(TileFaceSet.ID.animals))
-        // Every theme and face set is classified, and the free core is never empty.
-        XCTAssertTrue(Theme.ID.allCases.contains { CollectionAccess.isFree($0) })
+    func testProductIDsRoundTrip() {
+        XCTAssertEqual(CollectionAccess.productID(forPack: "zen"), "com.blainemiller.Tilebreak.pack.zen")
+        XCTAssertEqual(CollectionAccess.slug(forProductID: "com.blainemiller.Tilebreak.pack.zen"), "zen")
+        XCTAssertNil(CollectionAccess.slug(forProductID: CollectionAccess.collectionProductID))
+        XCTAssertEqual(CollectionAccess.allPackSlugs.count, 24)
+        XCTAssertEqual(Set(CollectionAccess.allPackSlugs).count, 24, "slugs are unique")
     }
 
-    func testGrandfathering() {
-        let first = CollectionAccess.firstPaidBuild
-        XCTAssertTrue(CollectionAccess.isGrandfathered(originalAppVersion: "1"))
-        XCTAssertTrue(CollectionAccess.isGrandfathered(originalAppVersion: String(first - 1)))
-        XCTAssertFalse(CollectionAccess.isGrandfathered(originalAppVersion: String(first)))
-        XCTAssertFalse(CollectionAccess.isGrandfathered(originalAppVersion: nil))
-        XCTAssertFalse(CollectionAccess.isGrandfathered(originalAppVersion: "1.0"), "an unparsable version must never unlock")
-        XCTAssertFalse(CollectionAccess.isGrandfathered(originalAppVersion: ""))
+    func testPackUnlockRules() {
+        let zen = CollectionAccess.productID(forPack: "zen")
+        func ok(_ slug: String, owned: Set<String> = [], covers: Bool = true, bundle: Bool = false, claim: String? = nil) -> Bool {
+            CollectionAccess.isPackUnlocked(slug: slug, ownedProductIDs: owned, collectionCovers: covers,
+                                            bundleActive: bundle, freeClaim: claim)
+        }
+        XCTAssertFalse(ok("zen"))
+        XCTAssertTrue(ok("zen", owned: [zen]))
+        XCTAssertFalse(ok("ocean", owned: [zen]), "one pack never unlocks another")
+        XCTAssertTrue(ok("ocean", owned: [CollectionAccess.collectionProductID]))
+        XCTAssertFalse(ok("ocean", owned: [CollectionAccess.collectionProductID], covers: false),
+                       "a pack released after the Collection's window is sold separately")
+        XCTAssertTrue(ok("ocean", bundle: true))
+        XCTAssertTrue(ok("ocean", claim: "ocean"))
+        XCTAssertFalse(ok("zen", claim: "ocean"))
     }
 
-    func testEffectiveFallsBackWithoutOverwriting() {
-        XCTAssertEqual(CollectionAccess.effective(theme: .cyber, unlocked: false), .ivory)
-        XCTAssertEqual(CollectionAccess.effective(theme: .cyber, unlocked: true), .cyber)
-        XCTAssertEqual(CollectionAccess.effective(theme: .jade, unlocked: false), .jade)
-        XCTAssertEqual(CollectionAccess.effective(faceSet: .garden, unlocked: false), .classic)
-        XCTAssertEqual(CollectionAccess.effective(faceSet: .garden, unlocked: true), .garden)
-        XCTAssertEqual(CollectionAccess.effective(faceSet: .symbols, unlocked: false), .symbols)
+    func testFreeClaimIsOneTimeAndValidated() {
+        XCTAssertEqual(CollectionAccess.claimFree(slug: "zen", existing: nil), "zen")
+        XCTAssertNil(CollectionAccess.claimFree(slug: "bogus", existing: nil))
+        XCTAssertEqual(CollectionAccess.claimFree(slug: "ocean", existing: "zen"), "zen", "never changes once made")
+    }
+
+    func testProductIDsToLoad() {
+        XCTAssertEqual(CollectionAccess.productIDs(shipped: ["zen"]),
+                       [CollectionAccess.collectionProductID, "com.blainemiller.Tilebreak.pack.zen"])
     }
 }
 
 private struct FakeSource: CollectionEntitlementSource {
-    var original: String?
-    var purchased = false
+    var owned: Set<String> = []
     var buyResult = true
-    func originalAppVersion() async -> String? { original }
-    func hasVerifiedPurchase() async -> Bool { purchased }
-    func product() async -> Product? { nil }
-    func purchase() async throws -> Bool { buyResult }
+    func ownedProductIDs() async -> Set<String> { owned }
+    func products(_ ids: [String]) async -> [Product] { [] }
+    func purchase(_ productID: String) async throws -> Bool { buyResult }
     func sync() async {}
 }
 
 private struct ActiveBundle: PackEntitlementSource { var isActive: Bool { true } }
 
+private final class MemoryClaim: FreeClaimStore {
+    var value: String?
+    func read() -> String? { value }
+    func write(_ slug: String) { value = slug }
+}
+
 @MainActor
 final class CollectionStoreTests: XCTestCase {
     private var defaults: UserDefaults!
     private var suite: String!
+    private var claim: MemoryClaim!
 
     override func setUp() async throws {
         suite = "CollectionStoreTests-\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suite)
+        claim = MemoryClaim()
     }
 
     override func tearDown() async throws {
@@ -60,61 +74,78 @@ final class CollectionStoreTests: XCTestCase {
     }
 
     private func make(_ source: FakeSource) -> CollectionStore {
-        CollectionStore(source: source, defaults: defaults)
+        CollectionStore(source: source, defaults: defaults, claimStore: claim)
     }
 
-    func testNewInstallStartsLockedAndStaysLocked() async {
-        let store = make(FakeSource(original: String(CollectionAccess.firstPaidBuild)))
-        XCTAssertFalse(store.isUnlocked)
+    func testNothingOwnedEverythingLocked() async {
+        let store = make(FakeSource())
         await store.refresh()
-        XCTAssertFalse(store.isUnlocked)
+        XCTAssertFalse(store.isUnlocked(pack: "zen"))
+        XCTAssertFalse(store.ownsCompleteCollection)
     }
 
-    func testGrandfatheredAndPurchasedUnlock() async {
-        let old = make(FakeSource(original: "5"))
-        await old.refresh()
-        XCTAssertTrue(old.isUnlocked)
-        let bought = make(FakeSource(original: "99", purchased: true))
-        await bought.refresh()
-        XCTAssertTrue(bought.isUnlocked)
+    func testBuyPackUnlocksOnlyThatPackAndCachesOffline() async {
+        let store = make(FakeSource())
+        await store.buy(pack: "zen")
+        XCTAssertTrue(store.isUnlocked(pack: "zen"))
+        XCTAssertFalse(store.isUnlocked(pack: "ocean"))
+        XCTAssertTrue(make(FakeSource()).isUnlocked(pack: "zen"), "cache keeps owned packs offline")
     }
 
-    func testBuyUnlocksAndCachesForOffline() async {
-        let store = make(FakeSource(original: "99"))
-        await store.buy()
-        XCTAssertTrue(store.isUnlocked)
-        // A fresh store with no network answer still starts unlocked from the cache.
-        XCTAssertTrue(make(FakeSource(original: nil)).isUnlocked)
+    func testCompleteCollectionUnlocksEveryPack() async {
+        let store = make(FakeSource())
+        await store.buyCompleteCollection()
+        XCTAssertTrue(store.ownsCompleteCollection)
+        for slug in CollectionAccess.allPackSlugs { XCTAssertTrue(store.isUnlocked(pack: slug)) }
     }
 
     func testFailedBuyStaysLocked() async {
-        let store = make(FakeSource(original: "99", buyResult: false))
-        await store.buy()
-        XCTAssertFalse(store.isUnlocked)
+        let store = make(FakeSource(buyResult: false))
+        await store.buy(pack: "zen")
+        XCTAssertFalse(store.isUnlocked(pack: "zen"))
     }
 
-    func testRestoreWithNothingShowsMessage() async {
-        let store = make(FakeSource(original: "99"))
-        await store.restore()
-        XCTAssertFalse(store.isUnlocked)
-        XCTAssertNotNil(store.message)
+    func testRestoreFindsPurchaseAndEmptyShowsMessage() async {
+        let empty = make(FakeSource())
+        await empty.restore()
+        XCTAssertNotNil(empty.message)
+        let owner = make(FakeSource(owned: [CollectionAccess.productID(forPack: "zen")]))
+        await owner.restore()
+        XCTAssertTrue(owner.isUnlocked(pack: "zen"))
+        XCTAssertNil(owner.message)
     }
 
     func testRefundRelocks() async {
-        let store = make(FakeSource(original: "99", purchased: true))
+        let store = make(FakeSource(owned: [CollectionAccess.productID(forPack: "zen")]))
         await store.refresh()
-        XCTAssertTrue(store.isUnlocked)
-        let refunded = CollectionStore(source: FakeSource(original: "99"), defaults: defaults)
+        XCTAssertTrue(store.isUnlocked(pack: "zen"))
+        let refunded = CollectionStore(source: FakeSource(), defaults: defaults, claimStore: claim)
         await refunded.refresh()
-        XCTAssertFalse(refunded.isUnlocked)
+        XCTAssertFalse(refunded.isUnlocked(pack: "zen"))
     }
 
-    func testBundleEntitlementUnlocksWithoutPurchase() {
-        let store = make(FakeSource(original: "99"))
-        XCTAssertFalse(store.isUnlocked)
+    func testFreeClaimOnceOnly() {
+        let store = make(FakeSource())
+        XCTAssertTrue(store.claimFreePack("ocean"))
+        XCTAssertFalse(store.claimFreePack("zen"), "the choice never changes")
+        XCTAssertTrue(store.isUnlocked(pack: "ocean"))
+        XCTAssertFalse(store.isUnlocked(pack: "zen"))
+        XCTAssertFalse(make(FakeSource()).claimFreePack("bogus"))
+    }
+
+    func testBundleUnlocksWithoutPurchaseAndDropsOnCancel() {
+        let store = make(FakeSource())
         store.bundles = [NoBundleEntitlement(), ActiveBundle()]
-        XCTAssertTrue(store.isUnlocked)
+        XCTAssertTrue(store.isUnlocked(pack: "zen"))
         store.bundles = [NoBundleEntitlement()]
-        XCTAssertFalse(store.isUnlocked)
+        XCTAssertFalse(store.isUnlocked(pack: "zen"), "packs only the subscription unlocked lock again")
+    }
+
+    func testOnlyTheStarterNeedsThePack() {
+        let store = make(FakeSource())
+        XCTAssertTrue(store.canStartGame(usingPack: nil), "base layouts always start")
+        XCTAssertFalse(store.canStartGame(usingPack: "zen"))
+        store.bundles = [ActiveBundle()]
+        XCTAssertTrue(store.canStartGame(usingPack: "zen"))
     }
 }

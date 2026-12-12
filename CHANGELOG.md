@@ -5,16 +5,17 @@ All notable changes to Tilebreak are documented here.
 ## [Unreleased]
 
 ### Added
-- **Tilebreak Collection (optional, one-time).** The Cherry, Lantern and
-  Cyber themes and the Garden and Animals tile faces are now an optional
-  one-time purchase. Everything else is free: every board, mode, rule,
-  leaderboard and cross-play game, plus the Ivory, Jade and Midnight themes
-  and the Classic and Icons faces. Themes and faces that were
-  free before are part of the Collection now, for everyone. Nothing is consumable, there are no
-  timers and no ads; the sheet says plainly that it is optional and what it
-  funds. A saved paid choice falls back to a free one if the purchase is
-  refunded, without losing the choice. Entitlement sits behind a small
-  `PackEntitlementSource` so the Player Won bundle can unlock it later.
+- **Layout packs and the Complete Collection (optional, one-time, store
+  code only).** Tilebreak stays a paid app; everything in it today (all
+  layouts, themes, tile faces and modes) stays included for everyone. New
+  themed layout packs, each with its own music and background, will be sold
+  as one-time purchases ($1.99 each), with the Complete Collection ($14.99)
+  covering the packs of its window and one free pack of your choice. Nothing
+  is consumable, there are no timers and no ads. Only the player who starts a
+  friends game needs a pack; invited players always join free. Entitlement
+  sits behind a small `PackEntitlementSource` so the Player Won bundle can
+  unlock packs later. No pack content ships in this entry, so the store is
+  not reachable from the app yet.
 - **Play with friends.** A new button on the home screen opens an
   invite-by-link lobby: create a game, share the link or QR code, and
   friends join from iOS or any browser (an Android phone needs nothing

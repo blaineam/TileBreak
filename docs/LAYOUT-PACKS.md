@@ -1,7 +1,8 @@
 # Tilebreak Layout Packs: design and 24-pack roadmap
 
-Status: DESIGN for owner review (2026-12-10). Nothing here is built yet.
-Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Animals) already exists on branch `game-packs` and stays as is.
+Status: DESIGN, updated 2026-12-12 for the owner's paid-base decision. The store seam is built on branch `game-packs`; no pack content yet.
+
+**Owner decision 2026-12-12: Tilebreak stays a PAID app**. Packs are additional in-app purchases: **$1.99 each** and a **Complete Collection at $14.99 one-time** (headline offer). Revisit a free base app only after real pack sales data. This supersedes the freemium plan below: there is no base price flip, no grandfathering code and no `firstPaidBuild`. The old Cherry/Lantern/Cyber themes and Garden/Animals faces stay in the base app for everyone (the $2.99 Collection draft is dropped). Sections 1 and 7 below that describe a free base or grandfathering are superseded by this note.
 
 ## 1. Product model
 
@@ -10,8 +11,8 @@ Related: the optional cosmetic **Collection** (Cherry/Lantern/Cyber + Garden/Ani
 - **One free pack of your choice**: every player may claim any single pack for free, so they pick the one they want most. Stored as a claim (pack slug) in the keychain plus iCloud key-value store so it survives reinstall and syncs across devices; it is a one-time choice, shown in the pack sheet as "Choose your free pack". The claim is local entitlement only (no StoreKit product), and it is not changed once made. Player Won subscribers can still claim it, and keep that pack if they cancel.
 - **Player Won subscription** unlocks **every pack, including ones released later, while subscribed**. Cancel and the packs that were only unlocked by the subscription lock again; packs bought outright stay. Subscription only, no lifetime (owner rule). A player who just wants a few packs never needs the subscription.
 - Rule in code: `isUnlocked(pack) = owns(pack) || suite.covers(Tilebreak)` (the Suite adapter ORs in; see the `PackEntitlementSource` seam in `Store/`).
-- **Who keeps what** (owner rule 2026-12-10): the app was $4.99 up front and becomes free with these packs. Anyone who already PAID keeps everything live today (18 layouts, 6 themes, 4 face sets) via the first-install-build check; every new pack costs money for everyone. New free downloads get the free core only.
-- The free app keeps today's 18 layouts, 6 themes and every mode. Packs are extras only: no consumables, no timers, no ads, no dark patterns. Every paywall carries the optional-support note (9 locales).
+- **Who keeps what** (owner 2026-12-12): the base app stays paid. Everyone who owns it keeps everything live today (18 layouts, 6 themes, 4 face sets, every mode). Only NEW pack content costs money, for everyone. Complete Collection ($14.99, `com.blainemiller.Tilebreak.collection`) covers every pack shipped in its window; later packs are sold separately, or the window is extended by owner choice.
+- The base app keeps today's 18 layouts, 6 themes and every mode. Packs are extras only: no consumables, no timers, no ads, no dark patterns. Every paywall carries the optional-support note (9 locales).
 - Quarterly cadence: new packs ship about every quarter. Each release is only data (see section 3) plus store copy, no new engine work.
 
 ## 2. Behaviour details (decisions to confirm)
@@ -75,15 +76,23 @@ Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Mu
 1. ~~Pack price and a free pack~~ decided: $1.99, one free pack of the player's choice.
 2. Launch with 6 packs, or fewer, polished ones?
 3. ~~Friends-game borrow rule~~ decided: host only.
-4. Do the Cherry/Lantern/Cyber themes and Garden/Animals faces in the existing Collection stay a separate $2.99, or become part of pack #1?
+4. ~~Existing Collection $2.99~~ decided: dropped; those themes and faces stay in the base app.
 5. Other games get the same model (Zap, Pinline, Kern, Tri-Add, Ridgeshot, Parlor): per-game themed packs, or Tilebreak only for now?
 
 ## 7. Freemium release procedure (owner: go, 2026-12-10)
 
 Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it goes freemium.
+0. SUPERSEDED 2026-12-12 (base stays paid): skip steps 1-5 and 6's free-download check; no price flip. Original text kept for reference.
 1. Read the highest build number already in ASC (`/v1/builds?filter[app]=...&sort=-uploadedDate`). Set `CollectionAccess.firstPaidBuild` to that number + 1. Anyone who installed any earlier build paid and is grandfathered; any build from this one up is freemium. (Xcode Cloud stamps its run number over the committed build, so the freemium build's number is always at or above the threshold.)
 2. Push; let Xcode Cloud produce the freemium build; confirm its `preReleaseVersion` train and that its number is at or above the threshold.
 3. In ASC, create the pack IAPs (`create-iap.mjs`, attach review screenshots), then `rocket draft <app> <version>`, `rocket meta`, with store copy that labels paid features (2.3.2) and the optional-support note.
 4. `rocket submit <app> <version> --build <that run number>` so exactly that build is attached, never the newest by accident.
 5. Flip the base price to free with the same release (`rocket price <app> free --apply`), only when the owner approves the submission. Do not flip the price earlier: until the freemium build is live, new buyers must still get the paid app.
 6. After approval, verify on a clean device that a new free download is locked and an existing buyer keeps everything.
+
+## 8. Marketing, store copy and screenshot plan (paid base + packs)
+
+- Store copy (9 locales via `rocket meta --locale all`, label paid features per 2.3.2): lead with the unchanged paid game; add a line "Optional layout packs ($1.99) and a Complete Collection are available as in-app purchases." Mention the free pack of your choice. No other-platform names.
+- In-app purchase listing text: pack "Zen Pack - six calm layouts"; Complete Collection "Every layout pack, with music and backgrounds".
+- Screenshots: keep the existing set; add one tile per launch pack showing its signature layout and theme, captioned with the pack name, plus the pack sheet (hermetic UI-test mode, `-TilebreakUITestFree`-style flag to be re-added when packs ship). Capture in the Hank guest only.
+- Ship timing: one wave with the rest of the paid features; no submissions until the owner says so. Translations for the new sheet strings (Layout Packs, Complete Collection, the optional-support wording above) are produced with `rocket loc translate` + `lint` before release; the sheet is unreachable until the first pack ships.

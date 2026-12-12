@@ -52,15 +52,11 @@ final class GameSettings {
             // Push the new theme into the music engine immediately so
             // playback re-characters even when the change came from a
             // view that isn't currently observing it (e.g. Settings).
-            MusicEngine.shared.updateTheme(theme)
+            let newTheme = ThemeCatalog.theme(for: themeId)
+            MusicEngine.shared.updateTheme(newTheme)
         }
     }
-    /// The theme actually shown: a saved paid theme falls back to a free one
-    /// while the Collection isn't unlocked (the saved choice is kept).
-    var theme: Theme {
-        ThemeCatalog.theme(for: CollectionAccess.effective(theme: themeId,
-                                                           unlocked: CollectionStore.shared.isUnlocked))
-    }
+    var theme: Theme { ThemeCatalog.theme(for: themeId) }
 
     /// Which mode the player is currently in. Each mode remembers its own
     /// layout choice, so switching to Arcade and back doesn't clobber the
@@ -93,10 +89,7 @@ final class GameSettings {
     var faceSetId: TileFaceSet.ID {
         didSet { defaults.set(faceSetId.rawValue, forKey: Key.faceSet) }
     }
-    var faceSet: TileFaceSet {
-        TileFaceCatalog.set(for: CollectionAccess.effective(faceSet: faceSetId,
-                                                            unlocked: CollectionStore.shared.isUnlocked))
-    }
+    var faceSet: TileFaceSet { TileFaceCatalog.set(for: faceSetId) }
 
     /// True if the user has completed (or skipped) the tutorial at least once.
     var hasSeenTutorial: Bool {
