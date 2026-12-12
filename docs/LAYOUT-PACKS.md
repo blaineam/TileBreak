@@ -96,3 +96,11 @@ Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it
 - In-app purchase listing text: pack "Zen Pack - six calm layouts"; Complete Collection "Every layout pack, with music and backgrounds".
 - Screenshots: keep the existing set; add one tile per launch pack showing its signature layout and theme, captioned with the pack name, plus the pack sheet (hermetic UI-test mode, `-TilebreakUITestFree`-style flag to be re-added when packs ship). Capture in the Hank guest only.
 - Ship timing: one wave with the rest of the paid features; no submissions until the owner says so. Translations for the new sheet strings (Layout Packs, Complete Collection, the optional-support wording above) are produced with `rocket loc translate` + `lint` before release; the sheet is unreachable until the first pack ships.
+
+## 9. Player Won adapter notes (MillerSuite, from the Suite session, 2026-12-12)
+
+- Pin the package to blaineam/ark main `b6173937e465727ecb4b59e66a88b1eeea8d0b12` (`ARK_REF`).
+- No app list in the public repo: build the catalog with `SuiteCatalog(registryJSON:)` from `_private/miller-suite-registry.json`, bundled as an app resource, never committed to Ark or any public repo.
+- `KeychainEntitlementStore(service: "com.blainemiller.suite.entitlement")`, `CloudKitEntitlementStore(containerID: "iCloud.com.blainemiller.suite")`. `SuiteBenefit.bundleID` is gone.
+- Adapter: refresh on launch, foreground and Transaction.updates, cache `covers(bundleID:)` into a Bool behind `PackEntitlementSource.isActive`, then set `CollectionStore.bundles`.
+- StoreKit only; no Google Play Billing.
