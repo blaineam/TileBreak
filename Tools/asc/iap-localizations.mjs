@@ -43,7 +43,7 @@ const T = {
     ['完整合集', '所有布局包，包含本版本发布的全部'], ['コンプリートコレクション', 'このリリースのレイアウトパックをすべて収録'],
     ['Komplette Sammlung', 'Alle Layout-Pakete dieser Version'], ['Collection complète', 'Tous les packs de cette version'],
     ['Colección completa', 'Todos los packs de diseños de esta versión'], ['전체 컬렉션', '이번 버전의 모든 레이아웃 팩 포함'],
-    ['Coleção Completa', 'Todos os pacotes de layouts desta versão'], ['Collezione completa', 'Tutti i pacchetti di schemi di questa versione']],
+    ['Coleção Completa', 'Todos os pacotes de layouts desta versão'], ['Collezione completa', 'Tutti i pacchetti di questa versione']],
 };
 
 const cfg = await loadConfig();
