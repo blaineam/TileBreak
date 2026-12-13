@@ -30,4 +30,16 @@ if ( cd "$__REPO" && git rev-parse HEAD~1 >/dev/null 2>&1 ); then
     fi
 fi
 # ---- end docs-only guard --------------------------------------------------
+
+# project.yml (and the committed .xcodeproj) consume a local path package that lives in a
+# sibling public repo (../Tether/swift/TetherKit). A clean Xcode Cloud clone has no sibling
+# checkout, so fetch it next to the repo, pinned for reproducible builds. Bump the pin
+# deliberately when Tilebreak needs a newer TetherKit.
+TETHER_REF="aed5599feb1ecf245f0068e6895514286bcea0d4"
+__SIBLINGS="$(cd "$__REPO/.." && pwd)"
+rm -rf "$__SIBLINGS/Tether"
+git clone --quiet https://github.com/blaineam/Tether.git "$__SIBLINGS/Tether"
+git -C "$__SIBLINGS/Tether" checkout --quiet "$TETHER_REF"
+test -f "$__SIBLINGS/Tether/swift/TetherKit/Package.swift" || { echo "TetherKit missing from Tether@$TETHER_REF"; exit 1; }
+
 echo "=== Tilebreak: post-clone complete (build-relevant changes present) ==="
