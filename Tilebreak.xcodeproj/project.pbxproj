@@ -16,6 +16,7 @@
 		11C13B15DF2CE4D2AAEAF865 /* BoardSceneInteractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE18E8ED7EB4F452EA80B827 /* BoardSceneInteractionTests.swift */; };
 		1434E93B4B5E7DA4130EC1C1 /* zen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E25C1B0AFADAF43F83AEAE9 /* zen.json */; };
 		15181DDC5CD3719E71787C20 /* AchievementStreakEdgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD110ADD75CEAF4009E9584 /* AchievementStreakEdgeTests.swift */; };
+		16D8E2F94A4A04C83741235D /* Localizable.xcstrings in CopyFiles */ = {isa = PBXBuildFile; fileRef = 9F573FC12987C8B9A7148344 /* Localizable.xcstrings */; };
 		17074487E05CBAC2D1F4E546 /* cosmos.json in Resources */ = {isa = PBXBuildFile; fileRef = 39F924C1A4FFB40A77A8137A /* cosmos.json */; };
 		19CDDC17A351325DA653FEE6 /* SoundFX.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E1242D09C9AEFECF8369BB /* SoundFX.swift */; };
 		1B57C5CC44DBCED4084592D2 /* CrossPlayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60563DB8E23CF7E799433F4 /* CrossPlayModel.swift */; };
@@ -27,6 +28,7 @@
 		2DA3CB014E9555A4FA38AD68 /* BackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55BBEBB9F5E69C410EBB4E07 /* BackgroundView.swift */; };
 		303320F9947FC83CF9D86201 /* SolvableGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4FE39982EF6CB58FEA8F52 /* SolvableGenerator.swift */; };
 		31A74DF946F17C5BCC38318E /* Solver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BBDB516E7AFE3B2F1A6056 /* Solver.swift */; };
+		31BC4001D6F9C03F62002B33 /* gamecenter.json in CopyFiles */ = {isa = PBXBuildFile; fileRef = 301025C661BAFB3363255067 /* gamecenter.json */; };
 		32CCF7E403829409059A7FAC /* PackCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B90E0DDDE41242648138FC /* PackCatalogTests.swift */; };
 		32FCFDAF3306E73EF14D9148 /* CrossPlaySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */; };
 		3546165722A1BA909FF05B4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */; };
@@ -91,6 +93,7 @@
 		B96909F2D95BCF1D8E19B51B /* TilebreakUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AD0DE1540CA013D4B50D00B /* TilebreakUITestCase.swift */; };
 		BD89FE339D87992B16C1CB0B /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D447B73714FE1EE8DD686D54 /* GameState.swift */; };
 		C18C186615BB9D929EE4AE4F /* forest.json in Resources */ = {isa = PBXBuildFile; fileRef = 4C213B444E850D6B8971763C /* forest.json */; };
+		C1B71A44819D26187B39BF22 /* SourceFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12EEFC55C4A77C4E83BDF620 /* SourceFile.swift */; };
 		C3E1C4AC6D3653AB9FFC1BEB /* crossplay-vectors.json in Resources */ = {isa = PBXBuildFile; fileRef = EF612D9E146A188118F0A814 /* crossplay-vectors.json */; };
 		C451F8972DA768D085879D5D /* GameCenterID.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEAA781E504EB74539CEF82F /* GameCenterID.swift */; };
 		C4D206BAC72BDE960C1F76BE /* PackCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B502B2B334779A04C75C25 /* PackCatalog.swift */; };
@@ -146,6 +149,29 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		397D3B94EEF6F14DAFF79601 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Sources/Tilebreak/Resources;
+			dstSubfolderSpec = 7;
+			files = (
+				16D8E2F94A4A04C83741235D /* Localizable.xcstrings in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEE9FFC7305DD17581B08F12 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Sources/AppStore;
+			dstSubfolderSpec = 7;
+			files = (
+				31BC4001D6F9C03F62002B33 /* gamecenter.json in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		010C2248579920F990EE4BF4 /* TilebreakTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TilebreakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0301FE1AEDC2DCA11F16C332 /* GameMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
@@ -156,6 +182,7 @@
 		115958E179401C2BB79D5091 /* GameFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFlowTests.swift; sourceTree = "<group>"; };
 		118E462F3D1A9CAB7E651718 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		11D72131C02F479319586CF5 /* CrossPlaySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlaySession.swift; sourceTree = "<group>"; };
+		12EEFC55C4A77C4E83BDF620 /* SourceFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceFile.swift; sourceTree = "<group>"; };
 		164AF17A8F9C99BDB627D573 /* PauseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PauseTests.swift; sourceTree = "<group>"; };
 		1A088629471E8AFBDAA59957 /* Tilebreak.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tilebreak.entitlements; sourceTree = "<group>"; };
 		1AD110ADD75CEAF4009E9584 /* AchievementStreakEdgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementStreakEdgeTests.swift; sourceTree = "<group>"; };
@@ -166,6 +193,7 @@
 		23ACE3A0EEEE51CA535101A7 /* SavedGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedGame.swift; sourceTree = "<group>"; };
 		26121B7DF5CEEA2B7BCA601E /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		29860551896F45D7BDF80ECA /* GameEndRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEndRecorderTests.swift; sourceTree = "<group>"; };
+		301025C661BAFB3363255067 /* gamecenter.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = gamecenter.json; sourceTree = "<group>"; };
 		3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlaySessionTests.swift; sourceTree = "<group>"; };
 		32E7E8242D1CBC1A1C8284D4 /* CollectionAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionAccess.swift; sourceTree = "<group>"; };
 		33122B430CD1F4B4B2603C6E /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
@@ -390,6 +418,14 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
+		59E05C98326B96A884E37F7C /* AppStore */ = {
+			isa = PBXGroup;
+			children = (
+				301025C661BAFB3363255067 /* gamecenter.json */,
+			);
+			path = AppStore;
+			sourceTree = "<group>";
+		};
 		5FDAC0CCEEE491439A778BBF /* Packages */ = {
 			isa = PBXGroup;
 			children = (
@@ -401,6 +437,7 @@
 		73CD8A99603B21E953FB8A56 = {
 			isa = PBXGroup;
 			children = (
+				59E05C98326B96A884E37F7C /* AppStore */,
 				5FDAC0CCEEE491439A778BBF /* Packages */,
 				F4C6EF8ED14AB4DBC042C23E /* Tilebreak */,
 				BA6C7A63DEB375CA344B1C66 /* TilebreakTests */,
@@ -531,6 +568,7 @@
 				031D751A5D93B67A8148E720 /* PlayLayoutTests.swift */,
 				D362402891EABA81EF80D8B2 /* SolvableGeneratorTests.swift */,
 				334A28AA08FDB81F3F46738E /* SolverAndBoardRulesTests.swift */,
+				12EEFC55C4A77C4E83BDF620 /* SourceFile.swift */,
 				A345AD42E1B16A8CB9DBF302 /* TestSupport.swift */,
 				5A67940A04EE3701473FF2E0 /* TileFaceAndThemeTests.swift */,
 				8E8DC5764C3D814F5E919CE3 /* UITestModeFixtureTests.swift */,
@@ -678,6 +716,8 @@
 			buildPhases = (
 				E397BBB56D884AEACD775F51 /* Sources */,
 				417AF10F52C0A2A84896A793 /* Resources */,
+				AEE9FFC7305DD17581B08F12 /* CopyFiles */,
+				397D3B94EEF6F14DAFF79601 /* CopyFiles */,
 			);
 			buildRules = (
 			);
@@ -898,6 +938,7 @@
 				9D57B5E56EA986C99F89097C /* PlayLayoutTests.swift in Sources */,
 				85D3B897C50BD48AFFA6408F /* SolvableGeneratorTests.swift in Sources */,
 				9CA0BFEE2B35B65B06E391CC /* SolverAndBoardRulesTests.swift in Sources */,
+				C1B71A44819D26187B39BF22 /* SourceFile.swift in Sources */,
 				3D0098BCA157854110C40079 /* TestSupport.swift in Sources */,
 				2BC5553616A433F8D50AF803 /* TileFaceAndThemeTests.swift in Sources */,
 				7DF0357032D1353695284B23 /* UITestModeFixtureTests.swift in Sources */,
@@ -1124,7 +1165,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.5;
+				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Tilebreak;
 				PRODUCT_NAME = Tilebreak;
 				SDKROOT = iphoneos;
@@ -1166,7 +1207,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.5;
+				MARKETING_VERSION = 1.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Tilebreak;
 				PRODUCT_NAME = Tilebreak;
 				SDKROOT = iphoneos;

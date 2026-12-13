@@ -56,10 +56,7 @@ final class GameCenterIDTests: XCTestCase {
     /// copy drift from the original and defeat the test.
     private func loadSpec(file: StaticString = #filePath,
                           line: UInt = #line) throws -> Spec {
-        let specURL = URL(fileURLWithPath: "\(file)")
-            .deletingLastPathComponent()      // TilebreakTests/
-            .deletingLastPathComponent()      // repo root
-            .appendingPathComponent("AppStore/gamecenter.json")
+        let specURL = SourceFile.url("AppStore/gamecenter.json", file: file)
         let data = try Data(contentsOf: specURL)
         return try JSONDecoder().decode(Spec.self, from: data)
     }

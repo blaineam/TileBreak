@@ -12,10 +12,7 @@ final class LocalizationCatalogTests: XCTestCase {
     private static let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans"]
 
     private func loadCatalog(file: StaticString = #filePath) throws -> [String: Any] {
-        let url = URL(fileURLWithPath: "\(file)")
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("Tilebreak/Resources/Localizable.xcstrings")
+        let url = SourceFile.url("Tilebreak/Resources/Localizable.xcstrings", file: file)
         let data = try Data(contentsOf: url)
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         return try XCTUnwrap(json["strings"] as? [String: Any])

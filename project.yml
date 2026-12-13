@@ -67,6 +67,14 @@ targets:
     platform: iOS
     sources:
       - path: TilebreakTests
+      # Copies of source-tree files the tests check, for runs where the checkout
+      # path does not exist (Hank/Tart guest). See TilebreakTests/SourceFile.swift.
+      - path: AppStore/gamecenter.json
+        buildPhase:
+          copyFiles: { destination: resources, subpath: Sources/AppStore }
+      - path: Tilebreak/Resources/Localizable.xcstrings
+        buildPhase:
+          copyFiles: { destination: resources, subpath: Sources/Tilebreak/Resources }
     dependencies:
       - target: Tilebreak
     settings:

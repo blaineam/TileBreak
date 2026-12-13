@@ -14,8 +14,7 @@ import XCTest
 final class CrossPlayGoldenTests: XCTestCase {
 
     private func fixture(_ name: String, file: StaticString = #filePath) throws -> Any {
-        let url = URL(fileURLWithPath: "\(file)").deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/\(name).json")
+        let url = SourceFile.url("TilebreakTests/Fixtures/\(name).json", file: file)
         return try JSONSerialization.jsonObject(with: Data(contentsOf: url))
     }
 
