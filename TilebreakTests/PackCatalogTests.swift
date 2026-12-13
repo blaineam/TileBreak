@@ -25,6 +25,10 @@ final class PackCatalogTests: XCTestCase {
             for p in def.positions where p.z > 0 {
                 XCTAssertTrue(set.contains(Position(x: p.x, y: p.y, z: p.z - 1)), "\(def.id) unsupported tile")
             }
+            switch def.mode {
+            case .arcade: XCTAssertTrue((24...60).contains(def.positions.count), "\(def.id) arcade count \(def.positions.count)")
+            case .classic: XCTAssertTrue((128...144).contains(def.positions.count), "\(def.id) classic count \(def.positions.count)")
+            }
             let layout = LayoutCatalog.layout(for: Layout.ID.pack(def.id))
             XCTAssertEqual(layout.tileCount, def.positions.count, def.id)
             XCTAssertEqual(LayoutCatalog.mode(for: Layout.ID.pack(def.id)), def.mode)

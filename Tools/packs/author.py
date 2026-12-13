@@ -17,6 +17,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "Tilebreak", "Resources", "Packs")
 SHEETS = os.path.join(ROOT, "sheets")
 
+def from_heights(heights):
+    """Silhouette rows from per-column building heights (bottom aligned)."""
+    top = max(heights)
+    return ["".join("#" if top - r <= h else "." for h in heights) for r in range(top)]
+
 # (id, name, mode, layers, silhouette rows)
 PACKS = {
  "zen": ("Zen Garden", [
@@ -28,16 +33,16 @@ PACKS = {
    "..##..", ".####.", "######", "..##..", ".####.", "..##..", ".####."]),
   ("zen.pagoda", "Pagoda", "classic", 4, [
    "...#...", "..###..", ".#####.", "..###..", ".#####.", "#######", ".#####.", "#######", "..###..", ".#####."]),
-  ("zen.rockgarden", "Rock Garden", "classic", 3, [
-   "#######", "#######", "#######", "#######", "#######", "#######", "#######", "#######"]),
+  ("zen.rockgarden", "Rock Garden", "classic", 4, [
+   "#######", "#.###.#", "#.....#", "#.###.#", "#.....#", "#.###.#", "#######"]),
   ("zen.toriipath", "Torii Path", "classic", 4, [
    "#######", "#######", "..###..", ".#####.", "#.###.#", "#.###.#", ".#####.", "#.###.#", "#.###.#", ".#####."]),
  ]),
  "ocean": ("Ocean Deep", [
   ("ocean.jellyfish", "Jellyfish", "arcade", 2, [
    ".####.", "######", "######", ".####.", "#.##.#", ".#..#.", "#.##.#"]),
-  ("ocean.seahorse", "Seahorse", "arcade", 2, [
-   ".###..", "..###.", "..###.", ".###..", "###...", ".###..", "..###."]),
+  ("ocean.seahorse", "Seahorse", "arcade", 1, [
+   "###...", "####..", ".###..", "..###.", "..###.", "..###.", ".###..", ".##...", ".#.##.", "..###."]),
   ("ocean.anchor", "Anchor", "arcade", 2, [
    "..##..", ".####.", "..##..", "######", "..##..", "#.##.#", "######", ".####."]),
   ("ocean.whale", "Whale", "classic", 4, [
@@ -45,21 +50,21 @@ PACKS = {
   ("ocean.shipwreck", "Shipwreck", "classic", 4, [
    "...#...", "..###..", ".#####.", "..###..", "#######", "#######", ".#####.", "..###..", "#######"]),
   ("ocean.coralreef", "Coral Reef", "classic", 4, [
-   "#..#..#", "#.###.#", "##.#.##", "#######", "#######", "#######", "#######", "#######", "#######"]),
+   "#..#..#", "##.#.##", ".#####.", "#.###.#", "##.#.##", ".#####.", "#######", "#######", "#######"]),
  ]),
  "cosmos": ("Cosmos", [
   ("cosmos.rocket", "Rocket", "arcade", 2, [
    "..##..", ".####.", ".####.", ".####.", ".####.", "######", "######", "#.##.#"]),
   ("cosmos.saturn", "Saturn", "arcade", 2, [
    "..##..", ".####.", "######", "######", ".####.", "..##.."]),
-  ("cosmos.comet", "Comet", "arcade", 3, [
-   "#.....", ".#....", "..###.", ".#####", "######", "..####", "...##."]),
+  ("cosmos.comet", "Comet", "arcade", 2, [
+   "..####", ".#####", ".#####", ".####.", ".###..", "###...", "##....", "#....."]),
   ("cosmos.spacestation", "Space Station", "classic", 4, [
    "#.###.#", "#.###.#", "#######", "#######", "#######", "#######", "#.###.#", "#.###.#"]),
   ("cosmos.galaxy", "Galaxy Spiral", "classic", 4, [
-   "..###..", ".#####.", "##.....", "#######", "#######", ".....##", ".#####.", "..###.."]),
+   "#####..", "#......", "#.####.", "#.#....", "#.###.#", "....#.#", ".####.#", "......#", "..#####"]),
   ("cosmos.moonbase", "Moon Base", "classic", 4, [
-   "..###..", ".#####.", "#######", "#######", "#######", "#######", "#######", "#######"]),
+   "..###..", ".#####.", "#######", "#######", "#######", "..###..", "..###..", "###.###", "###.###"]),
  ]),
  "forest": ("Enchanted Forest", [
   ("forest.mushroom", "Mushroom", "arcade", 2, [
@@ -78,14 +83,14 @@ PACKS = {
  "castle": ("Castle and Dragons", [
   ("castle.shield", "Shield", "arcade", 2, [
    "######", "######", "######", ".####.", ".####.", "..##.."]),
-  ("castle.sword", "Sword", "arcade", 3, [
-   "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "######", "..##..", ".####."]),
+  ("castle.sword", "Sword", "arcade", 1, [
+   "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "######", "######", "..##..", ".####."]),
   ("castle.crown", "Royal Crown", "arcade", 2, [
    "#.##.#", "######", "######", "######", "######"]),
   ("castle.castle", "Castle", "classic", 4, [
    "#.#.#.#", "#######", "#######", "..###..", "#######", "#######", "#######", "#######", "##.#.##"]),
   ("castle.dragon", "Dragon", "classic", 4, [
-   "#.....#", "##...##", "#######", ".#####.", "..####.", ".#####.", "######.", "#.###..", "...##.."]),
+   "#.....#", "##...##", "#######", "#######", ".#####.", "..####.", ".#####.", "######.", "#.###..", "...##.."]),
   ("castle.drawbridge", "Drawbridge", "classic", 4, [
    "#.###.#", "#.###.#", "#######", "#######", "#.###.#", "#.###.#", "#.###.#", "#######"]),
  ]),
@@ -96,8 +101,7 @@ PACKS = {
    "#....#", "##..##", "######", "######", "######", ".####.", "..##.."]),
   ("neon.ramenbowl", "Ramen Bowl", "arcade", 2, [
    "#.#.#.", "######", "######", ".####.", "..##..", ".####."]),
-  ("neon.skyline", "Skyline", "classic", 4, [
-   "..#.#..", ".##.##.", "#######", "#######", "#######", "#######", "#######", "#######", "#######"]),
+  ("neon.skyline", "Skyline", "classic", 4, from_heights([5, 6, 8, 11, 8, 6, 4])),
   ("neon.crossing", "Shibuya Crossing", "classic", 3, [
    "#######", "#.#.#.#", "#######", "#.#.#.#", "#######", "#.#.#.#", "#######", "#.#.#.#"]),
   ("neon.tower", "Neon Tower", "classic", 4, [
@@ -133,10 +137,8 @@ def build_classic(rows, target=144):
         pos.remove(max(pos, key=lambda p: (p[2], p[1], p[0])))
     return pos
 
-def build(rows, layers):
-    if layers >= 3:
-        return build_classic(rows) if len(rows) >= 8 else build_arcade(rows, layers)
-    return build_arcade(rows, layers)
+def build(rows, layers, mode="arcade"):
+    return build_classic(rows) if mode == "classic" else build_arcade(rows, layers)
 
 def build_arcade(rows, layers):
     base = cells(rows)
@@ -160,7 +162,7 @@ def validate(lid, mode, pos):
         if not (24 <= len(pos) <= 84): errs.append(f"arcade count {len(pos)} outside 24-84")
         if max(xs) + 2 > 12: errs.append("arcade wider than 6 columns")
     else:
-        if not (120 <= len(pos) <= 144): errs.append(f"classic count {len(pos)} outside 120-144")
+        if not (128 <= len(pos) <= 144): errs.append(f"classic count {len(pos)} outside 128-144")
         if max(xs) + 2 > 14: errs.append("classic wider than 7 columns")
     # same-layer overlap: tiles are 2x2, so two tiles on one layer must not overlap
     seen = {}
@@ -199,7 +201,7 @@ def main():
     for slug, (name, layouts) in PACKS.items():
         items, doc = [], []
         for lid, lname, mode, layers, rows in layouts:
-            pos = build(rows, layers)
+            pos = build(rows, layers, mode)
             errs = validate(lid, mode, pos)
             print(f"{lid:28s} {mode:7s} {len(pos):4d}  {'OK' if not errs else errs}")
             bad |= bool(errs)
