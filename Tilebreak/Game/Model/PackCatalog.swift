@@ -59,11 +59,13 @@ final class PackCatalog: @unchecked Sendable {
         for l in raw.layouts {
             guard let mode = GameMode(rawValue: l.mode), l.positions.allSatisfy({ $0.count == 3 }),
                   l.positions.count.isMultiple(of: 2), l.positions.count <= Layout.maxTileCount else { return nil }
-            layouts.append(PackLayoutDef(id: l.id, name: l.name, mode: mode, slug: raw.slug,
+            layouts.append(PackLayoutDef(id: l.id, name: NSLocalizedString(l.name, comment: "Pack layout name"), mode: mode, slug: raw.slug,
                                          positions: l.positions.map { Position(x: $0[0], y: $0[1], z: $0[2]) }))
         }
-        return PackDef(slug: raw.slug, name: raw.name, layouts: layouts)
+        return PackDef(slug: raw.slug, name: NSLocalizedString(raw.name, comment: "Layout pack name"), layouts: layouts)
     }
+
+    func pack(slug: String) -> PackDef? { packs.first { $0.slug == slug } }
 
     func layoutDef(id: String) -> PackLayoutDef? { byLayoutID[id] }
 

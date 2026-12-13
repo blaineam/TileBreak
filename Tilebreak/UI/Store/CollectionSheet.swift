@@ -23,7 +23,7 @@ struct CollectionSheet: View {
                     Text("Layout Packs")
                         .font(.largeTitle.bold())
                         .accessibilityIdentifier("CollectionTitle")
-                    Text("Themed layouts, each with its own music and background. Everything already in Tilebreak stays included.")
+                    Text("Themed board shapes. Everything already in Tilebreak stays included.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     if store.freeClaim == nil {
@@ -90,8 +90,10 @@ struct CollectionSheet: View {
     @ViewBuilder
     private func packRow(_ slug: String) -> some View {
         let product = store.products[CollectionAccess.productID(forPack: slug)]
+        let pack = PackCatalog.shared.pack(slug: slug)
+        VStack(alignment: .leading, spacing: 8) {
         HStack {
-            Text(slug.capitalized).font(.headline)
+            Text(pack?.name ?? slug.capitalized).font(.headline)
             Spacer()
             if store.isUnlocked(pack: slug) {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
@@ -103,6 +105,46 @@ struct CollectionSheet: View {
                     .disabled(store.isWorking || product == nil)
             }
         }
+        if let pack {
+            // Preview before buying: every shape in the pack, locked or not.
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(pack.layouts, id: \.id) { def in
+                        VStack(spacing: 4) {
+                            LayoutThumbnail(positions: def.positions)
+                                .frame(width: 64, height: 88)
+                            Text(def.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }
+        }
+        }
         .accessibilityIdentifier("CollectionPack.\(slug)")
+    }
+}
+
+/// A flat silhouette of a layout (base layer shaded, upper layers lighter),
+/// used to preview a pack's shapes before buying.
+struct LayoutThumbnail: View {
+    let positions: [Position]
+
+    var body: some View {
+        Canvas { ctx, size in
+            guard let maxX = positions.map(\.x).max(), let maxY = positions.map(\.y).max() else { return }
+            let cols = CGFloat(maxX + 2), rows = CGFloat(maxY + 2)
+            let unit = min(size.width / cols, size.height / rows)
+            let ox = (size.width - cols * unit) / 2, oy = (size.height - rows * unit) / 2
+            for p in positions.sorted(by: { $0.z < $1.z }) {
+                let inset = unit * 0.1
+                let rect = CGRect(x: ox + CGFloat(p.x) * unit + inset - CGFloat(p.z) * unit * 0.12,
+                                  y: oy + CGFloat(p.y) * unit + inset - CGFloat(p.z) * unit * 0.12,
+                                  width: unit * 2 - inset * 2, height: unit * 2 - inset * 2)
+                let shade = min(1.0, 0.45 + Double(p.z) * 0.12)
+                ctx.fill(Path(roundedRect: rect, cornerRadius: unit * 0.3), with: .color(.white.opacity(shade)))
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
