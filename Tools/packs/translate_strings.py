@@ -6,6 +6,7 @@ import json, os
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Tilebreak", "Resources", "Localizable.xcstrings")
 L = ["zh-Hans", "ja", "de", "fr", "es", "ko", "pt-BR", "it"]
 T = {
+"Includes every pack we add later, at no extra cost.": ["包含我们日后新增的每一个包，无需额外付费。","今後追加されるすべてのパックも、追加料金なしで含まれます。","Enthält jedes Paket, das wir später hinzufügen, ohne Aufpreis.","Inclut chaque pack ajouté plus tard, sans frais supplémentaires.","Incluye todos los packs que añadamos en el futuro, sin coste extra.","앞으로 추가되는 모든 팩이 추가 비용 없이 포함됩니다.","Inclui todos os pacotes que adicionarmos depois, sem custo extra.","Include ogni pacchetto che aggiungeremo in futuro, senza costi extra."],
 "Get it all for %@": ["以 %@ 全部获取","%@ ですべて手に入れる","Alles für %@","Tout avoir pour %@","Consíguelo todo por %@","%@에 모두 받기","Leve tudo por %@","Prendi tutto a %@"],
 "Save %@": ["节省 %@","%@ おトク","Spare %@","Économisez %@","Ahorra %@","%@ 절약","Economize %@","Risparmia %@"],
 "All %lld packs · %lld layouts": ["全部 %lld 个包 · %lld 种布局","全 %lld パック · %lld レイアウト","Alle %lld Pakete · %lld Layouts","Les %lld packs · %lld dispositions","Los %lld packs · %lld diseños","팩 %lld개 전체 · 레이아웃 %lld개","Todos os %lld pacotes · %lld layouts","Tutti i %lld pacchetti · %lld layout"],

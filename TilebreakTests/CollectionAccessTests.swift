@@ -13,16 +13,18 @@ final class CollectionAccessTests: XCTestCase {
 
     func testPackUnlockRules() {
         let zen = CollectionAccess.productID(forPack: "zen")
-        func ok(_ slug: String, owned: Set<String> = [], covers: Bool = true, bundle: Bool = false, claim: String? = nil) -> Bool {
-            CollectionAccess.isPackUnlocked(slug: slug, ownedProductIDs: owned, collectionCovers: covers,
-                                            bundleActive: bundle, freeClaim: claim)
+        func ok(_ slug: String, owned: Set<String> = [], bundle: Bool = false, claim: String? = nil) -> Bool {
+            CollectionAccess.isPackUnlocked(slug: slug, ownedProductIDs: owned, bundleActive: bundle, freeClaim: claim)
         }
         XCTAssertFalse(ok("zen"))
         XCTAssertTrue(ok("zen", owned: [zen]))
         XCTAssertFalse(ok("ocean", owned: [zen]), "one pack never unlocks another")
         XCTAssertTrue(ok("ocean", owned: [CollectionAccess.collectionProductID]))
-        XCTAssertFalse(ok("ocean", owned: [CollectionAccess.collectionProductID], covers: false),
-                       "a pack released after the Collection's window is sold separately")
+        // The Collection's promise: every pack, including ones added later
+        // (a slug this build has never heard of), unlocks with no new purchase.
+        for future in CollectionAccess.allPackSlugs + ["a-pack-added-next-year"] {
+            XCTAssertTrue(ok(future, owned: [CollectionAccess.collectionProductID]), future)
+        }
         XCTAssertTrue(ok("ocean", bundle: true))
         XCTAssertTrue(ok("ocean", claim: "ocean"))
         XCTAssertFalse(ok("zen", claim: "ocean"))

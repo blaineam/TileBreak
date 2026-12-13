@@ -6900,6 +6900,64 @@
         }
       }
     },
+    "Includes every pack we add later, at no extra cost.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Includes every pack we add later, at no extra cost."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含我们日后新增的每一个包，无需额外付费。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今後追加されるすべてのパックも、追加料金なしで含まれます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält jedes Paket, das wir später hinzufügen, ohne Aufpreis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclut chaque pack ajouté plus tard, sans frais supplémentaires."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye todos los packs que añadamos en el futuro, sin coste extra."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞으로 추가되는 모든 팩이 추가 비용 없이 포함됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclui todos os pacotes que adicionarmos depois, sem custo extra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include ogni pacchetto che aggiungeremo in futuro, senza costi extra."
+          }
+        }
+      }
+    },
     "Invite QR code": {
       "localizations": {
         "de": {

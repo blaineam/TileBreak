@@ -157,6 +157,9 @@ struct CollectionSheet: View {
                 .font(.system(.title2, design: .rounded, weight: .heavy))
             Text("All \(slugs.count) packs · \(layoutCount) layouts")
                 .font(.subheadline).foregroundStyle(.white.opacity(0.85))
+            Text("Includes every pack we add later, at no extra cost.")
+                .font(.subheadline.weight(.semibold))
+                .accessibilityIdentifier("CollectionFuturePromise")
             if store.ownsCompleteCollection {
                 Label("Complete Collection is unlocked", systemImage: "checkmark.seal.fill")
                     .font(.headline)

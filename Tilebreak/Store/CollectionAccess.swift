@@ -54,16 +54,16 @@ enum CollectionAccess {
     /// Whether a pack's layouts, theme, music and background can be used.
     /// Any one reason is enough: bought it, owns the Complete Collection,
     /// an active Player Won bundle, or it is the player's free-claimed pack.
-    /// `collectionCovers` is false for a pack released after the Collection's
-    /// window ended.
+    /// The Complete Collection covers EVERY pack, including any added in a
+    /// future update (owner decision 2026-12-13, promised in the store copy):
+    /// there is deliberately no release-window cut-off here.
     static func isPackUnlocked(slug: String,
                                ownedProductIDs: Set<String>,
-                               collectionCovers: Bool = true,
                                bundleActive: Bool,
                                freeClaim: String?) -> Bool {
         if freeClaim == slug { return true }
         if bundleActive { return true }
-        if collectionCovers && ownedProductIDs.contains(collectionProductID) { return true }
+        if ownedProductIDs.contains(collectionProductID) { return true }
         return ownedProductIDs.contains(productID(forPack: slug))
     }
 
