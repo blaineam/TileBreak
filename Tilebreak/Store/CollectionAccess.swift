@@ -98,7 +98,7 @@ struct DefaultsFreeClaimStore: FreeClaimStore {
 // MARK: - Store
 
 /// Where entitlement facts come from, so tests can drive the store.
-protocol CollectionEntitlementSource {
+protocol CollectionEntitlementSource: Sendable {
     func ownedProductIDs() async -> Set<String>
     func products(_ ids: [String]) async -> [Product]
     func purchase(_ productID: String) async throws -> Bool
