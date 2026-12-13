@@ -104,3 +104,9 @@ Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it
 - `KeychainEntitlementStore(service: "com.blainemiller.suite.entitlement")`, `CloudKitEntitlementStore(containerID: "iCloud.com.blainemiller.suite")`. `SuiteBenefit.bundleID` is gone.
 - Adapter: refresh on launch, foreground and Transaction.updates, cache `covers(bundleID:)` into a Bool behind `PackEntitlementSource.isActive`, then set `CollectionStore.bundles`.
 - StoreKit only; no Google Play Billing.
+
+## 10. Build status (2026-12-12)
+
+Done: `tools/packs/author.py` (36 launch layouts for zen, ocean, cosmos, forest, castle, neon; validated counts, support and overlap; contact sheets in `tools/packs/sheets/`), the data loader (`PackCatalog`), `Layout.ID` as an extensible struct, picker/lapse behaviour, pack sheet and settings entry, unit tests (`PackCatalogTests`, `CollectionAccessTests`). Model/Store files pass `swiftc -typecheck`; the full app was NOT built and NO tests have run (host Mac load ~300; QA only in the Hank guest).
+
+Not done: pack music and backgrounds (themes per pack), locked-layout previews, art review of the silhouettes (first pass, owner to review the sheets), 9-locale strings for the pack sheet and the 36+6 names, Rust/WASM/Android pickup of the JSON, ASC IAPs (create once content is complete), review screenshots, final build and Soren run.

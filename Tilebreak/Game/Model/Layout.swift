@@ -8,14 +8,43 @@ import Foundation
 struct Layout: Sendable, Identifiable, Hashable {
     /// Concrete layout identifiers + per-mode `random` selectors that
     /// pick one of that mode's concrete layouts each game.
-    enum ID: String, Sendable, Hashable, CaseIterable, Codable {
-        case random
-        case garden, pyramid, turtle, cross, diamond, tower, bricks
+    ///
+    /// A struct (not a closed enum) so pack layouts, whose ids come from the
+    /// shipped pack JSON, can exist alongside the built-in ones. `allCases`
+    /// lists only the built-in ids; pack layouts are never part of the
+    /// "clear every layout" achievements.
+    struct ID: RawRepresentable, Sendable, Hashable, Codable, CaseIterable {
+        let rawValue: String
+
+        private init(_ raw: String) { rawValue = raw }
+
+        /// Built-in ids and ids of known pack layouts only.
+        init?(rawValue: String) {
+            guard Self.allCases.contains(where: { $0.rawValue == rawValue })
+                    || PackCatalog.shared.layoutDef(id: rawValue) != nil else { return nil }
+            self.rawValue = rawValue
+        }
+
+        static let random = ID("random")
+        static let garden = ID("garden"), pyramid = ID("pyramid"), turtle = ID("turtle")
+        static let cross = ID("cross"), diamond = ID("diamond"), tower = ID("tower"), bricks = ID("bricks")
         // Arcade — reduced tile counts, smaller grids, bigger tiles.
-        case arcadeRandom
-        case blossom, lantern, bridge, kite
-        case pebble, domino, torii, chevron, ladder, arch
-        case ring, plus, hourglass, steps, crown, mosaic
+        static let arcadeRandom = ID("arcadeRandom")
+        static let blossom = ID("blossom"), lantern = ID("lantern"), bridge = ID("bridge"), kite = ID("kite")
+        static let pebble = ID("pebble"), domino = ID("domino"), torii = ID("torii")
+        static let chevron = ID("chevron"), ladder = ID("ladder"), arch = ID("arch")
+        static let ring = ID("ring"), plus = ID("plus"), hourglass = ID("hourglass")
+        static let steps = ID("steps"), crown = ID("crown"), mosaic = ID("mosaic")
+
+        static let allCases: [ID] = [
+            .random, .garden, .pyramid, .turtle, .cross, .diamond, .tower, .bricks,
+            .arcadeRandom, .blossom, .lantern, .bridge, .kite,
+            .pebble, .domino, .torii, .chevron, .ladder, .arch,
+            .ring, .plus, .hourglass, .steps, .crown, .mosaic,
+        ]
+
+        /// An id for a pack layout (already validated by the catalog).
+        static func pack(_ raw: String) -> ID { ID(raw) }
     }
 
     let id: ID
@@ -741,6 +770,9 @@ enum LayoutCatalog {
         case .steps:     return steps
         case .crown:     return crown
         case .mosaic:    return mosaic
+        default:
+            // A pack layout (ids come from the shipped pack JSON).
+            return PackCatalog.shared.layout(for: id) ?? garden
         }
     }
 
@@ -753,6 +785,8 @@ enum LayoutCatalog {
              .pebble, .domino, .torii, .chevron, .ladder, .arch,
              .ring, .plus, .hourglass, .steps, .crown, .mosaic:
             return .arcade
+        default:
+            return PackCatalog.shared.layoutDef(id: id.rawValue)?.mode ?? .classic
         }
     }
 

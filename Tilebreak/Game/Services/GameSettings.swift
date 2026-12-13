@@ -84,7 +84,16 @@ final class GameSettings {
     }
 
     /// The resolved layout for the active mode — this is what starts a game.
-    var layout: Layout { LayoutCatalog.layout(for: activeLayoutId) }
+    /// A saved pack layout whose pack is no longer unlocked (refund, a lapsed
+    /// subscription) plays the mode's default board until it is unlocked again;
+    /// the saved choice is kept.
+    var layout: Layout {
+        let id = activeLayoutId
+        if let slug = PackCatalog.shared.slug(forLayout: id), !PackCatalog.unlockedSlugs.contains(slug) {
+            return LayoutCatalog.layout(for: mode.randomLayoutId)
+        }
+        return LayoutCatalog.layout(for: id)
+    }
 
     var faceSetId: TileFaceSet.ID {
         didSet { defaults.set(faceSetId.rawValue, forKey: Key.faceSet) }

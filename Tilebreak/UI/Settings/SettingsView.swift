@@ -3,6 +3,7 @@ import SwiftUI
 import MillerKit
 struct SettingsView: View {
     @Bindable private var settings = GameSettings.shared
+    @State private var showPacks = false
     let onShowTutorial: () -> Void
 
     init(onShowTutorial: @escaping () -> Void = {}) {
@@ -30,6 +31,12 @@ struct SettingsView: View {
                 }
 
                 Section("Layout") {
+                    Button {
+                        showPacks = true
+                    } label: {
+                        Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                    }
+                    .accessibilityIdentifier("settings.layoutPacks")
                     // Each mode keeps its own board choice, so this picker
                     // shows only the layouts belonging to the active mode.
                     Picker(selection: $settings.activeLayoutId) {
@@ -149,6 +156,7 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPacks) { CollectionSheet(isPresented: $showPacks) }
     }
 }
 

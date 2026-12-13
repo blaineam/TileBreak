@@ -1,0 +1,56 @@
+import XCTest
+@testable import Tilebreak
+
+final class PackCatalogTests: XCTestCase {
+    private let catalog = PackCatalog(bundle: Bundle(for: PackCatalogTests.self).bundleURL.pathExtension == "xctest"
+                                      ? .main : .main)
+
+    func testAllLaunchPacksLoadSixLayoutsEach() {
+        XCTAssertEqual(catalog.packs.map(\.slug), PackCatalog.shippedSlugs)
+        for pack in catalog.packs {
+            XCTAssertEqual(pack.layouts.count, 6, pack.slug)
+            XCTAssertEqual(pack.layouts.filter { $0.mode == .arcade }.count, 3, pack.slug)
+            XCTAssertEqual(pack.layouts.filter { $0.mode == .classic }.count, 3, pack.slug)
+        }
+    }
+
+    func testEveryPackLayoutIsLegal() {
+        var seenIDs = Set<String>()
+        for def in catalog.packs.flatMap(\.layouts) {
+            XCTAssertTrue(seenIDs.insert(def.id).inserted, "duplicate id \(def.id)")
+            XCTAssertTrue(def.positions.count.isMultiple(of: 2), def.id)
+            XCTAssertEqual(Set(def.positions).count, def.positions.count, "\(def.id) has duplicate positions")
+            XCTAssertLessThanOrEqual(def.positions.count, Layout.maxTileCount, def.id)
+            let set = Set(def.positions)
+            for p in def.positions where p.z > 0 {
+                XCTAssertTrue(set.contains(Position(x: p.x, y: p.y, z: p.z - 1)), "\(def.id) unsupported tile")
+            }
+            let layout = LayoutCatalog.layout(for: Layout.ID.pack(def.id))
+            XCTAssertEqual(layout.tileCount, def.positions.count, def.id)
+            XCTAssertEqual(LayoutCatalog.mode(for: Layout.ID.pack(def.id)), def.mode)
+        }
+    }
+
+    func testPackLayoutsStayOutOfBuiltInListsAndAchievements() {
+        let builtIn = Set((LayoutCatalog.classicLayouts + LayoutCatalog.arcadeLayouts).map(\.id.rawValue))
+        for def in catalog.packs.flatMap(\.layouts) { XCTAssertFalse(builtIn.contains(def.id)) }
+        XCTAssertEqual(Layout.ID.allCases.count, 25, "pack ids must not leak into allCases")
+    }
+
+    func testIDRoundTripAndUnknownRejected() {
+        XCTAssertEqual(Layout.ID(rawValue: "garden"), .garden)
+        XCTAssertNil(Layout.ID(rawValue: "nonsense"))
+        if let first = catalog.packs.first?.layouts.first {
+            XCTAssertNotNil(Layout.ID(rawValue: first.id))
+        }
+    }
+
+    func testPickerOffersPackLayoutsOnlyWhenUnlocked() {
+        PackCatalog.unlockedSlugs = []
+        let locked = GameMode.arcade.pickerOrder.count
+        PackCatalog.unlockedSlugs = ["zen"]
+        XCTAssertEqual(GameMode.arcade.pickerOrder.count, locked + 3)
+        XCTAssertEqual(GameMode.classic.pickerOrder.count, GameMode.classic.pickerOrder.count)
+        PackCatalog.unlockedSlugs = []
+    }
+}

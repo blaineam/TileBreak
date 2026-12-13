@@ -49,8 +49,12 @@ enum GameMode: String, Codable, CaseIterable, Sendable, Hashable {
     /// Layout IDs as they appear in the picker, `.random` first.
     var pickerOrder: [Layout.ID] {
         switch self {
-        case .classic: return [.random] + LayoutCatalog.classicLayouts.map(\.id)
-        case .arcade:  return [.arcadeRandom] + LayoutCatalog.arcadeLayouts.map(\.id)
+        case .classic:
+            return [.random] + LayoutCatalog.classicLayouts.map(\.id)
+                + PackCatalog.shared.layoutIDs(mode: .classic, unlocked: PackCatalog.unlockedSlugs)
+        case .arcade:
+            return [.arcadeRandom] + LayoutCatalog.arcadeLayouts.map(\.id)
+                + PackCatalog.shared.layoutIDs(mode: .arcade, unlocked: PackCatalog.unlockedSlugs)
         }
     }
 

@@ -143,13 +143,13 @@ final class CollectionStore {
     private(set) var isWorking = false
     var message: String?
 
-    /// Slugs of the packs that have shipped in this build. Empty until the
-    /// first pack content lands, which keeps the paywall hidden until it has
-    /// something to sell.
-    var shippedPacks: [String] = []
+    /// Slugs of the packs that ship in this build.
+    var shippedPacks: [String] = PackCatalog.shippedSlugs
 
     /// Additional entitlement sources (Player Won bundle later). Any active one unlocks.
-    var bundles: [any PackEntitlementSource] = [NoBundleEntitlement()]
+    var bundles: [any PackEntitlementSource] = [NoBundleEntitlement()] {
+        didSet { publish() }
+    }
 
     @ObservationIgnored private let source: CollectionEntitlementSource
     @ObservationIgnored private let defaults: UserDefaults
@@ -167,6 +167,13 @@ final class CollectionStore {
         self.claimStore = claimStore
         self.ownedProductIDs = Set(defaults.stringArray(forKey: Self.cacheKey) ?? [])
         self.freeClaim = claimStore.read()
+        publish()
+    }
+
+    /// Mirrors what is unlocked into `PackCatalog.unlockedSlugs` so the model
+    /// layer (pickers, settings) can read it from any isolation.
+    private func publish() {
+        PackCatalog.unlockedSlugs = Set(shippedPacks.filter { isUnlocked(pack: $0) })
     }
 
     var bundleActive: Bool { bundles.contains { $0.isActive } }
@@ -202,6 +209,7 @@ final class CollectionStore {
             products = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
         }
         freeClaim = claimStore.read()
+        publish()
     }
 
     func buy(productID: String) async {
@@ -225,6 +233,7 @@ final class CollectionStore {
         guard freeClaim == nil, let claim = CollectionAccess.claimFree(slug: slug, existing: nil) else { return false }
         claimStore.write(claim)
         freeClaim = claim
+        publish()
         return true
     }
 
@@ -239,5 +248,6 @@ final class CollectionStore {
     private func setOwned(_ ids: Set<String>) {
         ownedProductIDs = ids
         defaults.set(Array(ids), forKey: Self.cacheKey)
+        publish()
     }
 }
