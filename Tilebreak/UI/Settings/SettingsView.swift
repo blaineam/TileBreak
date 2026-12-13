@@ -83,7 +83,7 @@ struct SettingsView: View {
 
                 Section("Theme") {
                     Picker(selection: $settings.themeId) {
-                        ForEach(Theme.ID.allCases, id: \.self) { id in
+                        ForEach(ThemeCatalog.pickerIDs(), id: \.self) { id in
                             Text(ThemeCatalog.theme(for: id).displayName).tag(id)
                         }
                     } label: {
@@ -253,7 +253,7 @@ private struct ThemeSwatchRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            ForEach(Theme.ID.allCases, id: \.self) { id in
+            ForEach(ThemeCatalog.pickerIDs(), id: \.self) { id in
                 let theme = ThemeCatalog.theme(for: id)
                 Button {
                     Haptics.shared.tileTap()

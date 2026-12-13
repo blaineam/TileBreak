@@ -52,11 +52,15 @@ final class GameSettings {
             // Push the new theme into the music engine immediately so
             // playback re-characters even when the change came from a
             // view that isn't currently observing it (e.g. Settings).
-            let newTheme = ThemeCatalog.theme(for: themeId)
+            let newTheme = theme
             MusicEngine.shared.updateTheme(newTheme)
         }
     }
-    var theme: Theme { ThemeCatalog.theme(for: themeId) }
+    /// The active theme; a pack theme whose pack is locked falls back to
+    /// Ivory (the saved choice is kept, so it returns once unlocked).
+    var theme: Theme {
+        PackThemes.isLocked(themeId) ? ThemeCatalog.ivory : ThemeCatalog.theme(for: themeId)
+    }
 
     /// Which mode the player is currently in. Each mode remembers its own
     /// layout choice, so switching to Arcade and back doesn't clobber the

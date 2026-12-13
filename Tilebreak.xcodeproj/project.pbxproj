@@ -101,6 +101,7 @@
 		CA3DC5E5929F41F37DD9AD44 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B6A5606D62F64B41B88BEB /* AchievementsView.swift */; };
 		CD9B2B65439373AFAFCCF65D /* FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 806B6C090EA879443518A058 /* FriendsView.swift */; };
 		D074DEEFB790314CA876A1E4 /* LocalizationCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C021CFC894BC3EB920F7486 /* LocalizationCatalogTests.swift */; };
+		D0855D47C8BE564F5F9252CA /* PackThemes.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEE5E6C6D1C93232689911E8 /* PackThemes.swift */; };
 		D1871945CB1A5AF9F15532ED /* HighScores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2067DBFC0FB21B33CCCC9EE7 /* HighScores.swift */; };
 		D6A1CD86808FE67D6AE30FD9 /* DeadlockOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9C5B3921CBE4306568293D /* DeadlockOverlay.swift */; };
 		DB98101340DE6EEF75404AD5 /* BoardMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */; };
@@ -289,6 +290,7 @@
 		E54D578E72C219488C8A46B3 /* PlayLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayLayout.swift; sourceTree = "<group>"; };
 		E60563DB8E23CF7E799433F4 /* CrossPlayModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlayModel.swift; sourceTree = "<group>"; };
 		EE18E8ED7EB4F452EA80B827 /* BoardSceneInteractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardSceneInteractionTests.swift; sourceTree = "<group>"; };
+		EEE5E6C6D1C93232689911E8 /* PackThemes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackThemes.swift; sourceTree = "<group>"; };
 		EF612D9E146A188118F0A814 /* crossplay-vectors.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "crossplay-vectors.json"; sourceTree = "<group>"; };
 		F054A4D1CAC008BE9F2DB811 /* EndOverlayDebugPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndOverlayDebugPreview.swift; sourceTree = "<group>"; };
 		F16B234389F8F04BF711B631 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -524,6 +526,7 @@
 			isa = PBXGroup;
 			children = (
 				847CF73A03B648E665DEB4B6 /* ClassicTileRenderer.swift */,
+				EEE5E6C6D1C93232689911E8 /* PackThemes.swift */,
 				F9102B4C72FF2863FA332344 /* Theme.swift */,
 				3BA8583B0FBD3D0D675A74BD /* TileFaceSet.swift */,
 			);
@@ -878,6 +881,7 @@
 				EA0004209413AAFA1C9E01F3 /* MusicEngine.swift in Sources */,
 				C4D206BAC72BDE960C1F76BE /* PackCatalog.swift in Sources */,
 				5350C7F05B66FB3C1E5A32E8 /* PackEntitlement.swift in Sources */,
+				D0855D47C8BE564F5F9252CA /* PackThemes.swift in Sources */,
 				5CE7CB1E3F9D204D49F57A3C /* ParticleEffects.swift in Sources */,
 				5DCCEF17B078107EAF93A1C2 /* PauseOverlay.swift in Sources */,
 				EB83DFBF52B751E2CCC081AC /* PersistenceStore.swift in Sources */,

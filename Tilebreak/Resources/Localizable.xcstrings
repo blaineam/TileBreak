@@ -4696,6 +4696,64 @@
         }
       }
     },
+    "Each pack also adds a matching table theme and music.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each pack also adds a matching table theme and music."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个包还附带匹配的桌面主题和音乐。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各パックには、合わせたテーブルテーマと音楽も付いています。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Paket bringt außerdem ein passendes Tisch-Design und Musik mit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque pack ajoute aussi un thème de table et une musique assortis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada pack también añade un tema de mesa y música a juego."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 팩에는 어울리는 테이블 테마와 음악도 포함됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada pacote também inclui um tema de mesa e música combinando."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni pacchetto aggiunge anche un tema del tavolo e una musica abbinati."
+          }
+        }
+      }
+    },
     "Enchanted Forest": {
       "localizations": {
         "en": {

@@ -58,3 +58,47 @@ final class PackCatalogTests: XCTestCase {
         PackCatalog.unlockedSlugs = []
     }
 }
+
+final class PackThemeTests: XCTestCase {
+    func testEveryShippedPackHasATheme() {
+        for slug in PackCatalog.shippedSlugs {
+            let t = PackThemes.theme(for: .pack(slug))
+            XCTAssertNotNil(t, slug)
+            XCTAssertEqual(t?.id.rawValue, "pack." + slug)
+            XCTAssertFalse(t?.displayName.isEmpty ?? true)
+        }
+        XCTAssertEqual(PackThemes.all.count, PackCatalog.shippedSlugs.count)
+    }
+
+    func testPackThemesAreDistinctFromBuiltInsAndEachOther() {
+        let ids = PackThemes.all.map(\.id.rawValue)
+        XCTAssertEqual(Set(ids).count, ids.count)
+        XCTAssertTrue(Set(ids).isDisjoint(with: Theme.ID.allCases.map(\.rawValue)))
+        XCTAssertEqual(Theme.ID.allCases.count, 6)
+    }
+
+    func testIdRoundTripAndUnknownRejected() {
+        XCTAssertEqual(Theme.ID(rawValue: "pack.ocean"), Theme.ID.pack("ocean"))
+        XCTAssertNil(Theme.ID(rawValue: "pack.nope"))
+        XCTAssertEqual(ThemeCatalog.theme(for: .pack("neon")).id, Theme.ID.pack("neon"))
+    }
+
+    func testPickerOffersOnlyUnlockedPackThemes() {
+        XCTAssertEqual(ThemeCatalog.pickerIDs(unlocked: []), Theme.ID.allCases)
+        XCTAssertEqual(ThemeCatalog.pickerIDs(unlocked: ["zen"]), Theme.ID.allCases + [.pack("zen")])
+        XCTAssertTrue(PackThemes.isLocked(.pack("zen"), unlocked: []))
+        XCTAssertFalse(PackThemes.isLocked(.pack("zen"), unlocked: ["zen"]))
+        XCTAssertFalse(PackThemes.isLocked(.ivory, unlocked: []))
+    }
+
+    func testPaletteIsLegibleAndMusicIsSane() {
+        for t in PackThemes.all {
+            XCTAssertGreaterThan(t.musicCharacter.bpm, 40)
+            XCTAssertLessThan(t.musicCharacter.bpm, 130)
+            XCTAssertTrue((36...72).contains(t.musicRoot))
+            var a: CGFloat = 0, w: CGFloat = 0
+            t.backgroundMid.getWhite(&w, alpha: &a)
+            XCTAssertLessThan(w, 0.35, "\(t.id.rawValue) background should stay dark")
+        }
+    }
+}

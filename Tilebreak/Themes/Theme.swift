@@ -9,8 +9,24 @@ struct Theme: Sendable, Identifiable, Hashable {
     static func == (lhs: Theme, rhs: Theme) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
-    enum ID: String, Sendable, Hashable, CaseIterable, Codable {
-        case ivory, jade, midnight, cherry, lantern, cyber
+    /// Extensible id: the six built-ins plus pack themes ("pack.<slug>").
+    struct ID: RawRepresentable, Sendable, Hashable, Codable {
+        let rawValue: String
+        init(_ raw: String) { rawValue = raw }
+        init?(rawValue: String) {
+            guard Self.allCases.contains(where: { $0.rawValue == rawValue })
+                    || PackThemes.contains(id: rawValue) else { return nil }
+            self.rawValue = rawValue
+        }
+        static let ivory = ID("ivory")
+        static let jade = ID("jade")
+        static let midnight = ID("midnight")
+        static let cherry = ID("cherry")
+        static let lantern = ID("lantern")
+        static let cyber = ID("cyber")
+        /// Built-ins only; pack themes come from ``PackThemes``.
+        static let allCases: [ID] = [.ivory, .jade, .midnight, .cherry, .lantern, .cyber]
+        static func pack(_ slug: String) -> ID { ID("pack.\(slug)") }
     }
 
     /// Pentatonic mode used by the music engine. Theme-specific so the
@@ -48,7 +64,7 @@ struct Theme: Sendable, Identifiable, Hashable {
     }
 }
 
-private enum MusicCharacters {
+enum MusicCharacters {
     /// Plucked koto-like: bright sine + 3rd harmonic, soft attack,
     /// gentle random walk at a relaxed tempo.
     static let koto = MusicCharacter(
@@ -235,6 +251,11 @@ enum ThemeCatalog {
 
     static let all: [Theme] = [ivory, jade, midnight, cherry, lantern, cyber]
     static func theme(for id: Theme.ID) -> Theme {
-        all.first { $0.id == id } ?? ivory
+        all.first { $0.id == id } ?? PackThemes.theme(for: id) ?? ivory
+    }
+
+    /// Theme ids offered in pickers: built-ins plus unlocked pack themes.
+    static func pickerIDs(unlocked: Set<String> = PackCatalog.unlockedSlugs) -> [Theme.ID] {
+        Theme.ID.allCases + PackThemes.ids(unlocked: unlocked)
     }
 }

@@ -26,6 +26,10 @@ struct CollectionSheet: View {
                     Text("Themed board shapes. Everything already in Tilebreak stays included.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    Text("Each pack also adds a matching table theme and music.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("CollectionThemeNote")
                     if store.freeClaim == nil {
                         Text("Choose your free pack: pick any one below and it is yours.")
                             .font(.headline)
