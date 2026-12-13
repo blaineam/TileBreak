@@ -22,6 +22,15 @@ def from_heights(heights):
     top = max(heights)
     return ["".join("#" if top - r <= h else "." for h in heights) for r in range(top)]
 
+def skyline_rows():
+    """A city skyline: 5 buildings of clearly different heights (two of them 2 columns
+    wide), flat rooftops, an antenna on the tallest, a few window gaps."""
+    heights = [7, 7, 11, 9, 5, 8, 6]          # buildings: columns 0-1, 2-3 (antenna on 2), 4, 5, 6
+    gaps = {(1, 2), (1, 4), (3, 3), (3, 6), (5, 4)}   # (column, level from the bottom)
+    top = max(heights)
+    return ["".join("#" if top - r <= h and (c, top - r) not in gaps else "." for c, h in enumerate(heights))
+            for r in range(top)]
+
 # (id, name, mode, layers, silhouette rows)
 PACKS = {
  "zen": ("Zen Garden", [
@@ -101,7 +110,7 @@ PACKS = {
    "#....#", "##..##", "######", "######", "######", ".####.", "..##.."]),
   ("neon.ramenbowl", "Ramen Bowl", "arcade", 2, [
    "#.#.#.", "######", "######", ".####.", "..##..", ".####."]),
-  ("neon.skyline", "Skyline", "classic", 4, from_heights([5, 6, 8, 11, 8, 6, 4])),
+  ("neon.skyline", "Skyline", "classic", 0, skyline_rows()),
   ("neon.crossing", "Shibuya Crossing", "classic", 3, [
    "#######", "#.#.#.#", "#######", "#.#.#.#", "#######", "#.#.#.#", "#######", "#.#.#.#"]),
   ("neon.tower", "Neon Tower", "classic", 4, [
@@ -120,14 +129,14 @@ def erode_soft(s):
     return {(c, r) for (c, r) in s
             if sum(((c+dc, r+dr) in s) for dc, dr in ((1,0),(-1,0),(0,1),(0,-1))) >= 3}
 
-def build_classic(rows, target=144):
+def build_classic(rows, target=144, flat=False):
     """Stack soft-eroded layers (same footprint when erosion would collapse)
     until the board reaches the target, then trim the top layer to fit."""
     cur = cells(rows)
     stack, total = [], 0
     while total < target and len(stack) < 7:
         stack.append(cur); total += len(cur)
-        nxt = erode_soft(cur)
+        nxt = cur if flat else erode_soft(cur)
         cur = nxt if len(nxt) >= max(6, int(len(cur) * 0.55)) else cur
     pos = [(c*2, r*2, z) for z, s in enumerate(stack) for (c, r) in sorted(s, key=lambda t: (t[1], t[0]))]
     while len(pos) > target:   # trim from the top layer, outermost last-row first
@@ -138,7 +147,7 @@ def build_classic(rows, target=144):
     return pos
 
 def build(rows, layers, mode="arcade"):
-    return build_classic(rows) if mode == "classic" else build_arcade(rows, layers)
+    return build_classic(rows, flat=(layers == 0)) if mode == "classic" else build_arcade(rows, layers)
 
 def build_arcade(rows, layers):
     base = cells(rows)
