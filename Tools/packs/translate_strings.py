@@ -6,6 +6,16 @@ import json, os
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Tilebreak", "Resources", "Localizable.xcstrings")
 L = ["zh-Hans", "ja", "de", "fr", "es", "ko", "pt-BR", "it"]
 T = {
+"Get it all for %@": ["以 %@ 全部获取","%@ ですべて手に入れる","Alles für %@","Tout avoir pour %@","Consíguelo todo por %@","%@에 모두 받기","Leve tudo por %@","Prendi tutto a %@"],
+"Save %@": ["节省 %@","%@ おトク","Spare %@","Économisez %@","Ahorra %@","%@ 절약","Economize %@","Risparmia %@"],
+"All %lld packs · %lld layouts": ["全部 %lld 个包 · %lld 种布局","全 %lld パック · %lld レイアウト","Alle %lld Pakete · %lld Layouts","Les %lld packs · %lld dispositions","Los %lld packs · %lld diseños","팩 %lld개 전체 · 레이아웃 %lld개","Todos os %lld pacotes · %lld layouts","Tutti i %lld pacchetti · %lld layout"],
+"%lld layouts": ["%lld 种布局","%lld レイアウト","%lld Layouts","%lld dispositions","%lld diseños","레이아웃 %lld개","%lld layouts","%lld layout"],
+"Hear it": ["试听","聴いてみる","Anhören","Écouter","Escuchar","들어보기","Ouvir","Ascolta"],
+"Stop": ["停止","停止","Stopp","Arrêter","Detener","정지","Parar","Ferma"],
+"Preview": ["预览","プレビュー","Vorschau","Aperçu","Vista previa","미리보기","Prévia","Anteprima"],
+"Unlocked": ["已解锁","アンロック済み","Freigeschaltet","Débloqué","Desbloqueado","잠금 해제됨","Desbloqueado","Sbloccato"],
+"Use this theme": ["使用此主题","このテーマを使う","Dieses Design nutzen","Utiliser ce thème","Usar este tema","이 테마 사용","Usar este tema","Usa questo tema"],
+"Take this one free": ["免费领取这个","これを無料で受け取る","Dieses gratis nehmen","Prendre celui-ci gratuitement","Llevarme este gratis","이것을 무료로 받기","Levar este de graça","Prendi questo gratis"],
 "Each pack also adds a matching table theme and music.": ["每个包还附带匹配的桌面主题和音乐。","各パックには、合わせたテーブルテーマと音楽も付いています。","Jedes Paket bringt außerdem ein passendes Tisch-Design und Musik mit.","Chaque pack ajoute aussi un thème de table et une musique assortis.","Cada pack también añade un tema de mesa y música a juego.","각 팩에는 어울리는 테이블 테마와 음악도 포함됩니다.","Cada pacote também inclui um tema de mesa e música combinando.","Ogni pacchetto aggiunge anche un tema del tavolo e una musica abbinati."],
 "Layout Packs": ["布局包","レイアウトパック","Layout-Pakete","Packs de dispositions","Packs de diseños","레이아웃 팩","Pacotes de layouts","Pacchetti di schemi"],
 "Themed board shapes. Everything already in Tilebreak stays included.": ["主题棋盘形状。Tilebreak 中已有的所有内容都保持包含在内。","テーマ別の盤面の形。Tilebreakにすでにあるものはすべてそのまま含まれます。","Thematische Brettformen. Alles, was schon in Tilebreak steckt, bleibt enthalten.","Des formes de plateau thématiques. Tout ce qui est déjà dans Tilebreak reste inclus.","Formas de tablero temáticas. Todo lo que ya incluye Tilebreak sigue incluido.","테마별 보드 모양. Tilebreak에 이미 있는 모든 것은 그대로 포함됩니다.","Formatos de tabuleiro temáticos. Tudo o que já está no Tilebreak continua incluído.","Forme di tavola a tema. Tutto ciò che è già in Tilebreak resta incluso."],

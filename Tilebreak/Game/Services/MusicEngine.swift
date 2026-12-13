@@ -66,6 +66,37 @@ final class MusicEngine: @unchecked Sendable {
         queue.async { [self] in self.stopInternal() }
     }
 
+    // MARK: - Store audition
+
+    private var previewRestore: Bool?
+
+    /// Plays `theme` for the pack store regardless of the Music setting
+    /// (the player explicitly tapped "Hear it"). Remembers whether game
+    /// music was running so ``endPreview()`` can put things back.
+    @MainActor
+    func preview(theme: Theme) {
+        let snapshot = theme
+        queue.async { [self] in
+            if previewRestore == nil { previewRestore = isRunning }
+            if isRunning { stopInternal() }
+            self.theme = snapshot
+            startInternal()
+        }
+    }
+
+    /// Stops the audition and restores whatever was playing before it.
+    @MainActor
+    func endPreview() {
+        let restoreTheme = GameSettings.shared.theme
+        queue.async { [self] in
+            guard let wasRunning = previewRestore else { return }
+            previewRestore = nil
+            stopInternal()
+            self.theme = restoreTheme
+            if wasRunning { startInternal() }
+        }
+    }
+
     #if DEBUG
     // MARK: - Test seams (Debug only)
 

@@ -176,6 +176,32 @@ final class CollectionStore {
         PackCatalog.unlockedSlugs = Set(shippedPacks.filter { isUnlocked(pack: $0) })
     }
 
+    #if DEBUG
+    /// Test/screenshot seam: fixed prices instead of StoreKit products. Never
+    /// compiled into a release build, so shipped prices come only from StoreKit.
+    var debugPrices: [String: Decimal] = [:]
+    #endif
+
+    /// Localised price string for a product id (StoreKit only in release).
+    func displayPrice(for id: String) -> String? {
+        #if DEBUG
+        if let d = debugPrices[id] { return format(d) }
+        #endif
+        return products[id]?.displayPrice
+    }
+
+    func amount(for id: String) -> Decimal? {
+        #if DEBUG
+        if let d = debugPrices[id] { return d }
+        #endif
+        return products[id]?.price
+    }
+
+    func format(_ amount: Decimal) -> String {
+        if let any = products.values.first { return amount.formatted(any.priceFormatStyle) }
+        return amount.formatted(.currency(code: "USD"))
+    }
+
     var bundleActive: Bool { bundles.contains { $0.isActive } }
 
     func isUnlocked(pack slug: String) -> Bool {
