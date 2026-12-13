@@ -110,3 +110,7 @@ Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it
 Done: `tools/packs/author.py` (36 launch layouts for zen, ocean, cosmos, forest, castle, neon; validated counts, support and overlap; contact sheets in `tools/packs/sheets/`), the data loader (`PackCatalog`), `Layout.ID` as an extensible struct, picker/lapse behaviour, pack sheet and settings entry, unit tests (`PackCatalogTests`, `CollectionAccessTests`). Model/Store files pass `swiftc -typecheck`; the full app was NOT built and NO tests have run (host Mac load ~300; QA only in the Hank guest).
 
 Not done: pack music and backgrounds (themes per pack), locked-layout previews, art review of the silhouettes (first pass, owner to review the sheets), 9-locale strings for the pack sheet and the 36+6 names, Rust/WASM/Android pickup of the JSON, ASC IAPs (create once content is complete), review screenshots, final build and Soren run.
+
+## 11. ASC setup (2026-12-12)
+
+Created via `rocket scripts/create-iap.mjs` (unsubmitted, MISSING_METADATA until a review screenshot is attached with the build): `com.blainemiller.Tilebreak.pack.{zen,ocean,cosmos,forest,castle,neon}` at $1.99 and `com.blainemiller.Tilebreak.collection` (Complete Collection) at $14.99, all non-consumable, en-US only. Launch copy promises board shapes only (no music or backgrounds yet). Still to do: IAP localizations for the other 8 languages, review screenshots (Hank guest), attach to the build, final upload. Full app + test targets compile (`build-for-testing`, iOS Simulator, no sim run).
