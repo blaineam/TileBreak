@@ -31,8 +31,11 @@ Combo-Serien vervielfachen deine Punkte bis 5×. Ein Fehlgriff oder ein Hinweis 
 Sechs weltweite Bestenlisten, nach Modus getrennt für faire Vergleiche: Klassik mit bester Einzelpartie, schnellster Runde und längster Combo, Arcade mit eigenen Listen für Punkte, Zeit und geschaffte Layouts – so gewertet, dass 24 und 84 Steine gleichwertig ranken. Dazu 19 Erfolge rund um Tempo, Präzision, Combos, Entdeckung, Punkte und Ausdauer, samt Galerie mit allem noch Verschlossenen. Erfolge werden zuerst auf dem Gerät gespeichert und ans Game Center gespiegelt – alles funktioniert also auch ohne Anmeldung. Der Endbildschirm zeigt neben jedem Wert deinen persönlichen Rekord samt Datum und hebt neue Bestwerte in Gold hervor. Nach einem Klassik-Sieg schickst du Freunden eine echte native Herausforderung – mit Banner und Zielpunktzahl im Spiel.
 — SAUBER GEBAUT —
 Handgemacht in SwiftUI und SpriteKit, ohne Fremd-SDKs, ohne Analytics, ohne Werbung, ohne Tracking. Die klassischen Steinmotive werden prozedural in CoreGraphics gezeichnet und sind in jeder Größe scharf. Auch das App-Icon ist prozedural, erzeugt per Swift-Skript. Swift 6 Strict Concurrency. Schont den Akku, läuft überall flüssig.
-Einmalkauf. Keine Mikrotransaktionen, keine Abos, keine Überraschungen.
+Einmalkauf, keine Werbung, keine Abos. Optionale In-App-Käufe (Layout-Pakete mit eigenem Tisch-Design und Musik) finanzieren neue Funktionen und Geräte-Fixes; alles andere geht auch ohne. Eine von 24+ Apps einer einzelnen Person.
 Kombinieren. Verketten. Abräumen.
+
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://wemiller.com/privacy/
 
 ## keywords
 mahjong,solitär,puzzle,shanghai,zen,klassisch,offline,entspannen,gehirn,denkspiel,paare,onet

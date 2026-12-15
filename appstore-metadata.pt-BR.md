@@ -28,11 +28,14 @@ Cada tema traz seu próprio motor musical não repetitivo rodando no agendador d
 — PONTUAÇÃO QUE PREMIA HABILIDADE —
 Sequências de combo multiplicam sua pontuação em até 5×. Um toque errado ou uma dica quebra a sequência. Partidas rápidas rendem pontuações altas. As lentas também pontuam — mas a tela final mostra exatamente quanto cada dica, desfazer e embaralhamento custou.
 — GAME CENTER E CONQUISTAS —
-Seis rankings globais, separados por modo para comparar pontuações de forma justa: Clássico tem melhor pontuação em uma partida, limpeza mais rápida e maior combo; Arcade tem seus próprios rankings de pontuação, tempo e layouts concluídos — calculados para que uma limpeza de 24 peças e outra de 84 concorram em igualdade. Mais 19 conquistas de velocidade, precisão, combos, exploração, pontuação e persistência, com uma galeria mostrando o que ainda está bloqueado. As conquistas são registradas primeiro no aparelho e espelhadas no Game Center, então tudo funciona mesmo sem login. A tela final mostra seu recorde pessoal ao lado de cada estatística, com a data em que foi feito, e destaca em dourado cada novo recorde. Depois de vencer no Clássico, envie um desafio nativo a um amigo: ele recebe um aviso no jogo com a pontuação a superar.
+Seis rankings globais, separados por modo para comparar pontuações de forma justa: Clássico tem melhor pontuação em uma partida, limpeza mais rápida e maior combo; Arcade tem seus próprios rankings de pontuação, tempo e layouts concluídos — calculados para que uma limpeza de 24 peças e outra de 84 concorram em igualdade. Mais 19 conquistas de velocidade, precisão, combos, exploração, pontuação e persistência, com uma galeria mostrando o que ainda está bloqueado. As conquistas são registradas primeiro no aparelho e espelhadas no Game Center, então tudo funciona mesmo sem login. A tela final mostra seu recorde pessoal ao lado de cada estatística, com a data em que foi feito, e destaca em dourado cada novo recorde.
 — FEITO COM CAPRICHO —
 Construído à mão em SwiftUI e SpriteKit, sem SDKs de terceiros, sem análise de dados, sem anúncios e sem rastreamento. As faces clássicas de Mahjong são desenhadas por procedimento em CoreGraphics, nítidas em qualquer tamanho. O ícone do app também é procedural, gerado por um script Swift. Concorrência estrita do Swift 6. Leve na bateria, rápido em qualquer aparelho.
-Compra única. Sem microtransações, sem assinaturas, sem surpresas.
+Compra única, sem anúncios nem assinaturas. Compras opcionais (pacotes de layouts com tema de mesa e música) financiam novos recursos e correções; tudo funciona sem elas. Um de mais de 24 apps de uma só pessoa.
 Combine. Encadeie. Limpe.
+
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://wemiller.com/privacy/
 
 ## keywords
 paciência,mahjong,combinar,pares,zen,clássico,offline,relaxar,quebra-cabeça,cérebro,chinês,kyodai

@@ -28,11 +28,14 @@ Chaque thème embarque son moteur musical sans répétition, cadencé à l'écha
 — UN SCORE QUI RÉCOMPENSE L'ADRESSE —
 Les séries de combos multiplient votre score jusqu'à 5×. Une touche à côté ou un indice brise la série. Les parties rapides rapportent gros. Les autres s'en sortent bien aussi — mais l'écran final vous montrera le coût exact de chaque indice, annulation et mélange.
 — GAME CENTER ET SUCCÈS —
-Six classements mondiaux, séparés par mode pour une comparaison toujours équitable : Classique propose meilleur score, temps le plus rapide et plus long combo ; Arcade a ses propres tableaux de score, de temps et de dispositions terminées — calculés pour qu'un plateau de 24 tuiles et un de 84 se valent. Plus 19 succès autour de la vitesse, la précision, les combos, l'exploration, le score et la persévérance, avec une galerie des trophées encore verrouillés. Les succès sont enregistrés d'abord sur l'appareil puis synchronisés avec Game Center : tout fonctionne même sans connexion. L'écran de fin affiche votre record personnel à côté de chaque statistique, avec sa date, et met en or tout nouveau record. Après une victoire en Classique, défiez un ami : il recevra une bannière avec le score à battre.
+Six classements mondiaux, séparés par mode pour une comparaison toujours équitable : Classique propose meilleur score, temps le plus rapide et plus long combo ; Arcade a ses propres tableaux de score, de temps et de dispositions terminées — calculés pour qu'un plateau de 24 tuiles et un de 84 se valent. Plus 19 succès autour de la vitesse, la précision, les combos, l'exploration, le score et la persévérance, avec une galerie des trophées encore verrouillés. Les succès sont enregistrés d'abord sur l'appareil puis synchronisés avec Game Center : tout fonctionne même sans connexion. L'écran de fin affiche votre record personnel à côté de chaque statistique, avec sa date, et met en or tout nouveau record.
 — UNE BASE SAINE —
 Conçu à la main en SwiftUI et SpriteKit, sans aucun SDK tiers, sans analyse d'usage, sans pub, sans pistage. Les tuiles de mahjong classiques sont tracées en CoreGraphics, donc nettes à toute taille. L'icône aussi est procédurale, générée par un script Swift. Concurrence stricte Swift 6. Économe en batterie, rapide partout.
-Un achat unique. Pas de microtransactions, pas d'abonnement, pas de surprise.
+Achat unique, sans pub ni abonnement. Des achats facultatifs (packs de dispositions avec thème de table et musique) financent nouvelles fonctions et correctifs ; tout marche sans. L'une des 24+ apps d'une seule personne.
 Associez. Enchaînez. Videz.
+
+Conditions d'utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité: https://wemiller.com/privacy/
 
 ## keywords
 solitaire,mahjong,puzzle,zen,relaxant,hors-ligne,cerveau,paires,chinois,classique,onet

@@ -404,6 +404,13 @@ struct CollectionSheet: View {
             Text("Layout packs are completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.")
                 .font(.footnote).foregroundStyle(.white.opacity(0.7))
                 .accessibilityIdentifier("CollectionSupportNote")
+            HStack(spacing: 18) {
+                Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    .accessibilityIdentifier("CollectionTermsLink")
+                Link("Privacy Policy", destination: URL(string: "https://wemiller.com/privacy/")!)
+                    .accessibilityIdentifier("CollectionPrivacyLink")
+            }
+            .font(.footnote.weight(.semibold))
             if let message = store.message {
                 Text(message).font(.footnote).foregroundStyle(.white.opacity(0.7))
             }

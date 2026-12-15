@@ -28,11 +28,14 @@ Cada tema incluye su propio motor musical no repetitivo sobre el planificador de
 — PUNTUACIÓN QUE PREMIA LA HABILIDAD —
 Las rachas de combo multiplican tu puntuación hasta 5×. Un toque fallido o una pista rompen la racha. Despejar rápido da puntuaciones altas; despacio también puntúa, pero en la pantalla final verás exactamente cuánto te costó cada pista, cada deshacer y cada barajado.
 — GAME CENTER Y LOGROS —
-Seis clasificaciones globales separadas por modo para comparar siempre en igualdad: Clásico tiene mejor puntuación por partida, despeje más rápido y combo más largo; Arcade tiene las suyas de puntuación, tiempo y tableros despejados, calculadas para que despejar 24 u 84 fichas compita en igualdad. Además, 19 logros de velocidad, precisión, combos, exploración, puntuación y constancia, con una galería que muestra los que faltan. Los logros se registran primero en el dispositivo y se sincronizan con Game Center, así que todo funciona aunque nunca inicies sesión. La pantalla final muestra tu récord personal junto a cada estadística, con la fecha en que lo lograste, y destaca en dorado cada nueva marca. Tras ganar en Clásico, envía un reto nativo a un amigo: recibirá un aviso en el juego con la puntuación a batir.
+Seis clasificaciones globales separadas por modo para comparar siempre en igualdad: Clásico tiene mejor puntuación por partida, despeje más rápido y combo más largo; Arcade tiene las suyas de puntuación, tiempo y tableros despejados, calculadas para que despejar 24 u 84 fichas compita en igualdad. Además, 19 logros de velocidad, precisión, combos, exploración, puntuación y constancia, con una galería que muestra los que faltan. Los logros se registran primero en el dispositivo y se sincronizan con Game Center, así que todo funciona aunque nunca inicies sesión. La pantalla final muestra tu récord personal junto a cada estadística, con la fecha en que lo lograste, y destaca en dorado cada nueva marca.
 — HECHO CON MIMO —
 Creado a mano en SwiftUI y SpriteKit, sin SDK de terceros, sin analíticas, sin anuncios y sin rastreo. Las fichas clásicas se dibujan por procedimiento en CoreGraphics para verse nítidas a cualquier tamaño. El icono también es procedimental, generado por un script de Swift. Concurrencia estricta de Swift 6. Ligero con la batería y rápido en cualquier dispositivo.
-Un pago único. Sin microtransacciones, sin suscripciones, sin sorpresas.
+Pago único, sin anuncios ni suscripciones. Las compras opcionales (packs de diseños con tema de mesa y música) financian nuevas funciones y arreglos; todo funciona sin ellas. Una de más de 24 apps de una sola persona.
 Empareja. Encadena. Despeja.
+
+Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: https://wemiller.com/privacy/
 
 ## keywords
 mahjong,fichas,solitario,puzle,relax,zen,offline,cerebro,conectar,clásico,chino,parejas

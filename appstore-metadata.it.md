@@ -28,11 +28,14 @@ Ogni tema ha il proprio motore musicale non ripetitivo, basato sullo scheduler c
 — PUNTEGGI CHE PREMIANO L'ABILITÀ —
 Le combo moltiplicano il punteggio fino a 5×. Un tocco sbagliato o un suggerimento interrompe la serie. Le partite veloci fruttano punteggi importanti. Anche quelle lente rendono bene — ma nella schermata finale vedrai esattamente quanto ti sono costati suggerimenti, annullamenti e rimescolamenti.
 — GAME CENTER E OBIETTIVI —
-Sei classifiche globali, divise per modalità così i confronti sono sempre equi: Classica ha miglior punteggio, partita più veloce e combo più lunga; Arcade ha le sue classifiche di punteggio, tempo e disposizioni completate — calibrate perché un tavolo da 24 e uno da 84 tessere valgano allo stesso modo. In più 19 obiettivi tra velocità, precisione, combo, esplorazione, punteggio e costanza, con una galleria di quelli ancora bloccati. Gli obiettivi vengono registrati prima sul dispositivo e poi sincronizzati con Game Center: l'esperienza è completa anche senza mai accedere. La schermata di fine partita mostra il tuo record personale accanto a ogni statistica, con la data, ed evidenzia in oro i nuovi primati. Dopo una vittoria in Classica puoi sfidare un amico: riceverà un banner in-game con il punteggio da battere.
+Sei classifiche globali, divise per modalità così i confronti sono sempre equi: Classica ha miglior punteggio, partita più veloce e combo più lunga; Arcade ha le sue classifiche di punteggio, tempo e disposizioni completate — calibrate perché un tavolo da 24 e uno da 84 tessere valgano allo stesso modo. In più 19 obiettivi tra velocità, precisione, combo, esplorazione, punteggio e costanza, con una galleria di quelli ancora bloccati. Gli obiettivi vengono registrati prima sul dispositivo e poi sincronizzati con Game Center: l'esperienza è completa anche senza mai accedere. La schermata di fine partita mostra il tuo record personale accanto a ogni statistica, con la data, ed evidenzia in oro i nuovi primati.
 — COSTRUITO BENE —
 Realizzato a mano in SwiftUI e SpriteKit, senza SDK di terze parti, senza analitiche, senza pubblicità, senza tracciamento. Le tessere Mahjong classiche sono disegnate proceduralmente in CoreGraphics, quindi nitide a ogni dimensione. Anche l'icona è procedurale, generata da uno script Swift. Concorrenza rigorosa Swift 6. Leggero sulla batteria, veloce su ogni dispositivo.
-Acquisto singolo. Nessuna microtransazione, nessun abbonamento, nessuna sorpresa.
+Acquisto singolo, senza pubblicità né abbonamenti. Acquisti facoltativi (pacchetti di schemi con tema del tavolo e musica) finanziano nuove funzioni e correzioni; tutto funziona anche senza. Una delle oltre 24 app di una sola persona.
 Abbina. Combina. Completa.
+
+Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://wemiller.com/privacy/
 
 ## keywords
 solitario,mahjong,rompicapo,shanghai,onet,zen,offline,relax,cinese,majong,connetti,kyodai,gratis
