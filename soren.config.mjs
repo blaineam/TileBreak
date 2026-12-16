@@ -34,7 +34,7 @@ export default {
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPad Pro 13-inch (M5), iOS 27.0 — exercises the iPad idiom paths in
       // BoardMetrics and the BoardScene resize/rebuild tests.
-      destination: 'platform=iOS Simulator,id=0FFBB0CF-E96C-4DBB-8E93-3E4AE7A728E1',
+      destination: 'platform=iOS Simulator,name=Tilebreak UI iPad Pro 13-inch (M5)',
       xcodegen: true,
       extraArgs: ['-only-testing:TilebreakTests', '-parallel-testing-enabled', 'NO'],
       description: 'TilebreakTests unit suite on iPad simulator',
@@ -56,7 +56,7 @@ export default {
       type: 'xcodebuild-test',
       project: 'Tilebreak.xcodeproj', scheme: 'Tilebreak',
       // iPad Pro 13-inch (M5), iOS 27.0 — adds the rotation tests.
-      destination: 'platform=iOS Simulator,id=0FFBB0CF-E96C-4DBB-8E93-3E4AE7A728E1',
+      destination: 'platform=iOS Simulator,name=Tilebreak UI iPad Pro 13-inch (M5)',
       xcodegen: true,
       extraArgs: ['-only-testing:TilebreakUITests', '-parallel-testing-enabled', 'NO'],
       description: 'TilebreakUITests XCUITest suite on iPad simulator',
