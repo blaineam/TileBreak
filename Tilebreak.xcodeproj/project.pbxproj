@@ -19,11 +19,13 @@
 		1B57C5CC44DBCED4084592D2 /* CrossPlayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60563DB8E23CF7E799433F4 /* CrossPlayModel.swift */; };
 		21830F535F17DA0C1F1C1E8F /* TileAccessibilityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745A66FEAFC4FEFD945491F8 /* TileAccessibilityBridge.swift */; };
 		23516941C69F33996CED1E2A /* BoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7B96064C7264BA1E082E3D /* BoardTests.swift */; };
+		256FAEFCC3A1046A273B10DA /* CrossPlayGoldenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C135170B38A33F9DF1BE865E /* CrossPlayGoldenTests.swift */; };
 		28A73326D04B4CD26C8A223E /* GameResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7942314A91CD43CB0881A6E6 /* GameResult.swift */; };
 		2BC5553616A433F8D50AF803 /* TileFaceAndThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A67940A04EE3701473FF2E0 /* TileFaceAndThemeTests.swift */; };
 		2DA3CB014E9555A4FA38AD68 /* BackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55BBEBB9F5E69C410EBB4E07 /* BackgroundView.swift */; };
 		303320F9947FC83CF9D86201 /* SolvableGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4FE39982EF6CB58FEA8F52 /* SolvableGenerator.swift */; };
 		31A74DF946F17C5BCC38318E /* Solver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BBDB516E7AFE3B2F1A6056 /* Solver.swift */; };
+		32FCFDAF3306E73EF14D9148 /* CrossPlaySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */; };
 		3546165722A1BA909FF05B4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */; };
 		3675582A0346811EB3338638 /* GameSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9278F020CE85F849ED1119C /* GameSettingsTests.swift */; };
 		3A22B8DC0C2427BBD6F50BAF /* CrossPlaySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D72131C02F479319586CF5 /* CrossPlaySession.swift */; };
@@ -77,6 +79,7 @@
 		A9AC055B86C5A3227E96CDC5 /* UndoRedrawTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC62A42AB8380EA75FC64205 /* UndoRedrawTests.swift */; };
 		ABAA552425C83F4190C8FDE5 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9102B4C72FF2863FA332344 /* Theme.swift */; };
 		ABFDB90FC8EE97F8BB7587BB /* FriendsPlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F19D57E822EF41B9C9FF1F /* FriendsPlayView.swift */; };
+		AD3C04621A0BBCAE312E47F1 /* CrossPlayModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C7ACC924DF36A3B50CD6E8 /* CrossPlayModelTests.swift */; };
 		B0F9987F6C9B4BBE004DFF03 /* BoardMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4713AE1E0F6746C771815920 /* BoardMetrics.swift */; };
 		B11AB73F127CBB297F93F24C /* HUDControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C1E9A79B82FC9B8609938B /* HUDControls.swift */; };
 		B96909F2D95BCF1D8E19B51B /* TilebreakUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AD0DE1540CA013D4B50D00B /* TilebreakUITestCase.swift */; };
@@ -150,6 +153,7 @@
 		23ACE3A0EEEE51CA535101A7 /* SavedGame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedGame.swift; sourceTree = "<group>"; };
 		26121B7DF5CEEA2B7BCA601E /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		29860551896F45D7BDF80ECA /* GameEndRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEndRecorderTests.swift; sourceTree = "<group>"; };
+		3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlaySessionTests.swift; sourceTree = "<group>"; };
 		33122B430CD1F4B4B2603C6E /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
 		334A28AA08FDB81F3F46738E /* SolverAndBoardRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolverAndBoardRulesTests.swift; sourceTree = "<group>"; };
 		351E2AA335681281E96B3FD0 /* Tilebreak.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tilebreak.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -193,6 +197,7 @@
 		806B6C090EA879443518A058 /* FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendsView.swift; sourceTree = "<group>"; };
 		847CF73A03B648E665DEB4B6 /* ClassicTileRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicTileRenderer.swift; sourceTree = "<group>"; };
 		848368A1265827CF564F7D8C /* ParticleEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleEffects.swift; sourceTree = "<group>"; };
+		88C7ACC924DF36A3B50CD6E8 /* CrossPlayModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlayModelTests.swift; sourceTree = "<group>"; };
 		88FE4A547A473F698104F880 /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTests.swift; sourceTree = "<group>"; };
 		8ADE691D65738D9708DFCE51 /* AchievementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementTests.swift; sourceTree = "<group>"; };
 		8E8DC5764C3D814F5E919CE3 /* UITestModeFixtureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestModeFixtureTests.swift; sourceTree = "<group>"; };
@@ -216,6 +221,7 @@
 		B668F16971F5A4B064A4C48E /* CrossPlayWire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlayWire.swift; sourceTree = "<group>"; };
 		BB4F6C0619F420546620394E /* GameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTests.swift; sourceTree = "<group>"; };
 		BD93569CDD7B908520AE2E68 /* TileNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileNode.swift; sourceTree = "<group>"; };
+		C135170B38A33F9DF1BE865E /* CrossPlayGoldenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossPlayGoldenTests.swift; sourceTree = "<group>"; };
 		C363834AD74D79CDE826B73B /* HighScoresTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighScoresTests.swift; sourceTree = "<group>"; };
 		C67FFD1F1F83FF8122FCE301 /* TetherKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TetherKit; path = ../Tether/swift/TetherKit; sourceTree = SOURCE_ROOT; };
 		CE94B979DF3A4736FB513382 /* GameModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModeTests.swift; sourceTree = "<group>"; };
@@ -466,6 +472,9 @@
 				EE18E8ED7EB4F452EA80B827 /* BoardSceneInteractionTests.swift */,
 				9C9697909D84B3FAFAD17051 /* BoardSceneResizeTests.swift */,
 				3D7B96064C7264BA1E082E3D /* BoardTests.swift */,
+				C135170B38A33F9DF1BE865E /* CrossPlayGoldenTests.swift */,
+				88C7ACC924DF36A3B50CD6E8 /* CrossPlayModelTests.swift */,
+				3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */,
 				4718D6DA4032D9DE40ECB04E /* GameCenterIDTests.swift */,
 				AEB295F6F5B1CCD5D8952C54 /* GameClockTests.swift */,
 				29860551896F45D7BDF80ECA /* GameEndRecorderTests.swift */,
@@ -800,6 +809,9 @@
 				11C13B15DF2CE4D2AAEAF865 /* BoardSceneInteractionTests.swift in Sources */,
 				77CAB2AB64A2725B5C2FC07A /* BoardSceneResizeTests.swift in Sources */,
 				23516941C69F33996CED1E2A /* BoardTests.swift in Sources */,
+				256FAEFCC3A1046A273B10DA /* CrossPlayGoldenTests.swift in Sources */,
+				AD3C04621A0BBCAE312E47F1 /* CrossPlayModelTests.swift in Sources */,
+				32FCFDAF3306E73EF14D9148 /* CrossPlaySessionTests.swift in Sources */,
 				4FD32AF44E580AC370AB5DB1 /* GameCenterIDTests.swift in Sources */,
 				882975B4553E511B4E70CCD6 /* GameClockTests.swift in Sources */,
 				9EBA0F07F6C5F8612FE8A924 /* GameEndRecorderTests.swift in Sources */,
