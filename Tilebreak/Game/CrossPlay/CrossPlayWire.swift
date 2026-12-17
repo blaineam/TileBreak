@@ -52,8 +52,14 @@ enum TilebreakMsg: GameMessage, Equatable {
     /// JS may hand numbers over as doubles (`1000` vs `1000.0`); accept either.
     private static func int(_ c: KeyedDecodingContainer<K>, _ key: K) -> Int? {
         if let i = try? c.decodeIfPresent(Int.self, forKey: key) { return i }
-        if let d = try? c.decodeIfPresent(Double.self, forKey: key) { return Int(d) }
+        // `Int(d)` traps on NaN/inf/out-of-range, so a crafted 1e300 from a peer would crash us.
+        if let d = try? c.decodeIfPresent(Double.self, forKey: key) { return Int(exactly: d.rounded(.towardZero)) }
         return nil
+    }
+
+    /// A count or duration from a peer: 0 when missing, negative or absurd (so it is always safe to widen to `UInt64`).
+    private static func nonNegative(_ c: KeyedDecodingContainer<K>, _ key: K) -> Int {
+        min(max(0, int(c, key) ?? 0), 1_000_000_000_000)
     }
 
     private static func body(_ c: KeyedDecodingContainer<K>) throws -> Body {
@@ -79,10 +85,11 @@ enum TilebreakMsg: GameMessage, Equatable {
                           t: t, by: by, hash: try c.decode(String.self, forKey: .h))
         case "tb-sync": self = .sync
         case "tb-prog":
-            self = .prog(Progress(remaining: Self.int(c, .r) ?? 0, score: Self.int(c, .s) ?? 0,
-                                  matches: Self.int(c, .m) ?? 0, won: (try? c.decodeIfPresent(Bool.self, forKey: .w)) ?? false,
+            // Peer-supplied: a negative time/count would trap the `UInt64(...)` formatting in the UI.
+            self = .prog(Progress(remaining: Self.nonNegative(c, .r), score: Self.int(c, .s) ?? 0,
+                                  matches: Self.nonNegative(c, .m), won: (try? c.decodeIfPresent(Bool.self, forKey: .w)) ?? false,
                                   deadlocked: (try? c.decodeIfPresent(Bool.self, forKey: .d)) ?? false,
-                                  time: Self.int(c, .t) ?? 0))
+                                  time: Self.nonNegative(c, .t)))
         case let other: self = .unknown(other)
         }
     }

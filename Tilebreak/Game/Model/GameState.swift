@@ -360,19 +360,24 @@ final class GameState {
         }
         let state = GameState(layout: layout, rules: rules, clock: clock)
         state.board = Board(layout: layout, tiles: tiles)
-        state.score = saved.score
-        state.combo = saved.combo
-        state.bestCombo = saved.bestCombo
-        state.matches = saved.matches
-        state.undosUsed = saved.undosUsed
-        state.hintsUsed = saved.hintsUsed
-        state.shufflesUsed = saved.shufflesUsed
+        // Counters are clamped so a damaged file can't make `+= 1` / `+= award` overflow and trap.
+        func sane(_ v: Int) -> Int { min(max(0, v), 1_000_000_000_000) }
+        state.score = sane(saved.score)
+        state.combo = sane(saved.combo)
+        state.bestCombo = sane(saved.bestCombo)
+        state.matches = sane(saved.matches)
+        state.undosUsed = sane(saved.undosUsed)
+        state.hintsUsed = sane(saved.hintsUsed)
+        state.shufflesUsed = sane(saved.shufflesUsed)
         // Restore elapsed as banked time. Because elapsed is accumulated
         // rather than derived from a start date, the wall-clock gap while
         // the app was closed is simply never counted — no rewinding of a
         // start date, and no way for the gap to leak in.
-        state.accrued = saved.elapsedSeconds
-        state.lastMatchElapsed = saved.elapsedSeconds
+        // A damaged file can carry inf/negative/huge seconds; the HUD and Game Center
+        // paths widen this to Int, so keep it in a sane range (100 hours).
+        let banked = saved.elapsedSeconds.isFinite ? min(max(0, saved.elapsedSeconds), 360_000) : 0
+        state.accrued = banked
+        state.lastMatchElapsed = banked
         // A snapshot is only written for a live game, but restoring one
         // that has no moves left must still land in the deadlock state —
         // that's what puts the shuffle rescue in front of the player

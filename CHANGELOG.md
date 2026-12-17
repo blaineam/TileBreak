@@ -2,7 +2,12 @@
 
 All notable changes to Tilebreak are documented here.
 
-## [Unreleased]
+## [1.5.6] - 2026-12-09
+
+### Security
+- Play with friends: a crafted message from another player (an absurdly large number in a move, or a negative timestamp in a board snapshot) could crash the app. Such values are now rejected instead.
+- Play with friends: a race progress message with a negative time could crash every other player's app when the scoreboard drew it. Progress numbers are now clamped, and a snapshot whose history points outside the board is rejected. Spamming the co-op `tap` request no longer forces every player to resync.
+- A damaged saved game with absurd score, combo or elapsed-time values is clamped on resume instead of crashing the HUD or overflowing.
 
 ### Added
 - **Six themed layout packs and the Complete Collection (optional,

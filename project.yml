@@ -54,7 +54,7 @@ targets:
         INFOPLIST_FILE: Tilebreak/Resources/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Tilebreak
         MARKETING_VERSION: "1.6.0"
-        CURRENT_PROJECT_VERSION: "33"
+        CURRENT_PROJECT_VERSION: "34"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         ENABLE_PREVIEWS: YES

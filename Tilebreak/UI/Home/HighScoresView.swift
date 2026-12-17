@@ -144,7 +144,7 @@ private struct ScoreRow: View {
     }
 
     private func formatted(_ t: TimeInterval) -> String {
-        let s = Int(t.rounded())
+        let s = Int(min(max(0, t.isFinite ? t : 0), 359_999).rounded())
         return String(format: "%d:%02d", s / 60, s % 60)
     }
 }

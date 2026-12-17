@@ -243,12 +243,13 @@ final class CrossPlaySession {
             guard from == hostId, let s = CrossPlaySetup(b) else { return }
             _ = begin(s, state: b.state, seq: b.seq ?? 0, t: b.t ?? 0,
                       counts: Self.intKeyed(b.counts))
-        case .tryOp(let op, let id, let a, let b):
+        case .tryOp(let op, _, let a, let b):
             guard isHost, setup?.mode == .coop, game != nil else { return }
             let act: CrossPlayAction?
             switch op {
             case "match": act = (a != nil && b != nil) ? .match(a!, b!) : nil
-            case "tap": act = id.map { .tap($0) }
+            // No "tap": a tb-apply can't carry the tile id, so guests could never replay it and
+            // every spammed tap would force a full resync on every peer.
             case "hint": act = .hint
             case "shuffle": act = .shuffle
             case "undo": act = .undo
