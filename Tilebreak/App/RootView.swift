@@ -73,8 +73,12 @@ struct RootView: View {
         .onChange(of: path.count) { _, _ in
             if path.isEmpty {
                 savedGame = PersistenceStore.loadSavedGame()
+                PlansOffer.center.calmMoment()
+            } else {
+                PlansOffer.center.startedSomething()
             }
         }
+        .suiteOffer(PlansOffer.center) { CollectionSheet(isPresented: PlansOffer.center.presentation) }
     }
 
     private func popToRoot() {

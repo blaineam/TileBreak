@@ -156,7 +156,9 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showPacks) { CollectionSheet(isPresented: $showPacks) }
+        .sheet(isPresented: $showPacks) {
+            CollectionSheet(isPresented: $showPacks).onAppear { PlansOffer.center.plansOpened() }
+        }
     }
 }
 

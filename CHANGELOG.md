@@ -5,6 +5,9 @@ All notable changes to Tilebreak are documented here.
 ## [1.7.0] - Unreleased
 
 ### Added
+- The layout packs offer themselves, rarely, to someone who keeps clearing
+  boards and has bought none: after 5 cleared boards on 3 days, 3 times in all,
+  only on the home screen and never near a review request.
 - **Six more layout packs, 36 new boards.** Desert Oasis, Arctic Aurora,
   Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade, each with three
   Arcade and three Classic boards, its own table theme and its own music. That

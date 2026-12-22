@@ -111,6 +111,20 @@ final class CollectionStoreTests: XCTestCase {
         for slug in CollectionAccess.allPackSlugs { XCTAssertTrue(store.isUnlocked(pack: slug)) }
     }
 
+    /// The packs are offered only to someone who bought none; the free pick does not count as buying.
+    func testOnlyAPurchaseCountsAsBought() async {
+        let store = make(FakeSource())
+        await store.refresh()
+        XCTAssertFalse(store.hasBought)
+        store.claimFreePack("zen")
+        XCTAssertFalse(store.hasBought, "the free pick is not a purchase")
+        await store.buy(pack: "ocean")
+        XCTAssertTrue(store.hasBought)
+        let owner = make(FakeSource(owned: [CollectionAccess.collectionProductID]))
+        await owner.refresh()
+        XCTAssertTrue(owner.hasBought)
+    }
+
     func testFailedBuyStaysLocked() async {
         let store = make(FakeSource(buyResult: false))
         await store.buy(pack: "zen")

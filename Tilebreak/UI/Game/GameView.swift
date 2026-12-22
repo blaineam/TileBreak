@@ -229,13 +229,14 @@ struct GameView: View {
                 break
             }
         }
-        .requestReviewAfterSuccess(rating, when: game.didWin)
+        .requestReviewAfterSuccess(rating, when: game.didWin && PlansOffer.center.mayAskForReview)
         .onChange(of: game.didWin) { _, win in
             if win {
                 // Counted here and nowhere else: a cleared board is the only
                 // thing in this app that qualifies as a completed, valuable
                 // outcome. Deadlocks and quits deliberately don't count.
                 rating.recordSignificantAction()
+                PlansOffer.center.finishedSomething()
                 Haptics.shared.win()
                 SoundFX.shared.playWin()
                 if !winConfettiPlayed {
