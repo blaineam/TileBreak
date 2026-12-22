@@ -46,6 +46,156 @@
       "productID": "com.blainemiller.Tilebreak.pack.ocean",
       "referenceName": "Ocean Pack",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_COSMOS",
+      "localizations": [
+        {
+          "description": "Themed layout pack: cosmos",
+          "displayName": "Cosmos Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.cosmos",
+      "referenceName": "Cosmos Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_FOREST",
+      "localizations": [
+        {
+          "description": "Themed layout pack: forest",
+          "displayName": "Enchanted Forest Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.forest",
+      "referenceName": "Enchanted Forest Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_CASTLE",
+      "localizations": [
+        {
+          "description": "Themed layout pack: castle",
+          "displayName": "Castle and Dragons Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.castle",
+      "referenceName": "Castle and Dragons Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_NEON",
+      "localizations": [
+        {
+          "description": "Themed layout pack: neon",
+          "displayName": "Tokyo Neon Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.neon",
+      "referenceName": "Tokyo Neon Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_DESERT",
+      "localizations": [
+        {
+          "description": "Themed layout pack: desert",
+          "displayName": "Desert Oasis Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.desert",
+      "referenceName": "Desert Oasis Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_ARCTIC",
+      "localizations": [
+        {
+          "description": "Themed layout pack: arctic",
+          "displayName": "Arctic Aurora Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.arctic",
+      "referenceName": "Arctic Aurora Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_CARNIVAL",
+      "localizations": [
+        {
+          "description": "Themed layout pack: carnival",
+          "displayName": "Carnival Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.carnival",
+      "referenceName": "Carnival Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_PIRATE",
+      "localizations": [
+        {
+          "description": "Themed layout pack: pirate",
+          "displayName": "Pirate Cove Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.pirate",
+      "referenceName": "Pirate Cove Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_DINO",
+      "localizations": [
+        {
+          "description": "Themed layout pack: dino",
+          "displayName": "Dinosaur Valley Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.dino",
+      "referenceName": "Dinosaur Valley Pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "TB_PACK_PIXEL",
+      "localizations": [
+        {
+          "description": "Themed layout pack: pixel",
+          "displayName": "Pixel Arcade Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.pack.pixel",
+      "referenceName": "Pixel Arcade Pack",
+      "type": "NonConsumable"
     }
   ],
   "settings": {},

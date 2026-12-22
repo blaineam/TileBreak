@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds the layout-pack strings (sheet copy, 6 pack names, 36 layout names) to
+"""Adds the layout-pack strings (sheet copy, 12 pack names, 72 layout names) to
 Localizable.xcstrings in the nine shipped languages. Best-effort translations,
 no native review gate (owner decision 2026-12-12). Idempotent."""
 import json, os
@@ -45,6 +45,12 @@ T = {
 "Enchanted Forest": ["魔法森林","魔法の森","Zauberwald","Forêt enchantée","Bosque encantado","마법의 숲","Floresta encantada","Foresta incantata"],
 "Castle and Dragons": ["城堡与巨龙","城とドラゴン","Burg und Drachen","Château et dragons","Castillo y dragones","성과 용","Castelo e dragões","Castello e draghi"],
 "Tokyo Neon": ["东京霓虹","東京ネオン","Tokio Neon","Néons de Tokyo","Neón de Tokio","도쿄 네온","Neon de Tóquio","Neon di Tokyo"],
+"Desert Oasis": ["沙漠绿洲","砂漠のオアシス","Wüstenoase","Oasis du désert","Oasis del desierto","사막 오아시스","Oásis do deserto","Oasi nel deserto"],
+"Arctic Aurora": ["北极极光","北極のオーロラ","Polarlicht","Aurore arctique","Aurora ártica","북극 오로라","Aurora ártica","Aurora artica"],
+"Carnival": ["游乐园","遊園地","Jahrmarkt","Fête foraine","Feria","놀이공원","Parque de diversões","Luna park"],
+"Pirate Cove": ["海盗湾","海賊の入り江","Piratenbucht","Crique des pirates","Cala pirata","해적 만","Enseada pirata","Baia dei pirati"],
+"Dinosaur Valley": ["恐龙谷","恐竜の谷","Tal der Dinosaurier","Vallée des dinosaures","Valle de los dinosaurios","공룡 계곡","Vale dos dinossauros","Valle dei dinosauri"],
+"Pixel Arcade": ["像素街机","ピクセルアーケード","Pixel-Arcade","Arcade pixel","Arcade de píxeles","픽셀 아케이드","Fliperama pixel","Arcade in pixel"],
 # layout names
 "Koi": ["锦鲤","錦鯉","Koi","Koï","Koi","비단잉어","Carpa koi","Koi"],
 "Lotus": ["莲花","蓮の花","Lotus","Lotus","Loto","연꽃","Lótus","Loto"],
@@ -82,6 +88,43 @@ T = {
 "Skyline": ["天际线","スカイライン","Skyline","Silhouette urbaine","Horizonte urbano","스카이라인","Horizonte urbano","Skyline"],
 "Shibuya Crossing": ["涩谷十字路口","渋谷スクランブル交差点","Shibuya-Kreuzung","Carrefour de Shibuya","Cruce de Shibuya","시부야 교차로","Cruzamento de Shibuya","Incrocio di Shibuya"],
 "Neon Tower": ["霓虹塔","ネオンタワー","Neonturm","Tour néon","Torre de neón","네온 타워","Torre de neon","Torre al neon"],
+# layout names, 1.7.0
+"Palm": ["棕榈树","ヤシの木","Palme","Palmier","Palmera","야자수","Palmeira","Palma"],
+"Scarab": ["圣甲虫","スカラベ","Skarabäus","Scarabée","Escarabajo","스카라베","Escaravelho","Scarabeo"],
+"Camel": ["骆驼","ラクダ","Kamel","Chameau","Camello","낙타","Camelo","Cammello"],
+"Dunes": ["沙丘","砂丘","Dünen","Dunes","Dunas","모래 언덕","Dunas","Dune"],
+"Oasis Town": ["绿洲小镇","オアシスの町","Oasenstadt","Ville-oasis","Pueblo del oasis","오아시스 마을","Vila do oásis","Città dell'oasi"],
+"Caravan": ["商队","キャラバン","Karawane","Caravane","Caravana","대상 행렬","Caravana","Carovana"],
+"Snowflake": ["雪花","雪の結晶","Schneeflocke","Flocon de neige","Copo de nieve","눈송이","Floco de neve","Fiocco di neve"],
+"Penguin": ["企鹅","ペンギン","Pinguin","Manchot","Pingüino","펭귄","Pinguim","Pinguino"],
+"Igloo": ["冰屋","イグルー","Iglu","Igloo","Iglú","이글루","Iglu","Igloo"],
+"Ice Shelf": ["冰架","棚氷","Schelfeis","Banquise","Plataforma de hielo","빙붕","Plataforma de gelo","Banchisa"],
+"Polar Bear": ["北极熊","ホッキョクグマ","Eisbär","Ours polaire","Oso polar","북극곰","Urso-polar","Orso polare"],
+"Aurora Ribbon": ["极光丝带","オーロラの帯","Polarlichtband","Ruban d'aurore","Cinta de aurora","오로라 띠","Faixa de aurora","Nastro d'aurora"],
+"Clown Hat": ["小丑帽","ピエロの帽子","Clownshut","Chapeau de clown","Gorro de payaso","광대 모자","Chapéu de palhaço","Cappello da clown"],
+"Ticket": ["门票","チケット","Eintrittskarte","Billet","Entrada","입장권","Ingresso","Biglietto"],
+"Balloon": ["气球","風船","Luftballon","Ballon","Globo","풍선","Balão","Palloncino"],
+"Carousel": ["旋转木马","メリーゴーランド","Karussell","Manège","Carrusel","회전목마","Carrossel","Giostra"],
+"Big Top": ["马戏团大帐篷","サーカスのテント","Zirkuszelt","Grand chapiteau","Carpa de circo","서커스 천막","Tenda de circo","Tendone del circo"],
+"Ferris Wheel": ["摩天轮","観覧車","Riesenrad","Grande roue","Noria","대관람차","Roda-gigante","Ruota panoramica"],
+"Skull": ["骷髅","ドクロ","Totenkopf","Crâne","Calavera","해골","Caveira","Teschio"],
+"Treasure Chest": ["宝箱","宝箱","Schatztruhe","Coffre au trésor","Cofre del tesoro","보물 상자","Baú do tesouro","Forziere"],
+"Compass": ["罗盘","羅針盤","Kompass","Boussole","Brújula","나침반","Bússola","Bussola"],
+"Lighthouse": ["灯塔","灯台","Leuchtturm","Phare","Faro","등대","Farol","Faro"],
+"Treasure Map": ["藏宝图","宝の地図","Schatzkarte","Carte au trésor","Mapa del tesoro","보물 지도","Mapa do tesouro","Mappa del tesoro"],
+"Galleon": ["大帆船","ガレオン船","Galeone","Galion","Galeón","갤리온선","Galeão","Galeone"],
+"Cracked Egg": ["裂开的蛋","ひび割れた卵","Aufgebrochenes Ei","Œuf fêlé","Huevo agrietado","금 간 알","Ovo rachado","Uovo incrinato"],
+"Footprint": ["脚印","足跡","Fußabdruck","Empreinte","Huella","발자국","Pegada","Impronta"],
+"Bone": ["骨头","骨","Knochen","Os","Hueso","뼈","Osso","Osso"],
+"T-Rex": ["霸王龙","ティラノサウルス","T-Rex","T-Rex","T-Rex","티라노사우루스","T-Rex","T-Rex"],
+"Long Neck": ["长颈龙","首長竜","Langhals","Long-cou","Cuellilargo","목 긴 공룡","Pescoçudo","Collolungo"],
+"Volcano": ["火山","火山","Vulkan","Volcan","Volcán","화산","Vulcão","Vulcano"],
+"Joystick": ["摇杆","ジョイスティック","Joystick","Joystick","Joystick","조이스틱","Joystick","Joystick"],
+"Space Bug": ["太空虫","宇宙の虫","Weltraumkäfer","Insecte spatial","Bicho espacial","우주 벌레","Inseto espacial","Insetto spaziale"],
+"Heart": ["爱心","ハート","Herz","Cœur","Corazón","하트","Coração","Cuore"],
+"Maze": ["迷宫","迷路","Labyrinth","Labyrinthe","Laberinto","미로","Labirinto","Labirinto"],
+"Boss Fight": ["头目战","ボス戦","Bosskampf","Combat de boss","Combate contra el jefe","보스전","Luta contra o chefe","Scontro col boss"],
+"Platformer": ["平台跳跃","プラットフォーマー","Plattformspiel","Jeu de plateforme","Plataformas","플랫포머","Plataforma","Platform"],
 }
 d = json.load(open(P))
 for k, tr in T.items():

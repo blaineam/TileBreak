@@ -120,22 +120,29 @@ final class CrossPlayModel {
     /// Host taps Start (or Play again): pick a seed, tell everyone, begin locally.
     func hostStart() {
         guard lobby.isHost, lobby.isConnected else { return }
-        var u64 = UInt64.random(in: 0...UInt64.max)
-        if u64 == 0 { u64 = 1 }
         let layout: Layout.ID
         switch layoutChoice {
         case .random, .arcadeRandom: layout = gameMode.layouts.randomElement()?.id ?? .garden
         default: layout = layoutChoice
         }
-        startFailed = !session.start(CrossPlaySetup(seed: u64, layout: layout, rules: rules, mode: mode))
+        startFailed = !startWithFreshSeed(layout: layout, rules: rules, mode: mode)
     }
 
     /// Host: another round with the same settings and a fresh seed.
     func playAgain() {
         guard let s = session.setup, lobby.isHost else { return }
-        var u64 = UInt64.random(in: 1...UInt64.max)
-        if u64 == 0 { u64 = 1 }
-        _ = session.start(CrossPlaySetup(seed: u64, layout: s.layout, rules: s.rules, mode: s.mode))
+        _ = startWithFreshSeed(layout: s.layout, rules: s.rules, mode: s.mode)
+    }
+
+    /// The seeded dealer gives up after 8 walks (every device has to agree on
+    /// that number), and about one seed in 500 runs out on the tallest pack
+    /// boards. Nothing is sent until a seed deals, so just try another.
+    private func startWithFreshSeed(layout: Layout.ID, rules: MatchRules, mode: CrossPlayMode) -> Bool {
+        for _ in 0..<16 {
+            let seed = UInt64.random(in: 1...UInt64.max)
+            if session.start(CrossPlaySetup(seed: seed, layout: layout, rules: rules, mode: mode)) { return true }
+        }
+        return false
     }
 
     // MARK: lobby signals (called by the view's onChange handlers)

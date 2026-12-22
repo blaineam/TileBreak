@@ -30,6 +30,16 @@ final class CollectionAccessTests: XCTestCase {
         XCTAssertFalse(ok("zen", claim: "ocean"))
     }
 
+    func testIncludedPacksAreFreeForEveryoneAndNeverSold() {
+        let free: Set<String> = ["pixel"]
+        XCTAssertTrue(CollectionAccess.isPackUnlocked(slug: "pixel", ownedProductIDs: [], bundleActive: false,
+                                                      freeClaim: nil, included: free))
+        XCTAssertFalse(CollectionAccess.isPackUnlocked(slug: "dino", ownedProductIDs: [], bundleActive: false,
+                                                       freeClaim: nil, included: free))
+        XCTAssertEqual(CollectionAccess.productIDs(shipped: ["dino", "pixel"], included: free),
+                       [CollectionAccess.collectionProductID, CollectionAccess.productID(forPack: "dino")])
+    }
+
     func testFreeClaimIsOneTimeAndValidated() {
         XCTAssertEqual(CollectionAccess.claimFree(slug: "zen", existing: nil), "zen")
         XCTAssertNil(CollectionAccess.claimFree(slug: "bogus", existing: nil))

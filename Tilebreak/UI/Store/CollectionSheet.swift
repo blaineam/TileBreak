@@ -131,8 +131,9 @@ struct CollectionSheet: View {
     /// Savings versus buying every pack separately, from real StoreKit prices.
     private var savings: String? {
         guard let bundle = store.amount(for: CollectionAccess.collectionProductID) else { return nil }
-        let singles = slugs.compactMap { store.amount(for: CollectionAccess.productID(forPack: $0)) }
-        guard singles.count == slugs.count, !singles.isEmpty else { return nil }
+        let sold = slugs.filter { !CollectionAccess.includedSlugs.contains($0) }
+        let singles = sold.compactMap { store.amount(for: CollectionAccess.productID(forPack: $0)) }
+        guard singles.count == sold.count, !singles.isEmpty else { return nil }
         let diff = singles.reduce(0, +) - bundle
         guard diff > 0 else { return nil }
         return store.format(diff)
@@ -143,13 +144,17 @@ struct CollectionSheet: View {
     }
 
     private var hero: some View {
-        let accents = PackThemes.all.map(\.accentColor)
+        let themes = PackThemes.all
+        let accents = themes.map(\.accentColor)
+        // One tile per pack, fanned around the middle however many there are.
+        let mid = Double(themes.count - 1) / 2
         return VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: -10) {
-                ForEach(Array(PackThemes.all.enumerated()), id: \.offset) { i, t in
+            HStack(spacing: themes.count > 6 ? -13 : -10) {
+                ForEach(Array(themes.enumerated()), id: \.offset) { i, t in
+                    let lean = (Double(i) - mid) / max(mid, 1)
                     tileGlyph(t)
-                        .rotationEffect(.degrees(Double(i - 2) * 7))
-                        .offset(y: abs(Double(i) - 2.5) * 2)
+                        .rotationEffect(.degrees(lean * 18))
+                        .offset(y: abs(lean) * 6)
                 }
             }
             .accessibilityHidden(true)

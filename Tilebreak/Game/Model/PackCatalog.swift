@@ -33,7 +33,11 @@ final class PackCatalog: @unchecked Sendable {
     static let shared = PackCatalog()
 
     /// Packs that ship in this build, in release order.
-    static let shippedSlugs = ["zen", "ocean", "cosmos", "forest", "castle", "neon"]
+    static let shippedSlugs = [
+        "zen", "ocean", "cosmos", "forest", "castle", "neon",
+        // 1.7.0
+        "desert", "arctic", "carnival", "pirate", "dino", "pixel",
+    ]
 
     let packs: [PackDef]
     private let byLayoutID: [String: PackLayoutDef]

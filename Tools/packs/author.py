@@ -9,9 +9,13 @@ Layout format (same grid as Layout.mask in Layout.swift): each tile occupies a
 2x2 block, a position names its upper-left cell, z is the layer. Layer k+1 is
 the silhouette eroded k steps, sitting directly on the cells below, so every
 tile is fully supported. `layers` caps the stack height.
+
+The packs added in 1.7.0 live in wave2.py, drawn as height maps. After any
+change run verify.py, which plays every layout to the end.
 """
 import json, os, sys
 from PIL import Image, ImageDraw
+import wave2
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "..", "Tilebreak", "Resources", "Packs")
@@ -172,7 +176,8 @@ def validate(lid, mode, pos):
         if max(xs) + 2 > 12: errs.append("arcade wider than 6 columns")
     else:
         if not (128 <= len(pos) <= 144): errs.append(f"classic count {len(pos)} outside 128-144")
-        if max(xs) + 2 > 14: errs.append("classic wider than 7 columns")
+        if max(xs) + 2 > 16: errs.append("classic wider than 8 columns")
+        if max(p[1] for p in pos) + 2 > 26: errs.append("classic taller than 13 rows")
     # same-layer overlap: tiles are 2x2, so two tiles on one layer must not overlap
     seen = {}
     for x, y, z in pos:
@@ -207,10 +212,13 @@ def sheet(slug, name, items):
 def main():
     os.makedirs(OUT, exist_ok=True)
     bad = False
-    for slug, (name, layouts) in PACKS.items():
+    packs = {slug: (name, [(lid, lname, mode, build(rows, layers, mode)) for lid, lname, mode, layers, rows in ls])
+             for slug, (name, ls) in PACKS.items()}
+    packs |= {slug: (name, [(lid, lname, mode, wave2.build(pieces)) for lid, lname, mode, pieces in ls])
+              for slug, (name, ls) in wave2.WAVE2.items()}
+    for slug, (name, layouts) in packs.items():
         items, doc = [], []
-        for lid, lname, mode, layers, rows in layouts:
-            pos = build(rows, layers, mode)
+        for lid, lname, mode, pos in layouts:
             errs = validate(lid, mode, pos)
             print(f"{lid:28s} {mode:7s} {len(pos):4d}  {'OK' if not errs else errs}")
             bad |= bool(errs)

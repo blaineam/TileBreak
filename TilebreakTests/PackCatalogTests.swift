@@ -35,6 +35,61 @@ final class PackCatalogTests: XCTestCase {
         }
     }
 
+    /// The shape itself has to come apart two free tiles at a time. A walk
+    /// may strand itself, but if most do, dealing gets slow and the seeded
+    /// dealer behind friends games starts to fail.
+    func testEveryPackLayoutCanBeCleared() {
+        for def in catalog.packs.flatMap(\.layouts) {
+            let shape = Set(def.positions)
+            var cleared = 0
+            for seed in 1...40 {
+                var rng = SeededRNG(seed: UInt64(seed))
+                guard let order = SeededGen.removalOrder(shape, &rng) else { continue }
+                XCTAssertEqual(order.count * 2, shape.count, def.id)
+                cleared += 1
+            }
+            XCTAssertGreaterThanOrEqual(cleared, 10, "\(def.id) strands most walks")
+        }
+    }
+
+    func testEveryPackLayoutDealsAFullBoardWithAMoveUnderBothRules() {
+        for def in catalog.packs.flatMap(\.layouts) {
+            let layout = LayoutCatalog.layout(for: Layout.ID.pack(def.id))
+            for rules in MatchRules.allCases {
+                let board = SolvableGenerator.makeBoard(layout: layout, rules: rules)
+                XCTAssertEqual(board.tiles.count, def.positions.count, def.id)
+                XCTAssertFalse(Solver.isDeadlocked(board, rules: rules), def.id)
+            }
+        }
+    }
+
+    /// The last-resort deal used to assume 144 tiles and trapped on any
+    /// other size, which is most pack boards.
+    func testLastResortDealFitsAnyBoardSize() {
+        for def in catalog.packs.flatMap(\.layouts) {
+            let layout = LayoutCatalog.layout(for: Layout.ID.pack(def.id))
+            for rules in MatchRules.allCases {
+                let board = SolvableGenerator.unorderedBoard(layout: layout, rules: rules)
+                XCTAssertEqual(board.tiles.count, def.positions.count, def.id)
+            }
+        }
+    }
+
+    /// Arcade keeps its six-column promise, and no pack board is harder to
+    /// tap than Turtle, the most cramped board in the base game.
+    func testPackTilesStayComfortablyLarge() {
+        for def in catalog.packs.flatMap(\.layouts) {
+            let layout = LayoutCatalog.layout(for: Layout.ID.pack(def.id))
+            let b = layout.bounds
+            XCTAssertLessThanOrEqual((b.xRange.upperBound - b.xRange.lowerBound) / 2, def.mode == .arcade ? 6 : 8, def.id)
+            for device in BoardMetrics.ReferenceDevice.all {
+                XCTAssertGreaterThan(BoardMetrics.metrics(for: layout, on: device).tileArea,
+                                     BoardMetrics.metrics(for: LayoutCatalog.turtle, on: device).tileArea,
+                                     "\(def.id) on \(device.name)")
+            }
+        }
+    }
+
     func testPackLayoutsStayOutOfBuiltInListsAndAchievements() {
         let builtIn = Set((LayoutCatalog.classicLayouts + LayoutCatalog.arcadeLayouts).map(\.id.rawValue))
         for def in catalog.packs.flatMap(\.layouts) { XCTAssertFalse(builtIn.contains(def.id)) }

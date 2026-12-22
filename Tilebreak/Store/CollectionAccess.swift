@@ -40,6 +40,11 @@ enum CollectionAccess {
         "egypt", "olympus", "viking", "dino", "music", "toybox", "alpine", "pixel",
     ]
 
+    /// Packs that are free for everyone. Empty: every pack is sold. To give a
+    /// pack away, put its slug here; it then unlocks on every device, its
+    /// product is never loaded and it no longer counts as money saved.
+    static let includedSlugs: Set<String> = []
+
     static func productID(forPack slug: String) -> String { packPrefix + slug }
 
     static func slug(forProductID id: String) -> String? {
@@ -47,8 +52,8 @@ enum CollectionAccess {
     }
 
     /// Product ids to load from the App Store for the given shipped packs.
-    static func productIDs(shipped slugs: [String]) -> [String] {
-        [collectionProductID] + slugs.map(productID(forPack:))
+    static func productIDs(shipped slugs: [String], included: Set<String> = includedSlugs) -> [String] {
+        [collectionProductID] + slugs.filter { !included.contains($0) }.map(productID(forPack:))
     }
 
     /// Whether a pack's layouts, theme, music and background can be used.
@@ -60,7 +65,9 @@ enum CollectionAccess {
     static func isPackUnlocked(slug: String,
                                ownedProductIDs: Set<String>,
                                bundleActive: Bool,
-                               freeClaim: String?) -> Bool {
+                               freeClaim: String?,
+                               included: Set<String> = includedSlugs) -> Bool {
+        if included.contains(slug) { return true }
         if freeClaim == slug { return true }
         if bundleActive { return true }
         if ownedProductIDs.contains(collectionProductID) { return true }

@@ -108,6 +108,12 @@
 		DB98101340DE6EEF75404AD5 /* BoardMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */; };
 		DBF6BA0F215980A014390288 /* TitleTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18339193C08906DF3A38A0A /* TitleTile.swift */; };
 		DE613692C5B2EA28636DE462 /* ScoreEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78EE1714E603BAB61EFC7F11 /* ScoreEngine.swift */; };
+		BDA03F1567BB189769BD4F06 /* arctic.json in Resources */ = {isa = PBXBuildFile; fileRef = 6F163F7BCEC9794168D90E2B /* arctic.json */; };
+		E916FB30AA1BF3C4ED343425 /* carnival.json in Resources */ = {isa = PBXBuildFile; fileRef = A0FA7F7F5F21E1BE7C589917 /* carnival.json */; };
+		D772D011F65AE5E205F18142 /* desert.json in Resources */ = {isa = PBXBuildFile; fileRef = 041C07DFC5AFAAF25A93CB3A /* desert.json */; };
+		A3308919D89CA0B20EF76915 /* dino.json in Resources */ = {isa = PBXBuildFile; fileRef = A39EE11976BF7660701021AA /* dino.json */; };
+		0343798EBB22685A8A9D37C2 /* pirate.json in Resources */ = {isa = PBXBuildFile; fileRef = 9D5E9626617931020AF26AC6 /* pirate.json */; };
+		11862E392807A631C4A7ACAD /* pixel.json in Resources */ = {isa = PBXBuildFile; fileRef = 3C954961158729AC7DB302FA /* pixel.json */; };
 		DE7E0800B2721E948214BA37 /* castle.json in Resources */ = {isa = PBXBuildFile; fileRef = 0FA039DEAA3135118DCE97C1 /* castle.json */; };
 		DFC6FB0DD19AF2B9A80E0FA1 /* SavedGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23ACE3A0EEEE51CA535101A7 /* SavedGame.swift */; };
 		E3DADC75749F9786A722B675 /* CollectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B171DE54D0C557622BA971 /* CollectionSheet.swift */; };
@@ -180,6 +186,12 @@
 		0301FE1AEDC2DCA11F16C332 /* GameMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
 		031D751A5D93B67A8148E720 /* PlayLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayLayoutTests.swift; sourceTree = "<group>"; };
 		0AD0DE1540CA013D4B50D00B /* TilebreakUITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TilebreakUITestCase.swift; sourceTree = "<group>"; };
+		6F163F7BCEC9794168D90E2B /* arctic.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = arctic.json; sourceTree = "<group>"; };
+		A0FA7F7F5F21E1BE7C589917 /* carnival.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = carnival.json; sourceTree = "<group>"; };
+		041C07DFC5AFAAF25A93CB3A /* desert.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = desert.json; sourceTree = "<group>"; };
+		A39EE11976BF7660701021AA /* dino.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = dino.json; sourceTree = "<group>"; };
+		9D5E9626617931020AF26AC6 /* pirate.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = pirate.json; sourceTree = "<group>"; };
+		3C954961158729AC7DB302FA /* pixel.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = pixel.json; sourceTree = "<group>"; };
 		0FA039DEAA3135118DCE97C1 /* castle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = castle.json; sourceTree = "<group>"; };
 		10B6A5606D62F64B41B88BEB /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
 		115958E179401C2BB79D5091 /* GameFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFlowTests.swift; sourceTree = "<group>"; };
@@ -406,6 +418,12 @@
 		529CE0E68EE4D363C1928C17 /* Packs */ = {
 			isa = PBXGroup;
 			children = (
+				6F163F7BCEC9794168D90E2B /* arctic.json */,
+				A0FA7F7F5F21E1BE7C589917 /* carnival.json */,
+				041C07DFC5AFAAF25A93CB3A /* desert.json */,
+				A39EE11976BF7660701021AA /* dino.json */,
+				9D5E9626617931020AF26AC6 /* pirate.json */,
+				3C954961158729AC7DB302FA /* pixel.json */,
 				0FA039DEAA3135118DCE97C1 /* castle.json */,
 				39F924C1A4FFB40A77A8137A /* cosmos.json */,
 				4C213B444E850D6B8971763C /* forest.json */,
@@ -804,6 +822,12 @@
 			files = (
 				3546165722A1BA909FF05B4C /* Assets.xcassets in Resources */,
 				6EECCFB0546C5F1CDBCE7716 /* Localizable.xcstrings in Resources */,
+				BDA03F1567BB189769BD4F06 /* arctic.json in Resources */,
+				E916FB30AA1BF3C4ED343425 /* carnival.json in Resources */,
+				D772D011F65AE5E205F18142 /* desert.json in Resources */,
+				A3308919D89CA0B20EF76915 /* dino.json in Resources */,
+				0343798EBB22685A8A9D37C2 /* pirate.json in Resources */,
+				11862E392807A631C4A7ACAD /* pixel.json in Resources */,
 				DE7E0800B2721E948214BA37 /* castle.json in Resources */,
 				17074487E05CBAC2D1F4E546 /* cosmos.json in Resources */,
 				C18C186615BB9D929EE4AE4F /* forest.json in Resources */,
@@ -1168,7 +1192,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Tilebreak/Resources/Tilebreak.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 35;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Tilebreak/Resources/Info.plist;
@@ -1177,7 +1201,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = 1.7.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Tilebreak;
 				PRODUCT_NAME = Tilebreak;
 				SDKROOT = iphoneos;
@@ -1210,7 +1234,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Tilebreak/Resources/Tilebreak.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 35;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Tilebreak/Resources/Info.plist;
@@ -1219,7 +1243,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.0;
+				MARKETING_VERSION = 1.7.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Tilebreak;
 				PRODUCT_NAME = Tilebreak;
 				SDKROOT = iphoneos;

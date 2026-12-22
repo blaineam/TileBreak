@@ -2,6 +2,35 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.7.0] - Unreleased
+
+### Added
+- **Six more layout packs, 36 new boards.** Desert Oasis, Arctic Aurora,
+  Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade, each with three
+  Arcade and three Classic boards, its own table theme and its own music. That
+  makes 12 packs and 72 boards. The Complete Collection covers them at no extra
+  cost, as promised, and the free pick can be any of the 12.
+- The new boards are sculpted instead of grown from one outline: islands (Ice
+  Shelf, Platformer), courtyards (Oasis Town), long winding rows (Caravan),
+  waves and half-step rows (Aurora Ribbon, Dunes) and single-thickness walls
+  (Maze). Within each pack they run from easiest to hardest.
+- `Tools/packs/verify.py` deals every pack board under both rule sets, plays it
+  to the end and measures how hard it is.
+- `CollectionAccess.includedSlugs`: put a pack's slug there to give it to
+  everyone. Empty today.
+
+### Fixed
+- **Starting a tall pack board could crash.** The dealer gave up after 8 tries
+  and then dealt 144 tiles onto a board with fewer slots. On Pagoda and
+  Drawbridge that was about one game in 500. It now keeps trying, and the last
+  resort deals the right number of tiles.
+- On the 144-tile pack boards the same limit could deal a board with no solution
+  (Whale, about one game in 1,000).
+- Play with friends retries with a fresh seed instead of saying it couldn't deal
+  a tall pack board.
+- The fan of tiles on the Complete Collection card stays centred with any number
+  of packs.
+
 ## [1.5.6] - 2026-12-09
 
 ### Security

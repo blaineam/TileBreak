@@ -111,6 +111,18 @@ Done: `tools/packs/author.py` (36 launch layouts for zen, ocean, cosmos, forest,
 
 Not done: pack music and backgrounds (themes per pack), locked-layout previews, art review of the silhouettes (first pass, owner to review the sheets), 9-locale strings for the pack sheet and the 36+6 names, Rust/WASM/Android pickup of the JSON, ASC IAPs (create once content is complete), review screenshots, final build and Soren run.
 
+## 10b. Second wave (2026-12-22, 1.7.0)
+
+Built: `desert`, `arctic`, `carnival`, `pirate`, `dino`, `pixel` (36 boards, themes, music, 9 languages). Shapes are height maps in `Tools/packs/wave2.py`; run `author.py`, then `verify.py`.
+
+What the numbers said about the first wave: a player who takes any visible match clears its Classic boards 19 to 49% of the time, because almost all of them are one pile up to 7 tiles high. The base boards people can read at a glance (Turtle, Diamond, Tower) sit at 50 to 80% with twice the open matches per move. So wave 2 caps height at 5, uses 8 columns, and varies the structure (islands, courtyards, long rows, half steps). Its Classic boards run from 66% (Ice Shelf) down to 27% (Aurora Ribbon), and each pack is ordered easiest first.
+
+Some names moved from the table above: Treasure Chest replaces Parrot, Bone replaces Fern, Space Bug replaces Invader, Maze replaces Pac Maze.
+
+Before these can be sold: create the six `com.blainemiller.Tilebreak.pack.<slug>` products ($1.99 like the others unless the owner says otherwise), run `Tools/asc/iap-localizations.mjs`, attach review screenshots. Until a product exists its buy button shows "…" and stays disabled; the free pick and the Complete Collection already unlock the pack. To make a pack free for everyone, add its slug to `CollectionAccess.includedSlugs`.
+
+Friends games: the Rust/WASM core in Tether has only the 23 base layouts, so by the code a guest in a web browser can't load any pack board, old or new. App players can. Not fixed here.
+
 ## 11. ASC setup (2026-12-12)
 
 Created via `rocket scripts/create-iap.mjs` (unsubmitted, MISSING_METADATA until a review screenshot is attached with the build): `com.blainemiller.Tilebreak.pack.{zen,ocean,cosmos,forest,castle,neon}` at $1.99 and `com.blainemiller.Tilebreak.collection` (Complete Collection) at $14.99, all non-consumable, en-US only. Launch copy promises board shapes only (no music or backgrounds yet). Still to do: IAP localizations for the other 8 languages, review screenshots (Hank guest), attach to the build, final upload. Full app + test targets compile (`build-for-testing`, iOS Simulator, no sim run).

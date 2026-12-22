@@ -72,6 +72,9 @@ final class StoreShotsTests: XCTestCase {
         // Everything owned.
         let all = makeStore(owned: [CollectionAccess.collectionProductID], claim: "zen")
         shoot("phone-owned-castle", store: all, slug: "castle", size: phone, regular: false)
+        for slug in PackCatalog.shippedSlugs.dropFirst(6) {
+            shoot("phone-new-\(slug)", store: fresh, slug: slug, size: phone, regular: false)
+        }
         shoot("pad-fresh-ocean", store: fresh, slug: "ocean", size: pad, regular: true)
         shoot("pad-mixed-castle", store: mixed, slug: "castle", size: pad, regular: true)
     }
