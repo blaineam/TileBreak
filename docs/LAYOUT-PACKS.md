@@ -121,6 +121,19 @@ Some names moved from the table above: Treasure Chest replaces Parrot, Bone repl
 
 Before these can be sold: create the six `com.blainemiller.Tilebreak.pack.<slug>` products ($1.99 like the others unless the owner says otherwise), run `Tools/asc/iap-localizations.mjs`, attach review screenshots. Until a product exists its buy button shows "…" and stays disabled; the free pick and the Complete Collection already unlock the pack. To make a pack free for everyone, add its slug to `CollectionAccess.includedSlugs`.
 
+Owner decision 2026-12-22: the six are sold at $1.99 each. en-US product text (the other 8 languages are in `iap-localizations.mjs`):
+
+| Slug | Name | Description |
+|---|---|---|
+| `desert` | Desert Oasis Pack | Six boards: dunes, camel, oasis town |
+| `arctic` | Arctic Aurora Pack | Six boards: penguin, polar bear, igloo |
+| `carnival` | Carnival Pack | Six boards: Ferris wheel, carousel, big top |
+| `pirate` | Pirate Cove Pack | Six boards: galleon, treasure map, skull |
+| `dino` | Dinosaur Valley Pack | Six boards: T-Rex, volcano, cracked egg |
+| `pixel` | Pixel Arcade Pack | Six boards: maze, heart, boss fight |
+
+Review screenshots: `StoreShotsTests` attaches `phone-new-<slug>`; save each as `<slug>.png` for `iap-review-shots.mjs`.
+
 Friends games: the Rust/WASM core in Tether has only the 23 base layouts, so by the code a guest in a web browser can't load any pack board, old or new. App players can. Not fixed here.
 
 ## 11. ASC setup (2026-12-12)
