@@ -1,4 +1,4 @@
-// Generates Apps/Tilebreak/Tilebreak/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+// Generates Tools/icon/icon-1024.png, the flat picture. The app ships Tilebreak/Resources/AppIcon.icon.
 //
 // Distinctive Tilebreak icon: two matching Red Dragon tiles flanking a
 // vivid sunburst at the moment of a match. Captures the core
@@ -364,7 +364,7 @@ guard let img = ctx.makeImage() else { fatalError("Failed to render image") }
 let rep = NSBitmapImageRep(cgImage: img)
 let pngData = rep.representation(using: .png, properties: [:])!
 
-let outputDir = "Tilebreak/Resources/Assets.xcassets/AppIcon.appiconset"
+let outputDir = "Tools/icon"
 try FileManager.default.createDirectory(atPath: outputDir,
                                         withIntermediateDirectories: true)
 let url = URL(fileURLWithPath: "\(outputDir)/icon-1024.png")

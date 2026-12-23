@@ -32,6 +32,7 @@
 		32CCF7E403829409059A7FAC /* PackCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B90E0DDDE41242648138FC /* PackCatalogTests.swift */; };
 		32FCFDAF3306E73EF14D9148 /* CrossPlaySessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3167A97DC5E38FA7AABCFB27 /* CrossPlaySessionTests.swift */; };
 		3546165722A1BA909FF05B4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */; };
+		5618BFEDF0A4DD3C1FC909C2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C2AE5BD3A9C24906C15DDCC9 /* AppIcon.icon */; };
 		3675582A0346811EB3338638 /* GameSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9278F020CE85F849ED1119C /* GameSettingsTests.swift */; };
 		3A22B8DC0C2427BBD6F50BAF /* CrossPlaySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D72131C02F479319586CF5 /* CrossPlaySession.swift */; };
 		3D0098BCA157854110C40079 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A345AD42E1B16A8CB9DBF302 /* TestSupport.swift */; };
@@ -245,6 +246,7 @@
 		662A769D64BD60C513AF9330 /* neon.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = neon.json; sourceTree = "<group>"; };
 		66BF0EB0FD845A61BCEB6B69 /* TileSideShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileSideShape.swift; sourceTree = "<group>"; };
 		6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C2AE5BD3A9C24906C15DDCC9 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		6ECFD3AD033A319BDC9D5846 /* BoardMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardMetricsTests.swift; sourceTree = "<group>"; };
 		72C1E9A79B82FC9B8609938B /* HUDControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDControls.swift; sourceTree = "<group>"; };
 		7372D9907863EDB2099F80D7 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
@@ -367,6 +369,7 @@
 		199976F115E980BC1A247DE7 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C2AE5BD3A9C24906C15DDCC9 /* AppIcon.icon */,
 				6CDCAEDE32865DE851A9F1BD /* Assets.xcassets */,
 				9F573FC12987C8B9A7148344 /* Localizable.xcstrings */,
 				1A088629471E8AFBDAA59957 /* Tilebreak.entitlements */,
@@ -820,6 +823,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5618BFEDF0A4DD3C1FC909C2 /* AppIcon.icon in Resources */,
 				3546165722A1BA909FF05B4C /* Assets.xcassets in Resources */,
 				6EECCFB0546C5F1CDBCE7716 /* Localizable.xcstrings in Resources */,
 				BDA03F1567BB189769BD4F06 /* arctic.json in Resources */,
