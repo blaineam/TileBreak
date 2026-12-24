@@ -8986,60 +8986,60 @@
         }
       }
     },
-    "Layout packs are completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.": {
+    "Layout packs are completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Layout packs are completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them."
+            "value": "Layout packs are completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "布局包完全是可选的。Tilebreak 是由一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及适配每一款新设备和系统更新所需的修复。没有它们，所有模式、规则和排行榜照常可用。"
+            "value": "布局包完全是可选的。Tilebreak 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及适配每一款新设备和系统更新所需的修复。没有它们，所有模式、规则和排行榜照常可用。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "レイアウトパックは完全に任意です。Tilebreakは、1人が余暇に保守している24以上のアプリのひとつで、生活を支えるほどの収益はありません。いただいた支援は、新機能や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。パックがなくても、すべてのモード、ルール、リーダーボードを利用できます。"
+            "value": "レイアウトパックは完全に任意です。Tilebreak は、1人が本業ではなく趣味のプロジェクトとして作っている24以上のアプリのひとつです。いただいた支援は、新機能や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。パックがなくても、すべてのモード、ルール、リーダーボードを利用できます。"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Layout-Pakete sind völlig optional. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Alle Modi, Regeln und Bestenlisten funktionieren auch ohne sie."
+            "value": "Layout-Pakete sind völlig optional. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Alle Modi, Regeln und Bestenlisten funktionieren auch ohne sie."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les packs de dispositions sont entièrement facultatifs. Tilebreak est l'une des plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctionnalités et les correctifs que demandent chaque nouvel appareil et chaque mise à jour logicielle. Tous les modes, règles et classements fonctionnent sans eux."
+            "value": "Les packs de dispositions sont entièrement facultatifs. Tilebreak fait partie de plus de 24 apps qu’une seule personne développe comme un projet de loisir, et non comme un emploi à plein temps. Votre soutien finance de nouvelles fonctionnalités et les correctifs que demandent chaque nouvel appareil et chaque mise à jour logicielle. Tous les modes, règles et classements fonctionnent sans eux."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los packs de diseños son totalmente opcionales. Tilebreak es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo nuevo y cada actualización de software. Todos los modos, reglas y clasificaciones funcionan sin ellos."
+            "value": "Los packs de diseños son totalmente opcionales. Tilebreak es una de las más de 24 apps que una sola persona hace como proyecto por afición, no como trabajo a tiempo completo. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo nuevo y cada actualización de software. Todos los modos, reglas y clasificaciones funcionan sin ellos."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "레이아웃 팩은 전적으로 선택 사항입니다. Tilebreak는 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 유지할 만큼의 수익은 나지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. 팩이 없어도 모든 모드, 규칙, 리더보드를 이용할 수 있습니다."
+            "value": "레이아웃 팩은 전적으로 선택 사항입니다. Tilebreak는 한 사람이 본업이 아닌 취미 프로젝트로 만드는 24개 이상의 앱 중 하나입니다. 여러분의 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. 팩이 없어도 모든 모드, 규칙, 리더보드를 이용할 수 있습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Os pacotes de layouts são totalmente opcionais. O Tilebreak é um de mais de 24 apps mantidos por uma única pessoa em seu tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Todos os modos, regras e rankings funcionam sem eles."
+            "value": "Os pacotes de layouts são totalmente opcionais. O Tilebreak é um de mais de 24 apps que uma única pessoa faz como hobby, não como emprego em tempo integral. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Todos os modos, regras e rankings funcionam sem eles."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I pacchetti di schemi sono del tutto facoltativi. Tilebreak è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo sostegno finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Tutte le modalità, le regole e le classifiche funzionano anche senza."
+            "value": "I pacchetti di schemi sono del tutto facoltativi. Tilebreak è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo sostegno finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Tutte le modalità, le regole e le classifiche funzionano anche senza."
           }
         }
       }
@@ -16242,60 +16242,60 @@
         }
       }
     },
-    "The Collection is completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way.": {
+    "The Collection is completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Sammlung ist völlig optional. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn dir Tilebreak nützlich ist, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos."
+            "value": "Die Sammlung ist völlig optional. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn dir Tilebreak nützlich ist, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Collection is completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way."
+            "value": "The Collection is completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Tilebreak useful, it is appreciated, and the free app stays free either way."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La colección es totalmente opcional. Tilebreak es una de más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo y actualización de software. Si Tilebreak te resulta útil, se agradece, y la app gratuita sigue siendo gratuita de todos modos."
+            "value": "La colección es totalmente opcional. Tilebreak es una de las más de 24 apps que una sola persona hace como proyecto por afición, no como trabajo a tiempo completo. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo y actualización de software. Si Tilebreak te resulta útil, se agradece, y la app gratuita sigue siendo gratuita de todos modos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La collection est entièrement facultatif. Tilebreak fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctions et les correctifs que chaque nouvel appareil et chaque mise à jour logicielle exigent. Si Tilebreak vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas."
+            "value": "La collection est entièrement facultatif. Tilebreak fait partie de plus de 24 apps qu’une seule personne développe comme un projet de loisir, et non comme un emploi à plein temps. Votre soutien finance de nouvelles fonctions et les correctifs que chaque nouvel appareil et chaque mise à jour logicielle exigent. Si Tilebreak vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La collezione è del tutto facoltativo. Tilebreak è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Se Tilebreak ti è utile, è apprezzato, e l'app gratuita resta gratuita in ogni caso."
+            "value": "La collezione è del tutto facoltativo. Tilebreak è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Se Tilebreak ti è utile, è apprezzato, e l'app gratuita resta gratuita in ogni caso."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コレクション はまったく任意です。Tilebreak は、1 人が空き時間に保守している 24 以上のアプリのひとつで、生活できるほどの収益にはなっていません。ご支援は、新機能の開発や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。Tilebreak が役に立つと感じたら、応援していただけると嬉しいです。無料版はこれからも無料のままです。"
+            "value": "コレクション はまったく任意です。Tilebreak は、1人が本業ではなく趣味のプロジェクトとして作っている24以上のアプリのひとつです。ご支援は、新機能の開発や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。Tilebreak が役に立つと感じたら、応援していただけると嬉しいです。無料版はこれからも無料のままです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "컬렉션는 전적으로 선택 사항입니다. Tilebreak는 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 이을 만큼의 수입은 되지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기 및 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Tilebreak가 유용하다면 응원해 주시면 감사하겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다."
+            "value": "컬렉션는 전적으로 선택 사항입니다. Tilebreak는 한 사람이 본업이 아닌 취미 프로젝트로 만드는 24개 이상의 앱 중 하나입니다. 여러분의 후원은 새로운 기능과, 새 기기 및 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Tilebreak가 유용하다면 응원해 주시면 감사하겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Coleção é totalmente opcional. O Tilebreak é um de mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o bastante para viver. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Se o Tilebreak for útil para você, agradecemos, e o app gratuito continua gratuito de qualquer forma."
+            "value": "A Coleção é totalmente opcional. O Tilebreak é um de mais de 24 apps que uma única pessoa faz como hobby, não como emprego em tempo integral. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Se o Tilebreak for útil para você, agradecemos, e o app gratuito continua gratuito de qualquer forma."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "收藏包 完全是可选的。Tilebreak 是由一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Tilebreak 有用，我们非常感谢；无论如何，免费版都会一直免费。"
+            "value": "收藏包 完全是可选的。Tilebreak 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Tilebreak 有用，我们非常感谢；无论如何，免费版都会一直免费。"
           }
         }
       }
