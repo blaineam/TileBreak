@@ -2,6 +2,17 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.6.1] - 2026-12-24
+
+### Changed
+
+- The optional-support note now says these apps are a hobby project, not a full-time job (all languages).
+
+### Fixed
+
+- A rare crash when starting a board in the Zen or Castle layout packs (Pagoda
+  and Drawbridge, about once in 500 games).
+
 ## [1.5.6] - 2026-12-09
 
 ### Security

@@ -8,17 +8,36 @@ import Foundation
 /// pairs — any two tiles that match under the active rules. Reversing
 /// the removal sequence gives a playable initial deal.
 enum SolvableGenerator {
-    /// Builds a solvable board. Falls back to a random shuffle only if
-    /// the layout itself has a structural issue that prevents generation
-    /// (shouldn't happen for any layout we ship).
+    /// How many walks to try before giving up on a layout. A single walk
+    /// strands tiles up to 46% of the time on the tallest pack boards
+    /// (Pagoda, Drawbridge), so the old limit of 8 ran out about once in
+    /// 500 games. Every layout we ship clears a walk at least half the
+    /// time, so 200 failures in a row will not happen, and the usual game
+    /// still needs only one or two walks.
+    static let maxAttempts = 200
+
+    /// Builds a solvable board. Falls back to a random deal only if the
+    /// layout itself can't be cleared (`PackCatalogTests` and
+    /// `Tools/packs/verify.py` check that none we ship is like that).
     static func makeBoard(layout: Layout, rules: MatchRules) -> Board {
-        for _ in 0..<8 {
+        for _ in 0..<maxAttempts {
             if let board = tryGenerate(layout: layout, rules: rules) {
                 return board
             }
         }
-        // Fallback: random shuffle. Better than crashing.
-        return Board(layout: layout)
+        return unorderedBoard(layout: layout, rules: rules)
+    }
+
+    /// Last resort: matching pairs dropped anywhere on the layout. It
+    /// deals exactly as many tiles as the layout holds.
+    /// (`Board(layout:)` always deals 144, which traps on any other size.)
+    static func unorderedBoard(layout: Layout, rules: MatchRules) -> Board {
+        let pairs = generateTilePairs(rules: rules, pairsNeeded: layout.positions.count / 2) ?? []
+        var tiles: [Position: Tile] = [:]
+        for (position, tile) in zip(layout.positions.shuffled(), pairs.flatMap { [$0.0, $0.1] }) {
+            tiles[position] = tile
+        }
+        return Board(layout: layout, tiles: tiles)
     }
 
     private static func tryGenerate(layout: Layout, rules: MatchRules) -> Board? {
@@ -64,7 +83,7 @@ enum SolvableGenerator {
             else { continue }
             if deal(currentTiles, into: order, on: &board, rules: rules) { return true }
         }
-        for _ in 0..<8 {
+        for _ in 0..<maxAttempts {
             guard let order = solvableSubset(ofSize: positions.count,
                                              in: board.layout)
             else { continue }

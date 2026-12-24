@@ -401,7 +401,7 @@ struct CollectionSheet: View {
                 .accessibilityIdentifier("CollectionRestoreButton")
             Text("One-time purchases, yours on every device signed in to your Apple Account. No subscription is needed.")
                 .font(.footnote).foregroundStyle(.white.opacity(0.7))
-            Text("Layout packs are completely optional. Tilebreak is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.")
+            Text("Layout packs are completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.")
                 .font(.footnote).foregroundStyle(.white.opacity(0.7))
                 .accessibilityIdentifier("CollectionSupportNote")
             HStack(spacing: 18) {
