@@ -141,6 +141,42 @@ final class SuiteScreenTests: TilebreakUITestCase {
         XCTAssertEqual(button("settings.theme.cyber").value as? String, "Locked")
     }
 
+    func testBuyingTheCollectionOpensEverything() {
+        launchFree()
+        openPaywall()
+        waitForPrice("4.99")
+        element("SuiteOffer.\(base)collection").tap()
+        waitForPrice("14.99")
+        button("SuiteShowcaseBuy").tap()
+        // The collection closes the paywall by itself.
+        waitForGone(text("SuiteShowcaseHeadline"))
+        waitForHome()
+        XCTAssertEqual(button("home.packs").label, "Layout Packs")
+        button("home.settings").tap()
+        waitFor(button("settings.theme.pack.zen"))
+        XCTAssertTrue(element("settings.theme.pack.pixel").exists)
+        XCTAssertNotEqual(button("settings.theme.cyber").value as? String, "Locked")
+    }
+
+    /// Purchases made before this install are there on launch, and restore
+    /// keeps them without saying nothing was found.
+    func testEarlierPurchasesComeBack() async throws {
+        _ = try await session.buyProduct(identifier: "\(base)fullgame")
+        _ = try await session.buyProduct(identifier: "\(base)pack.ocean")
+        launchFree()
+        waitForHome()
+        let packs = waitFor(button("home.packs"), timeout: 30)
+        waitForLabel(packs, "Layout Packs")
+        packs.tap()
+        waitFor(button("SuiteShowcaseRestore"), timeout: 30).tap()
+        XCTAssertFalse(app.staticTexts["No earlier purchase was found for this Apple Account."]
+            .waitForExistence(timeout: 5))
+        button("SuiteShowcaseClose").tap()
+        button("home.settings").tap()
+        waitFor(button("settings.theme.pack.ocean"))
+        XCTAssertFalse(element("settings.theme.pack.zen").exists)
+    }
+
     func testLockedThingsOpenThePaywallAndStayUnchosen() {
         launchFree(route: "settings")
         waitFor(app.navigationBars["Settings"])
