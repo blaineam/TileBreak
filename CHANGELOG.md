@@ -4,6 +4,9 @@ All notable changes to Tilebreak are documented here.
 
 ## [1.7.1] - Unreleased
 
+### Changed
+- The optional-support note now ends "the app keeps working either way", in all nine languages.
+
 ### Added
 - **Player Won and Ultimate plans.** The pack store now leads to a plans screen:
   Player Won monthly and yearly, Ultimate monthly and yearly, and Ultimate
