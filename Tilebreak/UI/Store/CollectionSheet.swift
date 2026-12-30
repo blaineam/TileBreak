@@ -7,9 +7,11 @@
 //  you are looking at, every pack previews its real boards drawn with its
 //  own tiles, and "Hear it" plays that pack's music. Packs are $1.99-class
 //  one-time purchases (prices come from StoreKit only), plus the Complete
-//  Collection, one free pick, restore, and the honest optional-support note.
+//  Collection, one free pick, the way to Player Won, restore, offer codes and
+//  the honest optional-support note.
 //
 
+import MillerSuite
 import SwiftUI
 import StoreKit
 
@@ -28,6 +30,7 @@ struct CollectionSheet: View {
         _selected = State(initialValue: initialSelection ?? store.shippedPacks.first ?? "")
     }
 
+    @State private var showPlans = false
     @State private var layoutIndex = 0
     @State private var hearing = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -53,6 +56,7 @@ struct CollectionSheet: View {
                         stage
                         selector
                     }
+                    if store.suitePlansAvailable || store.bundleActive { plansCard }
                     footer
                 }
                 .padding(.horizontal, regular ? 40 : 18)
@@ -65,12 +69,48 @@ struct CollectionSheet: View {
         }
         .overlay(alignment: .topTrailing) { closeButton }
         .preferredColorScheme(.dark)
+        .tint(theme.accentColor)
         .task { await store.refresh() }
         .onChange(of: selected) { _, _ in
             layoutIndex = 0
             if hearing { MusicEngine.shared.preview(theme: theme) }
         }
         .onDisappear { stopHearing() }
+        .sheet(isPresented: $showPlans) { SuitePlansSheet(store: store) }
+    }
+
+    // MARK: Player Won
+
+    private var plansCard: some View {
+        Button {
+            Haptics.shared.tileTap()
+            stopHearing()
+            showPlans = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: store.bundleActive ? "checkmark.seal.fill" : "square.stack.3d.up.fill")
+                    .font(.title2)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Player Won and Ultimate")
+                        .font(.headline)
+                    Text(store.bundleActive
+                         ? String(localized: "Your plan is active: every pack is unlocked")
+                         : String(localized: "Every pack, here and in the other Player Won games. See the plans."))
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.75))
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
+            }
+            .padding(16)
+            .background(.black.opacity(0.3), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(.white.opacity(0.2), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.white)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("CollectionPlansButton")
     }
 
     // MARK: Background
@@ -111,7 +151,7 @@ struct CollectionSheet: View {
             Text("Each pack also adds a matching table theme and music.")
                 .font(.subheadline).foregroundStyle(.white.opacity(0.75))
                 .accessibilityIdentifier("CollectionThemeNote")
-            if store.freeClaim == nil {
+            if store.freeClaim == nil && !store.bundleActive {
                 Label("Choose your free pack: pick any one below and it is yours.", systemImage: "gift.fill")
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 12).padding(.vertical, 8)
@@ -304,6 +344,7 @@ struct CollectionSheet: View {
             purchaseRow
         }
         .foregroundStyle(.white)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("CollectionPack.\(selected)")
     }
 
@@ -404,9 +445,14 @@ struct CollectionSheet: View {
                 .font(.subheadline.weight(.semibold))
                 .disabled(store.isWorking)
                 .accessibilityIdentifier("CollectionRestoreButton")
+            if SuiteOfferCode.isSupported {
+                Button("Redeem offer code") { Task { await SuiteOfferCode.present() } }
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("CollectionRedeemOfferCode")
+            }
             Text("One-time purchases, yours on every device signed in to your Apple Account. No subscription is needed.")
                 .font(.footnote).foregroundStyle(.white.opacity(0.7))
-            Text("Layout packs are completely optional. Tilebreak is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. Every mode, rule and leaderboard works without them.")
+            Text("Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the free app stays free either way.")
                 .font(.footnote).foregroundStyle(.white.opacity(0.7))
                 .accessibilityIdentifier("CollectionSupportNote")
             HStack(spacing: 18) {

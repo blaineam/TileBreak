@@ -31,7 +31,7 @@ Le combo moltiplicano il punteggio fino a 5×. Un tocco sbagliato o un suggerime
 Sei classifiche globali, divise per modalità così i confronti sono sempre equi: Classica ha miglior punteggio, partita più veloce e combo più lunga; Arcade ha le sue classifiche di punteggio, tempo e disposizioni completate — calibrate perché un tavolo da 24 e uno da 84 tessere valgano allo stesso modo. In più 19 obiettivi tra velocità, precisione, combo, esplorazione, punteggio e costanza, con una galleria di quelli ancora bloccati. Gli obiettivi vengono registrati prima sul dispositivo e poi sincronizzati con Game Center: l'esperienza è completa anche senza mai accedere. La schermata di fine partita mostra il tuo record personale accanto a ogni statistica, con la data, ed evidenzia in oro i nuovi primati.
 — COSTRUITO BENE —
 Realizzato a mano in SwiftUI e SpriteKit, senza SDK di terze parti, senza analitiche, senza pubblicità, senza tracciamento. Le tessere Mahjong classiche sono disegnate proceduralmente in CoreGraphics, quindi nitide a ogni dimensione. Anche l'icona è procedurale, generata da uno script Swift. Concorrenza rigorosa Swift 6. Leggero sulla batteria, veloce su ogni dispositivo.
-Acquisto singolo, senza pubblicità né abbonamenti. Acquisti facoltativi (pacchetti di schemi con tema del tavolo e musica) finanziano nuove funzioni e correzioni; tutto funziona anche senza. Una delle oltre 24 app di una sola persona.
+Acquisto singolo, niente pubblicità. Facoltativi: pacchetti e raccolta completa (una tantum), gli abbonamenti con rinnovo automatico Player Won e Ultimate e Ultimate Lifetime. Tutto va anche senza.
 Abbina. Combina. Completa.
 
 Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ solitario,mahjong,rompicapo,shanghai,onet,zen,offline,relax,cinese,majong,connet
 Abbina. Combo. Elimina. Mahjong solitario con schemi sempre risolvibili — Classica e Arcade, 23 layout, musica procedurale, zero pubblicità. Puro puzzle.
 
 ## whats_new
-Sicurezza e stabilità: Tilebreak ora rifiuta in sicurezza i messaggi manomessi o danneggiati degli altri giocatori in Gioca con gli amici, così un altro giocatore non può più bloccare la tua partita. Anche un salvataggio danneggiato con valori impossibili viene corretto alla ripresa.
+Sei nuovi pacchetti di schemi con 36 nuovi tavoli, ognuno con il suo tema e la sua musica. I pacchetti sono ora nella schermata iniziale, con i piani facoltativi Player Won e Ultimate e il riscatto dei codici offerta. Corretto anche un arresto all'avvio di un tavolo alto di un pacchetto.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

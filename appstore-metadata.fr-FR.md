@@ -31,7 +31,7 @@ Les séries de combos multiplient votre score jusqu'à 5×. Une touche à côté
 Six classements mondiaux, séparés par mode pour une comparaison toujours équitable : Classique propose meilleur score, temps le plus rapide et plus long combo ; Arcade a ses propres tableaux de score, de temps et de dispositions terminées — calculés pour qu'un plateau de 24 tuiles et un de 84 se valent. Plus 19 succès autour de la vitesse, la précision, les combos, l'exploration, le score et la persévérance, avec une galerie des trophées encore verrouillés. Les succès sont enregistrés d'abord sur l'appareil puis synchronisés avec Game Center : tout fonctionne même sans connexion. L'écran de fin affiche votre record personnel à côté de chaque statistique, avec sa date, et met en or tout nouveau record.
 — UNE BASE SAINE —
 Conçu à la main en SwiftUI et SpriteKit, sans aucun SDK tiers, sans analyse d'usage, sans pub, sans pistage. Les tuiles de mahjong classiques sont tracées en CoreGraphics, donc nettes à toute taille. L'icône aussi est procédurale, générée par un script Swift. Concurrence stricte Swift 6. Économe en batterie, rapide partout.
-Achat unique, sans pub ni abonnement. Des achats facultatifs (packs de dispositions avec thème de table et musique) financent nouvelles fonctions et correctifs ; tout marche sans. L'une des 24+ apps d'une seule personne.
+Achat unique, sans pub. En option : packs et collection complète (achats uniques), les abonnements à renouvellement automatique Player Won et Ultimate et Ultimate Lifetime (un paiement). Tout marche sans.
 Associez. Enchaînez. Videz.
 
 Conditions d'utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ solitaire,mahjong,puzzle,zen,relaxant,hors-ligne,cerveau,paires,chinois,classiqu
 Enchaînez. Combinez. Videz. Mahjong solitaire où chaque plateau est prouvé solvable — Classique et Arcade, 23 dispositions, musique procédurale, zéro pub. Du pur puzzle.
 
 ## whats_new
-Sécurité et stabilité : Tilebreak rejette désormais en toute sécurité les messages falsifiés ou endommagés des autres joueurs dans Jouer avec des amis, si bien qu’un autre joueur ne peut plus faire planter votre partie. Une sauvegarde endommagée contenant des valeurs impossibles est aussi corrigée à la reprise.
+Six nouveaux packs de dispositions et 36 nouveaux plateaux, chacun avec son thème de table et sa musique. Les packs sont désormais sur l'écran d'accueil, avec les formules facultatives Player Won et Ultimate et l'utilisation des codes promotionnels. Corrige aussi un plantage au lancement d'un grand plateau de pack.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

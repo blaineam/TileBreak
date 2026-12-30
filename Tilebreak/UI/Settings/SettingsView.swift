@@ -31,12 +31,14 @@ struct SettingsView: View {
                 }
 
                 Section("Layout") {
-                    Button {
-                        showPacks = true
-                    } label: {
-                        Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                    if CollectionStore.shared.showsStore {
+                        Button {
+                            showPacks = true
+                        } label: {
+                            Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                        }
+                        .accessibilityIdentifier("settings.layoutPacks")
                     }
-                    .accessibilityIdentifier("settings.layoutPacks")
                     // Each mode keeps its own board choice, so this picker
                     // shows only the layouts belonging to the active mode.
                     Picker(selection: $settings.activeLayoutId) {

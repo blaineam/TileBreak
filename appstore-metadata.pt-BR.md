@@ -31,7 +31,7 @@ Sequências de combo multiplicam sua pontuação em até 5×. Um toque errado ou
 Seis rankings globais, separados por modo para comparar pontuações de forma justa: Clássico tem melhor pontuação em uma partida, limpeza mais rápida e maior combo; Arcade tem seus próprios rankings de pontuação, tempo e layouts concluídos — calculados para que uma limpeza de 24 peças e outra de 84 concorram em igualdade. Mais 19 conquistas de velocidade, precisão, combos, exploração, pontuação e persistência, com uma galeria mostrando o que ainda está bloqueado. As conquistas são registradas primeiro no aparelho e espelhadas no Game Center, então tudo funciona mesmo sem login. A tela final mostra seu recorde pessoal ao lado de cada estatística, com a data em que foi feito, e destaca em dourado cada novo recorde.
 — FEITO COM CAPRICHO —
 Construído à mão em SwiftUI e SpriteKit, sem SDKs de terceiros, sem análise de dados, sem anúncios e sem rastreamento. As faces clássicas de Mahjong são desenhadas por procedimento em CoreGraphics, nítidas em qualquer tamanho. O ícone do app também é procedural, gerado por um script Swift. Concorrência estrita do Swift 6. Leve na bateria, rápido em qualquer aparelho.
-Compra única, sem anúncios nem assinaturas. Compras opcionais (pacotes de layouts com tema de mesa e música) financiam novos recursos e correções; tudo funciona sem elas. Um de mais de 24 apps de uma só pessoa.
+Compra única, sem anúncios. Opcionais: pacotes e coleção completa (compras únicas), as assinaturas com renovação automática Player Won e Ultimate e o Ultimate Lifetime. Tudo funciona sem eles.
 Combine. Encadeie. Limpe.
 
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ paciência,mahjong,combinar,pares,zen,clássico,offline,relaxar,quebra-cabeça,c
 Combine. Encaixe. Limpe. Mahjong solitaire com tabuleiros sempre solucionáveis — Clássico e Arcade, 23 layouts, música procedural, sem anúncios.
 
 ## whats_new
-Segurança e estabilidade: o Tilebreak agora rejeita com segurança mensagens adulteradas ou danificadas de outros jogadores no Jogar com amigos, então outro jogador não pode mais travar o seu jogo. Um jogo salvo danificado com valores impossíveis também é corrigido ao ser retomado.
+Seis novos pacotes de layouts com 36 tabuleiros, cada um com tema de mesa e música próprios. Os pacotes agora ficam na tela inicial, com os planos opcionais Player Won e Ultimate e o resgate de códigos de oferta. Também corrige uma falha ao iniciar um tabuleiro alto de um pacote.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

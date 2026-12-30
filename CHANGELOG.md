@@ -2,6 +2,25 @@
 
 All notable changes to Tilebreak are documented here.
 
+## [1.7.1] - Unreleased
+
+### Added
+- **Player Won and Ultimate plans.** The pack store now leads to a plans screen:
+  Player Won monthly and yearly, Ultimate monthly and yearly, and Ultimate
+  Lifetime. An active plan unlocks every layout pack; so does one bought in
+  another Miller Suite game. Packs and the Complete Collection are still one-time
+  purchases, and everything already in Tilebreak stays included.
+- **Layout Packs on the home screen**, shown once the App Store has returned
+  products or when you already own something. Never shown during play.
+- Redeem offer code in the pack store and on the plans screen.
+- The free pack pick now syncs through iCloud key-value storage (the
+  entitlement was missing).
+
+### Changed
+- The optional-support note in the pack store is the shared wording.
+- Desert Oasis, Carnival and Pirate Cove use terracotta, pink and coral accents
+  in place of amber and gold.
+
 ## [1.7.0] - Unreleased
 
 ### Added

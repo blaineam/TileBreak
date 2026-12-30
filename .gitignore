@@ -25,7 +25,8 @@ Tilebreak[[:space:]]*.xcodeproj/
 
 # Swift PM
 .swiftpm/
-Packages/
+/Packages/*
+!/Packages/MillerSuite/
 Package.resolved
 .build/
 

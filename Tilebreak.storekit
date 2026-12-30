@@ -196,10 +196,129 @@
       "productID": "com.blainemiller.Tilebreak.pack.pixel",
       "referenceName": "Pixel Arcade Pack",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "499.99",
+      "familyShareable": false,
+      "internalID": "TB_SUITE_ULTIMATE_LIFETIME",
+      "localizations": [
+        {
+          "description": "Every app and game, for good",
+          "displayName": "Ultimate Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.suite.ultimate.lifetime",
+      "referenceName": "Ultimate Lifetime",
+      "type": "NonConsumable"
     }
   ],
   "settings": {},
-  "subscriptionGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "7B1DE5A0",
+      "localizations": [],
+      "name": "Miller Suite",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "17.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "TB_SUITE_ULTIMATE_MONTHLY",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Every layout pack while subscribed",
+              "displayName": "Ultimate monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.blainemiller.Tilebreak.suite.ultimate.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "ultimate monthly",
+          "subscriptionGroupID": "7B1DE5A0",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "149.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "TB_SUITE_ULTIMATE_YEARLY",
+          "introductoryOffer": {
+            "internalID": "TB_TRIAL_ULTIMATE",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Every layout pack while subscribed",
+              "displayName": "Ultimate yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.blainemiller.Tilebreak.suite.ultimate.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "ultimate yearly",
+          "subscriptionGroupID": "7B1DE5A0",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "5.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "TB_SUITE_PLAYERWON_MONTHLY",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Every layout pack while subscribed",
+              "displayName": "Player Won monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.blainemiller.Tilebreak.suite.playerwon.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "playerwon monthly",
+          "subscriptionGroupID": "7B1DE5A0",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "49.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "TB_SUITE_PLAYERWON_YEARLY",
+          "introductoryOffer": {
+            "internalID": "TB_TRIAL_PLAYERWON",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
+          "localizations": [
+            {
+              "description": "Every layout pack while subscribed",
+              "displayName": "Player Won yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.blainemiller.Tilebreak.suite.playerwon.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "playerwon yearly",
+          "subscriptionGroupID": "7B1DE5A0",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
   "version": {
     "major": 4,
     "minor": 0

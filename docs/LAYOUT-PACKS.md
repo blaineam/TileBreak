@@ -126,3 +126,14 @@ Friends games: the Rust/WASM core in Tether has only the 23 base layouts, so by 
 ## 11. ASC setup (2026-12-12)
 
 Created via `rocket scripts/create-iap.mjs` (unsubmitted, MISSING_METADATA until a review screenshot is attached with the build): `com.blainemiller.Tilebreak.pack.{zen,ocean,cosmos,forest,castle,neon}` at $1.99 and `com.blainemiller.Tilebreak.collection` (Complete Collection) at $14.99, all non-consumable, en-US only. Launch copy promises board shapes only (no music or backgrounds yet). Still to do: IAP localizations for the other 8 languages, review screenshots (Hank guest), attach to the build, final upload. Full app + test targets compile (`build-for-testing`, iOS Simulator, no sim run).
+
+## Player Won and Ultimate (1.7.1)
+
+`Store/PlayerWonBridge.swift` asks the vendored `Packages/MillerSuite` whether a
+Player Won or Ultimate entitlement (this app's, or one shared by another suite
+game through the `com.blainemiller.suite` keychain group) covers Tilebreak; if it
+does, `CollectionStore.bundleActive` unlocks every pack. The plans are sold on
+`UI/Store/SuitePlansSheet.swift`, reached from the pack store. The private app
+registry (`Resources/miller-suite-registry.json`) and `AppleRootCA-G3.cer` ship
+in the app bundle. `Tilebreak.storekit` carries local versions of all products
+for `TilebreakUITests/SuiteScreenTests`.

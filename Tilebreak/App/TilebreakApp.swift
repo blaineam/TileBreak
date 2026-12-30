@@ -14,6 +14,8 @@ struct TilebreakApp: App {
     @StateObject private var rating = RatingManager(gates: .game)
     #endif
 
+    @Environment(\.scenePhase) private var scenePhase
+
     init() {
         #if DEBUG
         // `-UITestMode` (XCUITest only): temp store + fixture, throwaway
@@ -35,7 +37,13 @@ struct TilebreakApp: App {
                 .tint(.yellow)
                 .environmentObject(rating)
                 .task { rating.recordLaunch() }
-                .task { CollectionStore.shared.start() }
+                .task {
+                    CollectionStore.shared.attachPlayerWon(.make())
+                    CollectionStore.shared.start()
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { Task { await CollectionStore.shared.refresh() } }
+                }
         }
     }
 }

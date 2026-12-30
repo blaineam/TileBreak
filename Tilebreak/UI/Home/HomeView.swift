@@ -6,6 +6,8 @@ struct HomeView: View {
 
     @Bindable private var settings = GameSettings.shared
     @State private var titleAppeared = false
+    @State private var showPacks = false
+    private let store = CollectionStore.shared
 
     var body: some View {
         ZStack {
@@ -33,6 +35,7 @@ struct HomeView: View {
             }
         }
         .navigationBarHidden(true)
+        .sheet(isPresented: $showPacks) { CollectionSheet(isPresented: $showPacks) }
         .onAppear {
             Haptics.shared.prepare()
             titleAppeared = true
@@ -137,6 +140,22 @@ struct HomeView: View {
                 CompactButton(title: "Settings", systemImage: "gearshape.fill", id: "home.settings") {
                     onNavigate(.settings)
                 }
+            }
+            if store.showsStore {
+                Button {
+                    Haptics.shared.tileTap()
+                    showPacks = true
+                } label: {
+                    Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.85))
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 44)
+                        .background(Capsule().fill(Color.white.opacity(0.08)))
+                        .overlay(Capsule().strokeBorder(.white.opacity(0.15), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("home.packs")
             }
         }
     }

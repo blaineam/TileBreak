@@ -74,6 +74,13 @@ enum CollectionAccess {
         return ownedProductIDs.contains(productID(forPack: slug))
     }
 
+    /// The store entry appears only when there is something to sell (the App
+    /// Store returned products) or something the player already has.
+    static func showsStore(productsLoaded: Bool, ownedProductIDs: Set<String>,
+                           freeClaim: String?, bundleActive: Bool) -> Bool {
+        productsLoaded || !ownedProductIDs.isEmpty || freeClaim != nil || bundleActive
+    }
+
     /// A free claim is valid once, for a known pack. Returns the stored claim.
     static func claimFree(slug: String, existing: String?) -> String? {
         if let existing { return existing }
@@ -209,7 +216,30 @@ final class CollectionStore {
         return amount.formatted(.currency(code: "USD"))
     }
 
-    var bundleActive: Bool { bundles.contains { $0.isActive } }
+    var bundleActive: Bool { playerWonActive || bundles.contains { $0.isActive } }
+
+    // MARK: Player Won / Ultimate
+
+    /// Last verified suite answer. Stored here so screens update when it changes.
+    private(set) var playerWonActive = false
+    @ObservationIgnored private var playerWon: PlayerWonEntitlement?
+
+    /// Call once at launch, before `start()`. The cached answer applies at once.
+    func attachPlayerWon(_ entitlement: PlayerWonEntitlement) {
+        guard playerWon == nil else { return }
+        playerWon = entitlement
+        playerWonActive = entitlement.isActive
+        publish()
+    }
+
+    /// The App Store returned a Player Won or Ultimate plan.
+    var suitePlansAvailable: Bool { PlayerWonEntitlement.sellableProductIDs.contains { products[$0] != nil } }
+
+    /// Whether the store has any reason to be reachable from the menus.
+    var showsStore: Bool {
+        CollectionAccess.showsStore(productsLoaded: !products.isEmpty, ownedProductIDs: ownedProductIDs,
+                                    freeClaim: freeClaim, bundleActive: bundleActive)
+    }
 
     func isUnlocked(pack slug: String) -> Bool {
         CollectionAccess.isPackUnlocked(slug: slug, ownedProductIDs: ownedProductIDs,
@@ -237,8 +267,10 @@ final class CollectionStore {
 
     func refresh() async {
         setOwned(await source.ownedProductIDs())
+        if let playerWon { playerWonActive = await playerWon.refresh() }
         if products.isEmpty, !shippedPacks.isEmpty {
-            let loaded = await source.products(CollectionAccess.productIDs(shipped: shippedPacks))
+            let loaded = await source.products(CollectionAccess.productIDs(shipped: shippedPacks)
+                                               + PlayerWonEntitlement.sellableProductIDs)
             products = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
         }
         freeClaim = claimStore.read()

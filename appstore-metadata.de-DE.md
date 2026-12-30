@@ -31,7 +31,7 @@ Combo-Serien vervielfachen deine Punkte bis 5×. Ein Fehlgriff oder ein Hinweis 
 Sechs weltweite Bestenlisten, nach Modus getrennt für faire Vergleiche: Klassik mit bester Einzelpartie, schnellster Runde und längster Combo, Arcade mit eigenen Listen für Punkte, Zeit und geschaffte Layouts – so gewertet, dass 24 und 84 Steine gleichwertig ranken. Dazu 19 Erfolge rund um Tempo, Präzision, Combos, Entdeckung, Punkte und Ausdauer, samt Galerie mit allem noch Verschlossenen. Erfolge werden zuerst auf dem Gerät gespeichert und ans Game Center gespiegelt – alles funktioniert also auch ohne Anmeldung. Der Endbildschirm zeigt neben jedem Wert deinen persönlichen Rekord samt Datum und hebt neue Bestwerte in Gold hervor. Nach einem Klassik-Sieg schickst du Freunden eine echte native Herausforderung – mit Banner und Zielpunktzahl im Spiel.
 — SAUBER GEBAUT —
 Handgemacht in SwiftUI und SpriteKit, ohne Fremd-SDKs, ohne Analytics, ohne Werbung, ohne Tracking. Die klassischen Steinmotive werden prozedural in CoreGraphics gezeichnet und sind in jeder Größe scharf. Auch das App-Icon ist prozedural, erzeugt per Swift-Skript. Swift 6 Strict Concurrency. Schont den Akku, läuft überall flüssig.
-Einmalkauf, keine Werbung, keine Abos. Optionale In-App-Käufe (Layout-Pakete mit eigenem Tisch-Design und Musik) finanzieren neue Funktionen und Geräte-Fixes; alles andere geht auch ohne. Eine von 24+ Apps einer einzelnen Person.
+Einmalkauf, keine Werbung. Optional: Layout-Pakete und Komplettsammlung (Einmalkäufe), die automatisch verlängerten Abos Player Won und Ultimate und Ultimate Lifetime (Einmalzahlung). Alles andere geht auch ohne.
 Kombinieren. Verketten. Abräumen.
 
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ mahjong,solitär,puzzle,shanghai,zen,klassisch,offline,entspannen,gehirn,denkspi
 Match. Combo. Clear. Mahjong-Solitaire, jedes Board garantiert lösbar – Klassik und Arcade, 23 Layouts, prozedurale Musik, keine Werbung. Pures Puzzle.
 
 ## whats_new
-Sicherheit und Stabilität: Tilebreak lehnt manipulierte oder beschädigte Nachrichten anderer Spieler in „Mit Freunden spielen“ jetzt sicher ab, sodass ein anderer Spieler dein Spiel nicht mehr zum Absturz bringen kann. Ein beschädigter Spielstand mit unmöglichen Werten wird beim Fortsetzen außerdem korrigiert.
+Sechs neue Layout-Pakete mit 36 neuen Feldern, jedes mit eigenem Tisch-Design und eigener Musik. Die Layout-Pakete findest du jetzt auf dem Startbildschirm, mit optionalen Abos Player Won und Ultimate und dem Einlösen von Angebotscodes. Außerdem ist ein Absturz beim Start hoher Paket-Felder behoben.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
