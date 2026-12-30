@@ -135,7 +135,7 @@ struct SuitePlansSheet: View {
 
     private var notes: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the free app stays free either way.")
+            Text("Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way.")
                 .accessibilityIdentifier("SuiteSupportNote")
             if model.selectedPlan?.kind == .lifetime {
                 Text("One payment, no subscription and nothing to cancel. It unlocks every app and game in the Miller Suite and Player Won, including ones added later. Gifts arrive as an offer code you can redeem here.")
