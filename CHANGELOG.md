@@ -5,6 +5,8 @@ All notable changes to Tilebreak are documented here.
 ## [1.7.0] - Unreleased
 
 ### Added
+- **A way to report a problem**, as its own row at the end of Settings. It opens the guided mail form, well
+  away from the rating row, so neither gets in the way of the other.
 - **Six more layout packs, 36 new boards.** Desert Oasis, Arctic Aurora,
   Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade, each with three
   Arcade and three Classic boards, its own table theme and its own music. That
