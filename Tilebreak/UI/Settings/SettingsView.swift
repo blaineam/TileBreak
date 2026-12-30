@@ -151,6 +151,8 @@ struct SettingsView: View {
                 // version from the app bundle, the policy from the one URL that
                 // actually resolves.
                 AboutSection(app: .tilebreak)
+                // A row of its own, last: always here, for anyone, and well away from the rating row.
+                Section { SupportDisclosure(app: .tilebreak, surface: .feedback).accessibilityIdentifier("settings.reportProblem") }
             }
             .scrollContentBackground(.hidden)
         }
