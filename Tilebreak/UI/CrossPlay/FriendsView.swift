@@ -7,6 +7,8 @@ import TetherKit
 struct FriendsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model = CrossPlayModel()
+    @State private var paywall: PaywallRequest?
+    private let store = CollectionStore.shared
     @State private var nameText: String = UserDefaults.standard.string(forKey: CrossPlayModel.nameKey) ?? ""
 
     var body: some View {
@@ -26,6 +28,7 @@ struct FriendsView: View {
         .onChange(of: model.lobby.peers) { _, _ in model.rosterChanged() }
         .onChange(of: model.lobby.state) { _, _ in model.connectionChanged() }
         .interactiveDismissDisabled(model.phase != .lobby)
+        .sheet(item: $paywall) { PaywallSheet(focus: $0.focus) }
     }
 
     private func close() {
@@ -74,8 +77,17 @@ struct FriendsView: View {
                         Picker("Style", selection: Binding(get: { model.gameMode }, set: { model.selectMode($0) })) {
                             ForEach(GameMode.allCases, id: \.self) { Text($0.displayName).tag($0) }
                         }
-                        Picker("Layout", selection: $model.layoutChoice) {
-                            ForEach(model.layoutChoices, id: \.self) { Text(LayoutCatalog.displayName(for: $0)).tag($0) }
+                        // The host picks only boards they have; guests play any of them.
+                        Picker("Layout", selection: Binding(
+                            get: { model.layoutChoice },
+                            set: { if store.access.allows($0) { model.layoutChoice = $0 } else { paywall = .fullGame } })) {
+                            ForEach(model.layoutChoices, id: \.self) { id in
+                                if store.access.allows(id) {
+                                    Text(LayoutCatalog.displayName(for: id)).tag(id)
+                                } else {
+                                    Label(LayoutCatalog.displayName(for: id), systemImage: "lock.fill").tag(id)
+                                }
+                            }
                         }
                     } label: {
                         chip(model.gameMode.displayName + " · " + LayoutCatalog.displayName(for: model.layoutChoice),

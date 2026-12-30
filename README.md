@@ -14,6 +14,8 @@ A polished modern Mahjong solitaire for iPhone and iPad. Tap two matching free t
 
 ## What it is
 
+Free to play: three boards (Turtle, Garden, Blossom), two themes (Ivory, Jade) and two tile sets (Classic, Icons). A one-time purchase opens the rest plus one layout pack; anyone who bought the app while it was paid keeps everything (see `docs/LAYOUT-PACKS.md`).
+
 A clean, ad-free, offline Mahjong solitaire that respects your time and your battery. Every board is **provably solvable** (generated via reverse-removal, not random shuffle), so the only thing between you and a clear is reading the stack.
 
 - **2 modes** — Classic (the full 144-tile board) and **Arcade** (24-84 tiles on a grid at most 6 columns wide, so tiles render much larger). Scores, bests and achievements are tracked separately per mode

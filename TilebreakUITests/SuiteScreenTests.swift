@@ -1,10 +1,13 @@
 import StoreKitTest
 import XCTest
 
-/// The plans screen and the pack store against local StoreKit products
-/// (Tilebreak.storekit). The full-screen shots double as review screenshots.
+/// The paywall against local StoreKit products (Tilebreak.storekit), as a new
+/// free player meets it. The full-screen shots double as review screenshots.
 final class SuiteScreenTests: TilebreakUITestCase {
     private var session: SKTestSession!
+    private let base = "com.blainemiller.Tilebreak."
+    private let packs = ["zen", "ocean", "cosmos", "forest", "castle", "neon",
+                         "desert", "arctic", "carnival", "pirate", "dino", "pixel"]
 
     override func setUp() async throws {
         try await super.setUp()
@@ -27,45 +30,146 @@ final class SuiteScreenTests: TilebreakUITestCase {
         add(attachment)
     }
 
-    /// Scrolls up until `element` can be tapped.
+    private func launchFree(route: String? = nil, settings: [String: String] = [:]) {
+        launch(route: route, settings: settings, extraArgs: ["-UITestAccess", "free"])
+    }
+
+    /// Scrolls the page until `element` can be tapped.
     private func reveal(_ element: XCUIElement) -> XCUIElement {
-        for _ in 0..<8 where !(element.exists && element.isHittable) { app.swipeUp() }
+        for _ in 0..<14 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
         return waitFor(element)
     }
 
-    func testSuiteScreenShowsAllPlans() {
-        // The free pick is already used, so the pack shows its price.
-        launch(settings: ["freePackClaim": "zen"])
+    /// Reveals a pack and selects it. A tap that lands while the page is still
+    /// coasting only stops it, so tap again until the tile reads as selected.
+    private func choose(_ pack: String) {
+        let tile = reveal(element("SuitePack.\(base)pack.\(pack)"))
+        for _ in 0..<3 where !tile.isSelected {
+            tile.tap()
+            _ = XCTWaiter.wait(for: [expectation(for: NSPredicate(format: "isSelected == true"),
+                                                 evaluatedWith: tile)], timeout: 3)
+        }
+        XCTAssertTrue(tile.isSelected, pack)
+    }
+
+    private func openPaywall() {
         waitForHome()
         waitFor(button("home.packs"), timeout: 30).tap()
-        waitFor(text("CollectionTitle"))
+        waitFor(text("SuiteShowcaseHeadline"))
+    }
 
-        reveal(button("CollectionCard.arctic")).tap()
-        let buy = button("CollectionBuy.arctic")
-        for _ in 0..<8 where !(buy.exists && buy.isHittable) { app.swipeDown() }
-        waitFor(buy)
-        let priced = expectation(for: NSPredicate(format: "label CONTAINS '1.99'"), evaluatedWith: buy)
+    private func waitForPrice(_ price: String) {
+        let buy = waitFor(button("SuiteShowcaseBuy"), timeout: 30)
+        let priced = expectation(for: NSPredicate(format: "label CONTAINS %@", price), evaluatedWith: buy)
         wait(for: [priced], timeout: 30)
-        shot("pack-screen")
+    }
 
-        reveal(button("CollectionPlansButton")).tap()
-        waitFor(text("SuiteTitle"))
-        let base = "SuitePlan.com.blainemiller.Tilebreak.suite."
-        for (id, price) in [("playerwon.monthly", "5.99"), ("playerwon.yearly", "49.99"),
-                            ("ultimate.monthly", "17.99"), ("ultimate.yearly", "149.99"),
-                            ("ultimate.lifetime", "499.99")] {
-            let plan = element(base + id)
+    func testPaywallShowsEveryPurchaseAndPlan() {
+        launchFree()
+        openPaywall()
+        waitForPrice("4.99")
+        XCTAssertTrue(element("SuiteOffer.\(base)fullgame").exists)
+        XCTAssertTrue(element("SuiteOffer.\(base)collection").label.contains("14.99"))
+        XCTAssertTrue(button("SuiteShowcaseRestore").exists)
+        XCTAssertTrue(app.links["SuiteShowcaseTerms"].exists && app.links["SuiteShowcasePrivacy"].exists)
+        XCTAssertTrue(button("SuiteRedeemOfferCode").exists)
+        shot("\(base)fullgame")
+
+        element("SuiteOffer.\(base)collection").tap()
+        waitForPrice("14.99")
+        shot("\(base)collection")
+
+        for pack in packs {
+            choose(pack)
+            waitForPrice("1.99")
+            shot("\(base)pack.\(pack)")
+        }
+
+        reveal(element("SuiteBundle.playerWon")).tap()
+        for (id, price) in [("playerwon.monthly", "5.99"), ("playerwon.yearly", "49.99")] {
+            let plan = element("SuiteOffer.\(base)suite.\(id)")
             XCTAssertTrue(plan.waitForExistence(timeout: 30), id)
             XCTAssertTrue(plan.label.contains(price), "\(id): \(plan.label)")
+            plan.tap()
+            XCTAssertTrue(text("SuiteRenewalLine").label.contains(price), text("SuiteRenewalLine").label)
+            shot("\(base)suite.\(id)")
         }
         XCTAssertTrue(text("SuiteRenewalLine").label.contains("7"), "the trial is stated beside the price")
-        XCTAssertTrue(button("SuiteRestoreButton").exists)
-        XCTAssertTrue(button("SuiteRedeemOfferCode").exists)
-        XCTAssertTrue(app.links["SuiteTermsLink"].exists && app.links["SuitePrivacyLink"].exists)
-        shot("plans-screen")
+        button("SuiteShowcaseBack").tap()
+        waitForPrice("4.99")
 
-        element(base + "ultimate.lifetime").tap()
-        waitForGone(text("SuiteRenewalLine"))
-        shot("plans-screen-lifetime")
+        reveal(element("SuiteBundle.ultimate")).tap()
+        for (id, price) in [("ultimate.monthly", "17.99"), ("ultimate.yearly", "149.99"), ("ultimate.lifetime", "499.99")] {
+            let plan = element("SuiteOffer.\(base)suite.\(id)")
+            XCTAssertTrue(plan.waitForExistence(timeout: 30), id)
+            XCTAssertTrue(plan.label.contains(price), "\(id): \(plan.label)")
+            plan.tap()
+            shot("\(base)suite.\(id)")
+        }
+    }
+
+    func testBuyingTheFullGameOpensItAndOnePackOfChoice() {
+        launchFree()
+        openPaywall()
+        waitForPrice("4.99")
+        button("SuiteShowcaseBuy").tap()
+        waitFor(element("SuiteShowcaseFreePickNote"), timeout: 30)
+        choose("zen")
+        waitFor(button("SuiteShowcaseFreePick")).tap()
+        waitFor(app.buttons["SuiteShowcaseFreePickConfirm"].firstMatch).tap()
+        waitForGone(element("SuiteShowcaseFreePickNote"))
+        button("SuiteShowcaseClose").tap()
+        waitForHome()
+        XCTAssertEqual(button("home.packs").label, "Layout Packs")
+        button("home.settings").tap()
+        waitFor(button("settings.theme.pack.zen"))
+        XCTAssertFalse(element("settings.theme.pack.ocean").exists)
+        button("settings.theme.cyber").tap()
+        waitForSelected(button("settings.theme.cyber"))
+    }
+
+    func testBuyingOnePackLeavesTheRestLocked() {
+        launchFree()
+        openPaywall()
+        choose("arctic")
+        waitForPrice("1.99")
+        button("SuiteShowcaseBuy").tap()
+        waitFor(element("SuiteOffer.\(base)fullgame"), timeout: 30)
+        button("SuiteShowcaseClose").tap()
+        button("home.settings").tap()
+        waitFor(button("settings.theme.pack.arctic"))
+        XCTAssertEqual(button("settings.theme.cyber").value as? String, "Locked")
+    }
+
+    func testLockedThingsOpenThePaywallAndStayUnchosen() {
+        launchFree(route: "settings")
+        waitFor(app.navigationBars["Settings"])
+        let cyber = waitFor(button("settings.theme.cyber"))
+        cyber.tap()
+        waitFor(text("SuiteShowcaseHeadline"))
+        button("SuiteShowcaseClose").tap()
+        waitFor(button("settings.theme.ivory"))
+        XCTAssertTrue(button("settings.theme.ivory").isSelected)
+        XCTAssertFalse(cyber.isSelected)
+
+        button("settings.layout").tap()
+        waitFor(app.buttons["Domino"]).tap()
+        waitFor(text("SuiteShowcaseHeadline"))
+        button("SuiteShowcaseClose").tap()
+        XCTAssertFalse(waitFor(button("settings.layout")).label.contains("Domino"))
+
+        let faces = app.segmentedControls["settings.faceSet"]
+        reveal(faces.buttons["🔒 Animals"]).tap()
+        waitFor(text("SuiteShowcaseHeadline"))
+        button("SuiteShowcaseClose").tap()
+        XCTAssertTrue(faces.buttons["Classic"].isSelected)
+    }
+
+    func testFreePlayerPlaysTheFreeBoards() {
+        // A paid board saved as the choice plays the free Arcade board instead.
+        launchFree(settings: ["arcadeLayout": "pebble"])
+        waitForHome()
+        button("home.play").tap()
+        waitForGame(left: 72)
     }
 }

@@ -3,7 +3,8 @@ import SwiftUI
 import MillerKit
 struct SettingsView: View {
     @Bindable private var settings = GameSettings.shared
-    @State private var showPacks = false
+    @State private var paywall: PaywallRequest?
+    private let store = CollectionStore.shared
     let onShowTutorial: () -> Void
 
     init(onShowTutorial: @escaping () -> Void = {}) {
@@ -31,30 +32,31 @@ struct SettingsView: View {
                 }
 
                 Section("Layout") {
-                    if CollectionStore.shared.showsStore {
+                    if store.showsStore {
                         Button {
-                            showPacks = true
+                            paywall = .store
                         } label: {
-                            Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                            Label(store.access.fullGame ? "Layout Packs" : "Get the full game",
+                                  systemImage: store.access.fullGame ? "square.grid.3x3.square" : "lock.open.fill")
                         }
                         .accessibilityIdentifier("settings.layoutPacks")
                     }
                     // Each mode keeps its own board choice, so this picker
                     // shows only the layouts belonging to the active mode.
-                    Picker(selection: $settings.activeLayoutId) {
+                    Picker(selection: layoutChoice) {
                         ForEach(settings.mode.pickerOrder, id: \.self) { id in
-                            Text(LayoutCatalog.displayName(for: id)).tag(id)
+                            PickerRow(name: LayoutCatalog.displayName(for: id), locked: !store.access.allows(id)).tag(id)
                         }
                     } label: {
                         Text("Board shape")
                     }
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("settings.layout")
-                    Text(LayoutCatalog.tileCountDescription(for: settings.activeLayoutId))
+                    Text(LayoutCatalog.tileCountDescription(for: layoutChoice.wrappedValue, access: store.access))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("settings.layoutCount")
-                    if settings.activeLayoutId == settings.mode.randomLayoutId {
+                    if layoutChoice.wrappedValue == settings.mode.randomLayoutId {
                         Text("A new shape is chosen each game.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -84,33 +86,35 @@ struct SettingsView: View {
                 }
 
                 Section("Theme") {
-                    Picker(selection: $settings.themeId) {
+                    Picker(selection: themeChoice) {
                         ForEach(ThemeCatalog.pickerIDs(), id: \.self) { id in
-                            Text(ThemeCatalog.theme(for: id).displayName).tag(id)
+                            PickerRow(name: ThemeCatalog.theme(for: id).displayName, locked: !store.access.allows(id)).tag(id)
                         }
                     } label: {
                         Text("Visual style")
                     }
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("settings.themePicker")
-                    ThemeSwatchRow(selected: $settings.themeId)
+                    ThemeSwatchRow(selected: themeChoice, access: store.access)
                 }
 
                 Section("Tile faces") {
-                    Picker(selection: $settings.faceSetId) {
+                    Picker(selection: faceChoice) {
                         ForEach(TileFaceSet.ID.allCases, id: \.self) { id in
-                            Text(TileFaceCatalog.set(for: id).displayName).tag(id)
+                            // A segment holds text only, so the lock is part of it.
+                            Text(verbatim: (store.access.allows(id) ? "" : "🔒 ") + TileFaceCatalog.set(for: id).displayName)
+                                .tag(id)
                         }
                     } label: {
                         Text("Face set")
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("settings.faceSet")
-                    Text(TileFaceCatalog.set(for: settings.faceSetId).subtitle)
+                    Text(settings.faceSet.subtitle)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .accessibilityIdentifier("settings.faceSetSubtitle")
-                    FacePreviewRow(faceSetId: settings.faceSetId, theme: settings.theme)
+                    FacePreviewRow(faceSetId: settings.faceSet.id, theme: settings.theme)
                 }
 
                 Section("Feedback") {
@@ -158,7 +162,23 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showPacks) { CollectionSheet(isPresented: $showPacks) }
+        .sheet(item: $paywall) { PaywallSheet(focus: $0.focus) }
+    }
+
+    // Choosing something locked opens the paywall and leaves the choice as it was.
+    private var layoutChoice: Binding<Layout.ID> {
+        Binding(get: { store.access.allows(settings.activeLayoutId) ? settings.activeLayoutId : settings.mode.randomLayoutId },
+                set: { if store.access.allows($0) { settings.activeLayoutId = $0 } else { paywall = .fullGame } })
+    }
+
+    private var themeChoice: Binding<Theme.ID> {
+        Binding(get: { settings.theme.id },
+                set: { if store.access.allows($0) { settings.themeId = $0 } else { paywall = .fullGame } })
+    }
+
+    private var faceChoice: Binding<TileFaceSet.ID> {
+        Binding(get: { settings.faceSet.id },
+                set: { if store.access.allows($0) { settings.faceSetId = $0 } else { paywall = .fullGame } })
     }
 }
 
@@ -249,11 +269,31 @@ private struct TileFacePreview: View {
     }
 }
 
+/// A menu row; locked choices carry a lock.
+private struct PickerRow: View {
+    let name: String
+    let locked: Bool
+
+    var body: some View {
+        if locked { Label(name, systemImage: "lock.fill") } else { Text(name) }
+    }
+}
+
 /// Visual row of theme swatches; tap to switch.
 private struct ThemeSwatchRow: View {
     @Binding var selected: Theme.ID
+    let access: GameAccess
 
+    // Centred while they fit; with packs owned there are up to 18, which scroll.
     var body: some View {
+        ViewThatFits(in: .horizontal) {
+            swatches.frame(maxWidth: .infinity)
+            ScrollView(.horizontal, showsIndicators: false) { swatches }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var swatches: some View {
         HStack(spacing: 10) {
             ForEach(ThemeCatalog.pickerIDs(), id: \.self) { id in
                 let theme = ThemeCatalog.theme(for: id)
@@ -270,7 +310,11 @@ private struct ThemeSwatchRow: View {
                                     .strokeBorder(theme.accentColor,
                                                   lineWidth: selected == id ? 3 : 1)
                             )
-                        if selected == id {
+                        if !access.allows(id) {
+                            Image(systemName: "lock.fill")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(.white)
+                        } else if selected == id {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 12, weight: .heavy))
                                 .foregroundStyle(theme.accentColor)
@@ -279,12 +323,13 @@ private struct ThemeSwatchRow: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(theme.displayName)
+                .accessibilityValue(access.allows(id) ? Text(verbatim: "") : Text("Locked"))
                 .accessibilityAddTraits(selected == id ? [.isSelected] : [])
                 .accessibilityIdentifier("settings.theme.\(id.rawValue)")
             }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 4)
+        // Room for the selected ring.
+        .padding(2)
     }
 }
 

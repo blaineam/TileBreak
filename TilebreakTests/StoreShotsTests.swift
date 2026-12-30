@@ -3,7 +3,7 @@ import SwiftUI
 import StoreKit
 @testable import Tilebreak
 
-/// Renders the Layout Packs store to PNG attachments (iPhone + iPad layouts,
+/// Renders the paywall to PNG attachments (iPhone + iPad layouts,
 /// several packs and purchase states) for design review and the App Store
 /// review screenshots. Uses a stub store with fixed DEBUG prices, so nothing
 /// touches StoreKit.
@@ -22,20 +22,21 @@ final class StoreShotsTests: XCTestCase {
         func write(_ slug: String) {}
     }
 
-    private func makeStore(owned: Set<String> = [], claim: String? = nil) -> CollectionStore {
+    private func makeStore(owned: Set<String> = [], claim: String? = nil, earlier: Bool = false) async -> CollectionStore {
         let suite = UserDefaults(suiteName: "tb.shots.\(UUID().uuidString)")!
+        suite.set(earlier, forKey: "tilebreak.earlierBuyer")
         let store = CollectionStore(source: StubSource(owned: owned), defaults: suite,
                                     claimStore: Claim(slug: claim))
-        var prices: [String: Decimal] = [CollectionAccess.collectionProductID: 14.99]
+        var prices: [String: Decimal] = [CollectionAccess.fullGameProductID: 4.99,
+                                         CollectionAccess.collectionProductID: 14.99]
         for slug in PackCatalog.shippedSlugs { prices[CollectionAccess.productID(forPack: slug)] = 1.99 }
         store.debugPrices = prices
+        await store.refresh()
         return store
     }
 
-    private func shoot(_ name: String, store: CollectionStore, slug: String,
-                       size: CGSize, regular: Bool) {
-        let view = CollectionSheet(isPresented: .constant(true), store: store,
-                                   initialSelection: slug, forceRegular: regular)
+    private func shoot(_ name: String, store: CollectionStore, size: CGSize, focus: String? = nil) {
+        let view = PaywallSheet(focus: focus, store: store)
         let host = UIHostingController(rootView: view)
         guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else {
             return XCTFail("no window scene")
@@ -57,25 +58,36 @@ final class StoreShotsTests: XCTestCase {
         window.isHidden = true
     }
 
-    func testRenderStoreScreens() {
-        let phone = CGSize(width: 393, height: 1500)
+    func testRenderStoreScreens() async {
+        let phone = CGSize(width: 393, height: 852)
+        let tall = CGSize(width: 393, height: 1500)
         let pad = CGSize(width: 1024, height: 1000)
-        // Fresh install: free pick available, everything previewable.
-        let fresh = makeStore()
-        shoot("phone-fresh-zen", store: fresh, slug: "zen", size: phone, regular: false)
-        shoot("phone-fresh-neon", store: fresh, slug: "neon", size: phone, regular: false)
-        // Free pick used on Zen, Ocean bought: Cosmos shows the price button.
-        let mixed = makeStore(owned: [CollectionAccess.productID(forPack: "ocean")], claim: "zen")
-        for slug in ["zen", "ocean", "cosmos", "forest", "castle"] {
-            shoot("phone-mixed-\(slug)", store: mixed, slug: slug, size: phone, regular: false)
+        let fresh = await makeStore()
+        shoot("phone-fresh", store: fresh, size: phone)
+        shoot("phone-fresh-page", store: fresh, size: tall)
+        shoot("phone-fresh-pack", store: fresh, size: phone,
+              focus: CollectionAccess.productID(forPack: "zen"))
+        // The unlock bought, its pack not yet chosen.
+        let unlocked = await makeStore(owned: [CollectionAccess.fullGameProductID])
+        shoot("phone-unlocked-choose", store: unlocked, size: tall)
+        let mixed = await makeStore(owned: [CollectionAccess.fullGameProductID,
+                                            CollectionAccess.productID(forPack: "ocean")], claim: "zen")
+        shoot("phone-mixed", store: mixed, size: tall)
+        shoot("phone-earlier-buyer", store: await makeStore(earlier: true), size: tall)
+        shoot("pad-fresh", store: fresh, size: pad)
+    }
+
+    /// Nothing already owned is for sale.
+    func testWhatIsMarkedOwned() async {
+        func owned(_ store: CollectionStore) -> Set<String> {
+            Set(TilebreakShowcaseStore(store: store).offers.filter(\.owned).map(\.id))
         }
-        // Everything owned.
-        let all = makeStore(owned: [CollectionAccess.collectionProductID], claim: "zen")
-        shoot("phone-owned-castle", store: all, slug: "castle", size: phone, regular: false)
-        for slug in PackCatalog.shippedSlugs.dropFirst(6) {
-            shoot("phone-new-\(slug)", store: fresh, slug: slug, size: phone, regular: false)
-        }
-        shoot("pad-fresh-ocean", store: fresh, slug: "ocean", size: pad, regular: true)
-        shoot("pad-mixed-castle", store: mixed, slug: "castle", size: pad, regular: true)
+        let fresh = await makeStore()
+        XCTAssertEqual(TilebreakShowcaseStore(store: fresh).offers.count, 2 + PackCatalog.shippedSlugs.count)
+        XCTAssertEqual(owned(fresh), [])
+        let unlocked = await makeStore(owned: [CollectionAccess.fullGameProductID], claim: "zen")
+        XCTAssertEqual(owned(unlocked), [CollectionAccess.fullGameProductID, CollectionAccess.productID(forPack: "zen")])
+        let earlier = await makeStore(earlier: true)
+        XCTAssertEqual(owned(earlier).count, 2 + PackCatalog.shippedSlugs.count)
     }
 }

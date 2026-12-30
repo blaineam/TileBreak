@@ -3,6 +3,21 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "TB_FULLGAME",
+      "localizations": [
+        {
+          "description": "All boards, looks and one layout pack",
+          "displayName": "Full Game",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.blainemiller.Tilebreak.fullgame",
+      "referenceName": "Tilebreak Full Game",
+      "type": "NonConsumable"
+    },
+    {
       "displayPrice": "14.99",
       "familyShareable": true,
       "internalID": "TB_COLLECTION",

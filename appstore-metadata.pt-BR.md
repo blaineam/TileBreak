@@ -31,7 +31,7 @@ Sequências de combo multiplicam sua pontuação em até 5×. Um toque errado ou
 Seis rankings globais, separados por modo para comparar pontuações de forma justa: Clássico tem melhor pontuação em uma partida, limpeza mais rápida e maior combo; Arcade tem seus próprios rankings de pontuação, tempo e layouts concluídos — calculados para que uma limpeza de 24 peças e outra de 84 concorram em igualdade. Mais 19 conquistas de velocidade, precisão, combos, exploração, pontuação e persistência, com uma galeria mostrando o que ainda está bloqueado. As conquistas são registradas primeiro no aparelho e espelhadas no Game Center, então tudo funciona mesmo sem login. A tela final mostra seu recorde pessoal ao lado de cada estatística, com a data em que foi feito, e destaca em dourado cada novo recorde.
 — FEITO COM CAPRICHO —
 Construído à mão em SwiftUI e SpriteKit, sem SDKs de terceiros, sem análise de dados, sem anúncios e sem rastreamento. As faces clássicas de Mahjong são desenhadas por procedimento em CoreGraphics, nítidas em qualquer tamanho. O ícone do app também é procedural, gerado por um script Swift. Concorrência estrita do Swift 6. Leve na bateria, rápido em qualquer aparelho.
-Compra única, sem anúncios. Opcionais: pacotes e coleção completa (compras únicas), as assinaturas com renovação automática Player Won e Ultimate e o Ultimate Lifetime. Tudo funciona sem eles.
+Grátis: os tabuleiros Tartaruga, Jardim e Flor, os temas Marfim e Jade e os conjuntos de peças Clássico e Ícones, com as duas variantes de regras. Compras opcionais no app: o jogo completo (os outros 20 tabuleiros, mais 4 temas, mais 2 conjuntos de peças e um pacote de layouts à sua escolha, compra única); mais pacotes (compras únicas); a coleção completa (jogo completo e todos os pacotes, compra única); as assinaturas com renovação automática Player Won e Ultimate, que liberam tudo enquanto ativas; e o Ultimate Lifetime (pagamento único). Comprou o Tilebreak antes de ficar grátis? Tudo é seu, com todos os pacotes. Sem anúncios. Seu apoio financia novidades e as correções necessárias. Tilebreak é um dos mais de 24 apps mantidos por uma só pessoa.
 Combine. Encadeie. Limpe.
 
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ paciência,mahjong,combinar,pares,zen,clássico,offline,relaxar,quebra-cabeça,c
 Combine. Encaixe. Limpe. Mahjong solitaire com tabuleiros sempre solucionáveis — Clássico e Arcade, 23 layouts, música procedural, sem anúncios.
 
 ## whats_new
-Seis novos pacotes de layouts com 36 tabuleiros, cada um com tema de mesa e música próprios. Os pacotes agora ficam na tela inicial, com os planos opcionais Player Won e Ultimate e o resgate de códigos de oferta. Também corrige uma falha ao iniciar um tabuleiro alto de um pacote.
+Agora o Tilebreak é grátis, com uma compra única para o jogo completo. Se você já comprou, tudo é seu, incluindo todos os pacotes. Seis novos pacotes de layouts com 36 tabuleiros, cada um com tema de mesa e música próprios. Os pacotes agora ficam na tela inicial, com os planos opcionais Player Won e Ultimate e o resgate de códigos de oferta. Também corrige uma falha ao iniciar um tabuleiro alto de um pacote.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

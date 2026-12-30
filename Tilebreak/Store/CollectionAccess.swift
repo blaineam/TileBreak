@@ -2,26 +2,23 @@
 //  CollectionAccess.swift
 //  Tilebreak
 //
-//  Optional themed layout packs and the Complete Collection. All are
-//  non-consumable one-time purchases layered on the PAID base app (owner
-//  decision 2026-12-12: the base app keeps its paid price; revisit a free base
-//  only after real pack sales data). Everything live today (18 layouts, 6
-//  themes, 4 tile face sets, every mode) stays in the base app for everyone
-//  who bought it. Only NEW pack content is sold, so there is no grandfathering
-//  logic: nobody loses anything.
-//
-//  Products:
+//  Tilebreak is free with a part of the base game (see ``FreeTier``). All
+//  purchases are one-time, non-consumable:
+//   - `com.blainemiller.Tilebreak.fullgame`     the rest of the base game plus
+//     one layout pack of the buyer's choice, $4.99
 //   - `com.blainemiller.Tilebreak.pack.<slug>`  one pack, $1.99
-//   - `com.blainemiller.Tilebreak.collection`   Complete Collection, $14.99,
-//     every pack shipped in the Collection's window (see docs/LAYOUT-PACKS.md)
-//  Plus one free pack of the player's choice (a one-time claim) and the Player
-//  Won subscription bundle through `PackEntitlementSource`.
+//   - `com.blainemiller.Tilebreak.collection`   Complete Collection, $14.99:
+//     the whole game and every pack, including packs added later
+//  Player Won and Ultimate unlock all of it while active, through
+//  `PackEntitlementSource`. Anyone who bought the app while it was paid keeps
+//  everything, every pack included, for good.
 //
-//  Multiplayer: only the game starter needs a pack; callers check access at game
-//  creation and never for an invited player.
+//  Multiplayer: only the game starter needs a board; callers check access at
+//  game creation and never for an invited player.
 //
 
 import Foundation
+import MillerSuite
 import Observation
 import StoreKit
 
@@ -30,6 +27,8 @@ import StoreKit
 enum CollectionAccess {
     /// Complete Collection product id (covers every pack in its window).
     static let collectionProductID = "com.blainemiller.Tilebreak.collection"
+    /// The one-time unlock of the base game, with one pack of choice.
+    static let fullGameProductID = "com.blainemiller.Tilebreak.fullgame"
     private static let packPrefix = "com.blainemiller.Tilebreak.pack."
 
     /// Pack slugs in release order (docs/LAYOUT-PACKS.md). Launch ships a
@@ -53,25 +52,33 @@ enum CollectionAccess {
 
     /// Product ids to load from the App Store for the given shipped packs.
     static func productIDs(shipped slugs: [String], included: Set<String> = includedSlugs) -> [String] {
-        [collectionProductID] + slugs.filter { !included.contains($0) }.map(productID(forPack:))
+        [fullGameProductID, collectionProductID] + slugs.filter { !included.contains($0) }.map(productID(forPack:))
     }
 
     /// Whether a pack's layouts, theme, music and background can be used.
-    /// Any one reason is enough: bought it, owns the Complete Collection,
-    /// an active Player Won bundle, or it is the player's free-claimed pack.
-    /// The Complete Collection covers EVERY pack, including any added in a
-    /// future update (owner decision 2026-12-13, promised in the store copy):
-    /// there is deliberately no release-window cut-off here.
+    /// Any one reason is enough: bought the app while it was paid, bought the
+    /// pack, owns the Complete Collection, an active Player Won bundle, or it
+    /// is the pack chosen with the full-game unlock.
+    /// The Complete Collection and an earlier purchase of the app cover EVERY
+    /// pack, including any added in a future update: there is deliberately no
+    /// release-window cut-off here.
     static func isPackUnlocked(slug: String,
                                ownedProductIDs: Set<String>,
                                bundleActive: Bool,
                                freeClaim: String?,
+                               earlierBuyer: Bool = false,
                                included: Set<String> = includedSlugs) -> Bool {
-        if included.contains(slug) { return true }
-        if freeClaim == slug { return true }
-        if bundleActive { return true }
+        if included.contains(slug) || earlierBuyer || bundleActive { return true }
+        // The chosen pack comes with the unlock, so a refunded unlock takes it back.
+        if freeClaim == slug, ownedProductIDs.contains(fullGameProductID) { return true }
         if ownedProductIDs.contains(collectionProductID) { return true }
         return ownedProductIDs.contains(productID(forPack: slug))
+    }
+
+    /// Whether the whole base game (boards, themes, tile sets) is open.
+    static func hasFullGame(ownedProductIDs: Set<String>, bundleActive: Bool, earlierBuyer: Bool) -> Bool {
+        earlierBuyer || bundleActive || ownedProductIDs.contains(fullGameProductID)
+            || ownedProductIDs.contains(collectionProductID)
     }
 
     /// The store entry appears only when there is something to sell (the App
@@ -81,16 +88,16 @@ enum CollectionAccess {
         productsLoaded || !ownedProductIDs.isEmpty || freeClaim != nil || bundleActive
     }
 
-    /// A free claim is valid once, for a known pack. Returns the stored claim.
+    /// The included pack is chosen once, from the known packs. Returns the stored claim.
     static func claimFree(slug: String, existing: String?) -> String? {
         if let existing { return existing }
         return allPackSlugs.contains(slug) ? slug : nil
     }
 }
 
-// MARK: - Free claim storage
+// MARK: - Included pack storage
 
-/// One-time "choose your free pack". Local defaults plus iCloud key-value so it
+/// The one-time choice of the pack that comes with the full-game unlock. Local defaults plus iCloud key-value so it
 /// survives reinstall and syncs across the player's devices. Never rewritten.
 protocol FreeClaimStore {
     func read() -> String?
@@ -117,6 +124,12 @@ protocol CollectionEntitlementSource: Sendable {
     func products(_ ids: [String]) async -> [Product]
     func purchase(_ productID: String) async throws -> Bool
     func sync() async
+    /// Whether this Apple Account first downloaded the app while it was paid.
+    func earlierBuyer() async -> SuiteGrandfather.Answer
+}
+
+extension CollectionEntitlementSource {
+    func earlierBuyer() async -> SuiteGrandfather.Answer { .unknown }
 }
 
 struct StoreKitCollectionSource: CollectionEntitlementSource {
@@ -144,16 +157,28 @@ struct StoreKitCollectionSource: CollectionEntitlementSource {
     }
 
     func sync() async { try? await AppStore.sync() }
+
+    func earlierBuyer() async -> SuiteGrandfather.Answer {
+        await SuiteGrandfather.answer(cutoff: .init(firstFreeBuild: FreeTier.firstFreeBuild,
+                                                    firstFreeMacVersion: FreeTier.firstFreeVersion))
+    }
 }
 
 @Observable
 @MainActor
 final class CollectionStore {
+    #if DEBUG
+    /// UI-test mode keeps purchases in throwaway storage (see UITestMode.swift).
+    static let shared = UITestMode.isActive ? UITestMode.makeCollectionStore() : CollectionStore()
+    #else
     static let shared = CollectionStore()
+    #endif
 
     private(set) var ownedProductIDs: Set<String>
     private(set) var products: [String: Product] = [:]
     private(set) var freeClaim: String?
+    /// Bought the app while it was paid. Once proven it is never taken back.
+    private(set) var earlierBuyer: Bool
     private(set) var isWorking = false
     var message: String?
 
@@ -169,6 +194,7 @@ final class CollectionStore {
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let claimStore: FreeClaimStore
     @ObservationIgnored private static let cacheKey = "tilebreak.collection.ownedProducts"
+    @ObservationIgnored private static let earlierKey = "tilebreak.earlierBuyer"
     @ObservationIgnored private var updates: Task<Void, Never>?
 
     /// The last verified set is cached so owned packs work offline; it is
@@ -180,6 +206,7 @@ final class CollectionStore {
         self.defaults = defaults
         self.claimStore = claimStore
         self.ownedProductIDs = Set(defaults.stringArray(forKey: Self.cacheKey) ?? [])
+        self.earlierBuyer = defaults.bool(forKey: Self.earlierKey)
         self.freeClaim = claimStore.read()
         publish()
     }
@@ -237,13 +264,26 @@ final class CollectionStore {
 
     /// Whether the store has any reason to be reachable from the menus.
     var showsStore: Bool {
-        CollectionAccess.showsStore(productsLoaded: !products.isEmpty, ownedProductIDs: ownedProductIDs,
-                                    freeClaim: freeClaim, bundleActive: bundleActive)
+        earlierBuyer || CollectionAccess.showsStore(productsLoaded: !products.isEmpty, ownedProductIDs: ownedProductIDs,
+                                                    freeClaim: freeClaim, bundleActive: bundleActive)
     }
 
     func isUnlocked(pack slug: String) -> Bool {
         CollectionAccess.isPackUnlocked(slug: slug, ownedProductIDs: ownedProductIDs,
-                                        bundleActive: bundleActive, freeClaim: freeClaim)
+                                        bundleActive: bundleActive, freeClaim: freeClaim,
+                                        earlierBuyer: earlierBuyer)
+    }
+
+    /// What of the base game is open.
+    var access: GameAccess {
+        GameAccess(fullGame: CollectionAccess.hasFullGame(ownedProductIDs: ownedProductIDs,
+                                                          bundleActive: bundleActive, earlierBuyer: earlierBuyer))
+    }
+
+    /// The unlock was bought and its included pack is still to be chosen.
+    var canChooseIncludedPack: Bool {
+        ownedProductIDs.contains(CollectionAccess.fullGameProductID) && freeClaim == nil
+            && !earlierBuyer && !ownsCompleteCollection && !bundleActive
     }
 
     var ownsCompleteCollection: Bool { ownedProductIDs.contains(CollectionAccess.collectionProductID) }
@@ -267,6 +307,10 @@ final class CollectionStore {
 
     func refresh() async {
         setOwned(await source.ownedProductIDs())
+        if !earlierBuyer, await source.earlierBuyer() == .yes {
+            earlierBuyer = true
+            defaults.set(true, forKey: Self.earlierKey)
+        }
         if let playerWon { playerWonActive = await playerWon.refresh() }
         if products.isEmpty, !shippedPacks.isEmpty {
             let loaded = await source.products(CollectionAccess.productIDs(shipped: shippedPacks)
@@ -289,13 +333,15 @@ final class CollectionStore {
         }
     }
 
+    func buyFullGame() async { await buy(productID: CollectionAccess.fullGameProductID) }
     func buyCompleteCollection() async { await buy(productID: CollectionAccess.collectionProductID) }
     func buy(pack slug: String) async { await buy(productID: CollectionAccess.productID(forPack: slug)) }
 
-    /// One-time free pack. Ignored when a claim already exists.
+    /// Keeps the pack that comes with the unlock. Once only.
     @discardableResult
-    func claimFreePack(_ slug: String) -> Bool {
-        guard freeClaim == nil, let claim = CollectionAccess.claimFree(slug: slug, existing: nil) else { return false }
+    func chooseIncludedPack(_ slug: String) -> Bool {
+        guard canChooseIncludedPack, !isUnlocked(pack: slug),
+              let claim = CollectionAccess.claimFree(slug: slug, existing: nil) else { return false }
         claimStore.write(claim)
         freeClaim = claim
         publish()
@@ -307,7 +353,7 @@ final class CollectionStore {
         defer { isWorking = false }
         await source.sync()
         await refresh()
-        if ownedProductIDs.isEmpty { message = String(localized: "No earlier purchase was found for this Apple Account.") }
+        if ownedProductIDs.isEmpty && !earlierBuyer { message = String(localized: "No earlier purchase was found for this Apple Account.") }
     }
 
     private func setOwned(_ ids: Set<String>) {

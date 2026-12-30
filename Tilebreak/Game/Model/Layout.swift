@@ -805,10 +805,10 @@ enum LayoutCatalog {
 
     /// Tile count for an ID. Random reports its mode's range rather than
     /// resolving, since resolving would pick a board at random.
-    static func tileCountDescription(for id: Layout.ID) -> String {
+    static func tileCountDescription(for id: Layout.ID, access: GameAccess = .full) -> String {
         switch id {
         case .random, .arcadeRandom:
-            let counts = mode(for: id).layouts.map(\.tileCount)
+            let counts = access.randomPool(mode(for: id)).map(\.tileCount)
             let low = counts.min() ?? 0
             let high = counts.max() ?? 0
             return low == high

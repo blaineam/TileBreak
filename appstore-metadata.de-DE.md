@@ -31,7 +31,7 @@ Combo-Serien vervielfachen deine Punkte bis 5×. Ein Fehlgriff oder ein Hinweis 
 Sechs weltweite Bestenlisten, nach Modus getrennt für faire Vergleiche: Klassik mit bester Einzelpartie, schnellster Runde und längster Combo, Arcade mit eigenen Listen für Punkte, Zeit und geschaffte Layouts – so gewertet, dass 24 und 84 Steine gleichwertig ranken. Dazu 19 Erfolge rund um Tempo, Präzision, Combos, Entdeckung, Punkte und Ausdauer, samt Galerie mit allem noch Verschlossenen. Erfolge werden zuerst auf dem Gerät gespeichert und ans Game Center gespiegelt – alles funktioniert also auch ohne Anmeldung. Der Endbildschirm zeigt neben jedem Wert deinen persönlichen Rekord samt Datum und hebt neue Bestwerte in Gold hervor. Nach einem Klassik-Sieg schickst du Freunden eine echte native Herausforderung – mit Banner und Zielpunktzahl im Spiel.
 — SAUBER GEBAUT —
 Handgemacht in SwiftUI und SpriteKit, ohne Fremd-SDKs, ohne Analytics, ohne Werbung, ohne Tracking. Die klassischen Steinmotive werden prozedural in CoreGraphics gezeichnet und sind in jeder Größe scharf. Auch das App-Icon ist prozedural, erzeugt per Swift-Skript. Swift 6 Strict Concurrency. Schont den Akku, läuft überall flüssig.
-Einmalkauf, keine Werbung. Optional: Layout-Pakete und Komplettsammlung (Einmalkäufe), die automatisch verlängerten Abos Player Won und Ultimate und Ultimate Lifetime (Einmalzahlung). Alles andere geht auch ohne.
+Kostenlos spielbar: die Bretter Schildkröte, Garten und Blüte, die Designs Elfenbein und Jade und die Steinsätze Klassik und Symbole, mit beiden Regelvarianten. Optionale In-App-Käufe: das volle Spiel (die anderen 20 Bretter, 4 weitere Designs, 2 weitere Steinsätze und ein Layout-Paket deiner Wahl, Einmalkauf); weitere Layout-Pakete (Einmalkäufe); die Komplettsammlung (volles Spiel und alle Pakete, Einmalkauf); die automatisch verlängerten Abos Player Won und Ultimate, die während der Laufzeit alles freischalten; und Ultimate Lifetime (Einmalzahlung). Tilebreak gekauft, bevor es kostenlos wurde? Alles gehört dir, jedes Paket inklusive. Keine Werbung. Deine Unterstützung finanziert neue Funktionen und nötige Korrekturen. Tilebreak ist eine von mehr als 24 Apps, die eine einzelne Person pflegt.
 Kombinieren. Verketten. Abräumen.
 
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ mahjong,solitär,puzzle,shanghai,zen,klassisch,offline,entspannen,gehirn,denkspi
 Match. Combo. Clear. Mahjong-Solitaire, jedes Board garantiert lösbar – Klassik und Arcade, 23 Layouts, prozedurale Musik, keine Werbung. Pures Puzzle.
 
 ## whats_new
-Sechs neue Layout-Pakete mit 36 neuen Feldern, jedes mit eigenem Tisch-Design und eigener Musik. Die Layout-Pakete findest du jetzt auf dem Startbildschirm, mit optionalen Abos Player Won und Ultimate und dem Einlösen von Angebotscodes. Außerdem ist ein Absturz beim Start hoher Paket-Felder behoben.
+Tilebreak ist jetzt kostenlos spielbar, das volle Spiel gibt es als Einmalkauf. Wenn du es schon gekauft hast, gehört dir alles, auch jedes Layout-Paket. Sechs neue Layout-Pakete mit 36 neuen Feldern, jedes mit eigenem Tisch-Design und eigener Musik. Die Layout-Pakete findest du jetzt auf dem Startbildschirm, mit optionalen Abos Player Won und Ultimate und dem Einlösen von Angebotscodes. Außerdem ist ein Absturz beim Start hoher Paket-Felder behoben.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

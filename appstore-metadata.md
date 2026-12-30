@@ -29,7 +29,7 @@ Combo streaks multiply your score up to 5×. A misaimed tap or a hint breaks the
 Six global leaderboards, split by mode so scores are always compared fairly: Classic has best single-game score, fastest clear and longest combo, and Arcade has its own score, time and layouts-cleared boards — scored so a 24-tile clear and an 84-tile clear rank on equal terms. Plus 19 achievements across speed, precision, combos, exploration, score and persistence, with a gallery showing what's still locked. Achievements are recorded on-device first and mirrored to Game Center, so the full experience works even if you never sign in. The end-of-game screen loads your personal record next to every stat, with the date you set it, and highlights a new best in gold. Send a real native challenge to a friend after a Classic win and they'll get an in-game banner with the score to beat.
 — BUILT CLEAN —
 The classic Mahjong tile faces are drawn procedurally in CoreGraphics so they're sharp at every tile size. Light on battery, fast on every device.
-A one-time purchase. No ads, no surprises. Everything in the app when you buy it stays yours. Optional extras, never required: themed layout packs (each with its own table theme and music) and the Complete Collection as one-time in-app purchases; the Player Won and Ultimate auto-renewing subscriptions, which unlock every pack while active; and Ultimate Lifetime, a single payment. Every mode, rule and leaderboard works without them. Your support funds new features and the fixes each new device and software update requires. Tilebreak is one of more than 24 apps maintained by one person.
+Free to play: the Turtle, Garden and Blossom boards, the Ivory and Jade themes and the Classic and Icons tile sets, with both rule variants. Optional in-app purchases: the full game (the other 20 boards, 4 more themes, 2 more tile sets and one layout pack of your choice, paid once); more layout packs (paid once); the Complete Collection (the full game and every pack, paid once); the Player Won and Ultimate auto-renewing subscriptions, which unlock everything while active; and Ultimate Lifetime, a single payment. Bought Tilebreak before it was free? Everything is yours, every pack included. No ads. Your support funds new features and the fixes each new device and software update requires. Tilebreak is one of more than 24 apps maintained by one person.
 Match. Combo. Clear.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -42,16 +42,16 @@ solitaire,puzzle,shanghai,onet,zen,classic,offline,relax,brain,combo,chinese,maj
 Match. Combo. Clear. Mahjong solitaire where every board is provably solvable — Classic and Arcade, 23 layouts, procedural music, zero ads. Pure puzzle.
 
 ## whats_new
-Six more layout packs with 36 new boards, each with its own table theme and music: Desert Oasis, Arctic Aurora, Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade. Layout Packs is now on the home screen, with optional Player Won and Ultimate plans and offer code redemption. Also fixes a crash that could happen when starting a tall pack board.
+Tilebreak is now free to play, with a one-time purchase for the full game. If you bought it before, everything is yours, including every layout pack. Six more layout packs with 36 new boards, each with its own table theme and music: Desert Oasis, Arctic Aurora, Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade. Layout Packs is now on the home screen, with optional Player Won and Ultimate plans and offer code redemption. Also fixes a crash that could happen when starting a tall pack board.
 
 ## review_notes
-Tilebreak is an offline Mahjong solitaire game. No account or login is needed.
+Tilebreak is a free, offline Mahjong solitaire game. No account or login is needed. Free: the Turtle, Garden and Blossom boards, 2 themes, 2 tile sets.
 
-Where each in-app purchase is sold:
-- Home screen > "Layout Packs" (below the Scores / Goals / How to / Settings row; also Settings > Layout > Layout Packs) opens the pack store. The button appears once the App Store has returned the products.
-- Pack store: the Complete Collection (top card), and each of the 12 layout packs (tap a pack in the grid, including Desert Oasis, Arctic Aurora, Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade). One pack can be claimed free: until that pick is used, the button under a locked pack reads "Take this one free"; afterwards it shows the price.
-- Pack store > "Player Won and Ultimate" (below the pack grid) opens the plans screen: Player Won monthly and yearly, Ultimate monthly and yearly, and Ultimate Lifetime.
-Restore Purchase, Redeem offer code, Terms of Use and the Privacy Policy are on both screens. Nothing is offered during play. Invited players never need a pack to join a friend's game.
+Where each in-app purchase is sold (one screen):
+- Home screen > "Get the full game" (also Settings > Layout, or tap any locked board, theme or tile set in Settings). Buttons appear once the App Store has returned the products.
+- On that screen: Full game, Complete Collection ("Everything"), each of the 12 layout packs (tap a pack), and "See plans" on Player Won (monthly, yearly) and Ultimate (monthly, yearly, lifetime).
+- After buying the full game, tap any pack and then "Keep <pack>" to choose the included pack.
+Restore, Redeem code, Terms and Privacy are on the same screen. Nothing is offered during play. Invited players never need a purchase to join a friend's game.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
@@ -73,5 +73,6 @@ exclude:
 new_territories: yes
 
 ## price
+<!-- The app becomes free with 1.7.1: change to 0 only when the owner flips the price with that release. -->
 <!-- Base-territory (USA) customer price — applied by: rocket price "Tilebreak" --apply -->
 4.99

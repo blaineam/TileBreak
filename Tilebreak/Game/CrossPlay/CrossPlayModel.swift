@@ -20,6 +20,8 @@ final class CrossPlayModel {
     var mode: CrossPlayMode = .coop
     var gameMode: GameMode
     var layoutChoice: Layout.ID
+    /// The host may only start boards they have; guests play any of them.
+    @ObservationIgnored let access: @MainActor () -> GameAccess
     var rules: MatchRules
     /// Set when Start could not deal the chosen layout.
     private(set) var startFailed = false
@@ -51,6 +53,7 @@ final class CrossPlayModel {
          defaults: UserDefaults = .standard) {
         let saved = defaults.string(forKey: Self.nameKey) ?? ""
         self.lobby = lobby ?? Lobby(baseURL: baseURL, displayName: Self.cleanName(saved), invitePath: "/tilebreak/")
+        access = settings.access
         gameMode = settings.mode
         layoutChoice = settings.mode.randomLayoutId
         rules = settings.rules
@@ -122,8 +125,8 @@ final class CrossPlayModel {
         guard lobby.isHost, lobby.isConnected else { return }
         let layout: Layout.ID
         switch layoutChoice {
-        case .random, .arcadeRandom: layout = gameMode.layouts.randomElement()?.id ?? .garden
-        default: layout = layoutChoice
+        case .random, .arcadeRandom: layout = randomBoard(gameMode)
+        default: layout = access().allows(layoutChoice) ? layoutChoice : randomBoard(gameMode)
         }
         startFailed = !startWithFreshSeed(layout: layout, rules: rules, mode: mode)
     }
@@ -131,7 +134,13 @@ final class CrossPlayModel {
     /// Host: another round with the same settings and a fresh seed.
     func playAgain() {
         guard let s = session.setup, lobby.isHost else { return }
-        _ = startWithFreshSeed(layout: s.layout, rules: s.rules, mode: s.mode)
+        // A player who became host can't restart a board they don't have.
+        let layout = access().allows(s.layout) ? s.layout : randomBoard(gameMode)
+        _ = startWithFreshSeed(layout: layout, rules: s.rules, mode: s.mode)
+    }
+
+    private func randomBoard(_ mode: GameMode) -> Layout.ID {
+        access().randomPool(mode).randomElement()?.id ?? .garden
     }
 
     /// The seeded dealer gives up after 8 walks (every device has to agree on

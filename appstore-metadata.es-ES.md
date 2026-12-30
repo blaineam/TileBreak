@@ -31,7 +31,7 @@ Las rachas de combo multiplican tu puntuación hasta 5×. Un toque fallido o una
 Seis clasificaciones globales separadas por modo para comparar siempre en igualdad: Clásico tiene mejor puntuación por partida, despeje más rápido y combo más largo; Arcade tiene las suyas de puntuación, tiempo y tableros despejados, calculadas para que despejar 24 u 84 fichas compita en igualdad. Además, 19 logros de velocidad, precisión, combos, exploración, puntuación y constancia, con una galería que muestra los que faltan. Los logros se registran primero en el dispositivo y se sincronizan con Game Center, así que todo funciona aunque nunca inicies sesión. La pantalla final muestra tu récord personal junto a cada estadística, con la fecha en que lo lograste, y destaca en dorado cada nueva marca.
 — HECHO CON MIMO —
 Creado a mano en SwiftUI y SpriteKit, sin SDK de terceros, sin analíticas, sin anuncios y sin rastreo. Las fichas clásicas se dibujan por procedimiento en CoreGraphics para verse nítidas a cualquier tamaño. El icono también es procedimental, generado por un script de Swift. Concurrencia estricta de Swift 6. Ligero con la batería y rápido en cualquier dispositivo.
-Pago único, sin anuncios. Opcional: packs y colección completa (compras únicas), las suscripciones autorrenovables Player Won y Ultimate y Ultimate Lifetime (un solo pago). Todo funciona sin ellos.
+Gratis: los tableros Tortuga, Jardín y Flor, los temas Marfil y Jade y los juegos de fichas Clásico y Iconos, con las dos variantes de reglas. Compras dentro de la app opcionales: el juego completo (los otros 20 tableros, 4 temas más, 2 juegos de fichas más y un pack de diseños a tu elección, pago único); más packs (compras únicas); la colección completa (juego completo y todos los packs, pago único); las suscripciones autorrenovables Player Won y Ultimate, que desbloquean todo mientras estén activas; y Ultimate Lifetime (un solo pago). ¿Compraste Tilebreak antes de que fuera gratis? Todo es tuyo, con todos los packs. Sin anuncios. Tu apoyo financia funciones nuevas y las correcciones necesarias. Tilebreak es una de más de 24 apps que mantiene una sola persona.
 Empareja. Encadena. Despeja.
 
 Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -44,7 +44,7 @@ mahjong,fichas,solitario,puzle,relax,zen,offline,cerebro,conectar,clásico,chino
 Combina. Encadena. Despeja. Mahjong solitario con tableros siempre resolubles: Clásico y Arcade, 23 diseños, música procedural, cero anuncios. Puro puzle.
 
 ## whats_new
-Seis packs de diseños nuevos con 36 tableros, cada uno con su tema de mesa y música. Los packs ya están en la pantalla de inicio, con los planes opcionales Player Won y Ultimate y el canje de códigos de oferta. Además, se corrige un cierre al empezar un tablero alto de un pack.
+Tilebreak ahora es gratis, con un pago único para el juego completo. Si ya lo compraste, todo es tuyo, incluidos todos los packs. Seis packs de diseños nuevos con 36 tableros, cada uno con su tema de mesa y música. Los packs ya están en la pantalla de inicio, con los planes opcionales Player Won y Ultimate y el canje de códigos de oferta. Además, se corrige un cierre al empezar un tablero alto de un pack.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

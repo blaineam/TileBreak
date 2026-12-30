@@ -1,5 +1,14 @@
 # Tilebreak Layout Packs: design and 24-pack roadmap
 
+**Owner decision 2026-12-30: Tilebreak is part free.** This replaces the paid base, the free pick for everyone, and every "stays paid" line below.
+
+- Free: boards Turtle, Garden, Blossom; themes Ivory, Jade; tile sets Classic, Icons (`Store/FreeTier.swift` is the only list). "Random" picks from owned boards only.
+- **Full game $4.99 once** (`com.blainemiller.Tilebreak.fullgame`, non-consumable, family shareable): the other 20 boards, all themes and tile sets, plus **one pack the buyer chooses** (claim kept in keychain + iCloud; counts only while the unlock is owned).
+- Packs $1.99. Complete Collection $14.99: everything, including later packs. Player Won and Ultimate: everything while active.
+- **Bought while it was paid: everything, every pack, later ones too.** Decided by original build (see section 7): highest build ever uploaded was 46, so `FreeTier.firstFreeBuild` is 47 and the version cut-off 1.7.1.
+- Release: submit build 47 or higher with the new purchase, and flip the price to free with that same release, never earlier. A build from 47 up sold while still paid would be treated as free.
+- TestFlight and the sandbox can't say when a tester bought, so testers see the paywall.
+
 Status: DESIGN, updated 2026-12-12 for the owner's paid-base decision. The store seam is built on branch `game-packs`; no pack content yet.
 
 **Owner decision 2026-12-12: Tilebreak stays a PAID app**. Packs are additional in-app purchases: **$1.99 each** and a **Complete Collection at $14.99 one-time** (headline offer). Revisit a free base app only after real pack sales data. This supersedes the freemium plan below: there is no base price flip, no grandfathering code and no `firstPaidBuild`. The old Cherry/Lantern/Cyber themes and Garden/Animals faces stay in the base app for everyone (the $2.99 Collection draft is dropped). Sections 1 and 7 below that describe a free base or grandfathering are superseded by this note.
@@ -82,7 +91,7 @@ Each pack: 3 Arcade shapes (24 to 60 tiles) and 3 Classic shapes (144 tiles). Mu
 ## 7. Freemium release procedure (owner: go, 2026-12-10)
 
 Applies to each paid game (Tilebreak, Kern, Pinline, Ridgeshot, Tri-Add) when it goes freemium.
-0. SUPERSEDED 2026-12-12 (base stays paid): skip steps 1-5 and 6's free-download check; no price flip. Original text kept for reference.
+0. In force for Tilebreak again since 2026-12-30 (see the top of this file). The constant is `FreeTier.firstFreeBuild`.
 1. Read the highest build number already in ASC (`/v1/builds?filter[app]=...&sort=-uploadedDate`). Set `CollectionAccess.firstPaidBuild` to that number + 1. Anyone who installed any earlier build paid and is grandfathered; any build from this one up is freemium. (Xcode Cloud stamps its run number over the committed build, so the freemium build's number is always at or above the threshold.)
 2. Push; let Xcode Cloud produce the freemium build; confirm its `preReleaseVersion` train and that its number is at or above the threshold.
 3. In ASC, create the pack IAPs (`create-iap.mjs`, attach review screenshots), then `rocket draft <app> <version>`, `rocket meta`, with store copy that labels paid features (2.3.2) and the optional-support note.
@@ -132,8 +141,9 @@ Created via `rocket scripts/create-iap.mjs` (unsubmitted, MISSING_METADATA until
 `Store/PlayerWonBridge.swift` asks the vendored `Packages/MillerSuite` whether a
 Player Won or Ultimate entitlement (this app's, or one shared by another suite
 game through the `com.blainemiller.suite` keychain group) covers Tilebreak; if it
-does, `CollectionStore.bundleActive` unlocks every pack. The plans are sold on
-`UI/Store/SuitePlansSheet.swift`, reached from the pack store. The private app
-registry (`Resources/miller-suite-registry.json`) and `AppleRootCA-G3.cer` ship
-in the app bundle. `Tilebreak.storekit` carries local versions of all products
-for `TilebreakUITests/SuiteScreenTests`.
+does, `CollectionStore.bundleActive` opens the full game and every pack. All
+purchases are sold on one screen, `UI/Store/PaywallSheet.swift` (art in
+`PaywallArt.swift`). The private app registry
+(`Resources/miller-suite-registry.json`) and `AppleRootCA-G3.cer` ship in the app
+bundle. `Tilebreak.storekit` carries local versions of all products for
+`TilebreakUITests/SuiteScreenTests`.

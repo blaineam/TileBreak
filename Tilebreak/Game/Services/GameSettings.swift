@@ -14,6 +14,8 @@ final class GameSettings {
     #endif
 
     private let defaults: UserDefaults
+    /// What the player may use; the app reads the store.
+    @ObservationIgnored let access: @MainActor () -> GameAccess
 
     private enum Key {
         static let rules = "tilebreak.rules"
@@ -59,7 +61,8 @@ final class GameSettings {
     /// The active theme; a pack theme whose pack is locked falls back to
     /// Ivory (the saved choice is kept, so it returns once unlocked).
     var theme: Theme {
-        PackThemes.isLocked(themeId) ? ThemeCatalog.ivory : ThemeCatalog.theme(for: themeId)
+        PackThemes.isLocked(themeId) || !access().allows(themeId)
+            ? ThemeCatalog.ivory : ThemeCatalog.theme(for: themeId)
     }
 
     /// Which mode the player is currently in. Each mode remembers its own
@@ -88,13 +91,14 @@ final class GameSettings {
     }
 
     /// The resolved layout for the active mode — this is what starts a game.
-    /// A saved pack layout whose pack is no longer unlocked (refund, a lapsed
-    /// subscription) plays the mode's default board until it is unlocked again;
-    /// the saved choice is kept.
+    /// "Random" picks only from boards the player has, and so does a saved
+    /// choice that is not (or no longer) unlocked; the saved choice is kept,
+    /// so it returns once unlocked.
     var layout: Layout {
         let id = activeLayoutId
-        if let slug = PackCatalog.shared.slug(forLayout: id), !PackCatalog.unlockedSlugs.contains(slug) {
-            return LayoutCatalog.layout(for: mode.randomLayoutId)
+        let access = access()
+        if id == mode.randomLayoutId || !access.allows(id) {
+            return access.randomPool(mode).randomElement() ?? LayoutCatalog.layout(for: mode.randomLayoutId)
         }
         return LayoutCatalog.layout(for: id)
     }
@@ -102,7 +106,7 @@ final class GameSettings {
     var faceSetId: TileFaceSet.ID {
         didSet { defaults.set(faceSetId.rawValue, forKey: Key.faceSet) }
     }
-    var faceSet: TileFaceSet { TileFaceCatalog.set(for: faceSetId) }
+    var faceSet: TileFaceSet { TileFaceCatalog.set(for: access().allows(faceSetId) ? faceSetId : .classic) }
 
     /// True if the user has completed (or skipped) the tutorial at least once.
     var hasSeenTutorial: Bool {
@@ -111,7 +115,9 @@ final class GameSettings {
 
     /// `defaults` is a test seam; the app always uses `.standard` via
     /// ``shared``.
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard,
+         access: @escaping @MainActor () -> GameAccess = { CollectionStore.shared.access }) {
+        self.access = access
         self.defaults = defaults
         let raw = defaults.string(forKey: Key.rules) ?? MatchRules.american.rawValue
         self.rules = MatchRules(rawValue: raw) ?? .american

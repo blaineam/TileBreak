@@ -26,7 +26,7 @@ final class GameSettingsTests: XCTestCase {
     }
 
     func test_firstRunDefaults() {
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(s.rules, .american)
         XCTAssertTrue(s.hapticsEnabled)
         XCTAssertTrue(s.musicEnabled)
@@ -43,7 +43,7 @@ final class GameSettingsTests: XCTestCase {
     }
 
     func test_everyChoiceSurvivesARelaunch() {
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         s.rules = .strict
         s.hapticsEnabled = false
         s.sfxEnabled = false
@@ -55,7 +55,7 @@ final class GameSettingsTests: XCTestCase {
         defaults.set(false, forKey: "tilebreak.music")
         defaults.set(Theme.ID.midnight.rawValue, forKey: "tilebreak.theme")
 
-        let again = GameSettings(defaults: defaults)
+        let again = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(again.rules, .strict)
         XCTAssertFalse(again.hapticsEnabled)
         XCTAssertFalse(again.sfxEnabled)
@@ -74,7 +74,7 @@ final class GameSettingsTests: XCTestCase {
                     "tilebreak.arcadeLayout", "tilebreak.mode", "tilebreak.faceSet"] {
             defaults.set("🙃 not-a-case", forKey: key)
         }
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(s.rules, .american)
         XCTAssertEqual(s.themeId, .ivory)
         XCTAssertEqual(s.layoutId, .garden)
@@ -86,7 +86,7 @@ final class GameSettingsTests: XCTestCase {
     func test_aLayoutIdInTheWrongModesSlot_isSanitized() {
         defaults.set(Layout.ID.blossom.rawValue, forKey: "tilebreak.layout")       // Arcade in Classic
         defaults.set(Layout.ID.turtle.rawValue, forKey: "tilebreak.arcadeLayout")  // Classic in Arcade
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(s.layoutId, .garden)
         XCTAssertEqual(s.arcadeLayoutId, .arcadeRandom)
         XCTAssertEqual(s.layout.mode, .classic)
@@ -95,7 +95,7 @@ final class GameSettingsTests: XCTestCase {
     func test_randomSelectorsAreValidInTheirOwnSlots() {
         defaults.set(Layout.ID.random.rawValue, forKey: "tilebreak.layout")
         defaults.set(Layout.ID.arcadeRandom.rawValue, forKey: "tilebreak.arcadeLayout")
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(s.layoutId, .random)
         XCTAssertEqual(s.arcadeLayoutId, .arcadeRandom)
         XCTAssertEqual(s.layout.mode, .classic, "Random resolves to a concrete Classic layout")
@@ -105,7 +105,7 @@ final class GameSettingsTests: XCTestCase {
     }
 
     func test_activeLayoutId_readsAndWritesTheActiveModesSlot() {
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         s.activeLayoutId = .pyramid
         XCTAssertEqual(s.layoutId, .pyramid)
         XCTAssertEqual(s.arcadeLayoutId, .arcadeRandom, "Arcade's choice is untouched")
@@ -116,7 +116,7 @@ final class GameSettingsTests: XCTestCase {
         XCTAssertEqual(s.arcadeLayoutId, .torii)
         XCTAssertEqual(s.layoutId, .pyramid, "Classic's choice is untouched")
 
-        let again = GameSettings(defaults: defaults)
+        let again = GameSettings(defaults: defaults, access: { .full })
         XCTAssertEqual(again.mode, .arcade)
         XCTAssertEqual(again.activeLayoutId, .torii)
         again.mode = .classic
@@ -124,12 +124,12 @@ final class GameSettingsTests: XCTestCase {
     }
 
     func test_settingsDoNotLeakIntoStandardDefaults() {
-        let s = GameSettings(defaults: defaults)
+        let s = GameSettings(defaults: defaults, access: { .full })
         s.faceSetId = .garden
         XCTAssertEqual(defaults.string(forKey: "tilebreak.faceSet"), "garden")
         // A fresh suite still reads the default — nothing global was touched.
         let other = UserDefaults(suiteName: suiteName + "-other")!
         defer { other.removePersistentDomain(forName: suiteName + "-other") }
-        XCTAssertEqual(GameSettings(defaults: other).faceSetId, .classic)
+        XCTAssertEqual(GameSettings(defaults: other, access: { .full }).faceSetId, .classic)
     }
 }

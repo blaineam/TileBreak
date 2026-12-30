@@ -1018,64 +1018,6 @@
         }
       }
     },
-    "All %lld packs · %lld layouts": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All %lld packs · %lld layouts"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部 %lld 个包 · %lld 种布局"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全 %lld パック · %lld レイアウト"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle %lld Pakete · %lld Layouts"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les %lld packs · %lld dispositions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los %lld packs · %lld diseños"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "팩 %lld개 전체 · 레이아웃 %lld개"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos os %lld pacotes · %lld layouts"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutti i %lld pacchetti · %lld layout"
-          }
-        }
-      }
-    },
     "American": {
       "localizations": {
         "de": {
@@ -2934,64 +2876,6 @@
         }
       }
     },
-    "Choose your free pack: pick any one below and it is yours.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose your free pack: pick any one below and it is yours."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择你的免费包：从下方任选一个，它就归你了。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無料パックを選ぼう：下から好きなものを1つ選ぶと、あなたのものになります。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle dein Gratis-Paket: Such dir unten eines aus, und es gehört dir."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez votre pack gratuit : prenez celui que vous voulez ci-dessous, il est à vous."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige tu pack gratis: escoge cualquiera de los de abajo y es tuyo."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "무료 팩을 고르세요: 아래에서 하나를 선택하면 그 팩은 당신의 것입니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha seu pacote grátis: pegue qualquer um abaixo e ele é seu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli il tuo pacchetto gratuito: prendine uno qualsiasi qui sotto ed è tuo."
-          }
-        }
-      }
-    },
     "Classic": {
       "localizations": {
         "de": {
@@ -4524,64 +4408,6 @@
         }
       }
     },
-    "Complete Collection": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complete Collection"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完整合集"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コンプリートコレクション"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Komplette Sammlung"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collection complète"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Colección completa"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "전체 컬렉션"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coleção Completa"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Collezione completa"
-          }
-        }
-      }
-    },
     "Complete Collection for %@": {
       "localizations": {
         "en": {
@@ -4636,64 +4462,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collezione completa a %@"
-          }
-        }
-      }
-    },
-    "Complete Collection is unlocked": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Complete Collection is unlocked"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完整合集已解锁"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コンプリートコレクションは解除済みです"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die komplette Sammlung ist freigeschaltet"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La collection complète est débloquée"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La colección completa está desbloqueada"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "전체 컬렉션이 잠금 해제되었습니다"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Coleção Completa está desbloqueada"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La collezione completa è sbloccata"
           }
         }
       }
@@ -5736,64 +5504,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "连续配对会累积连击。连击越高，分数倍率越高——最高 5 倍。无效点击会中断连击。"
-          }
-        }
-      }
-    },
-    "Each pack also adds a matching table theme and music.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each pack also adds a matching table theme and music."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每个包还附带匹配的桌面主题和音乐。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "各パックには、合わせたテーブルテーマと音楽も付いています。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jedes Paket bringt außerdem ein passendes Tisch-Design und Musik mit."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chaque pack ajoute aussi un thème de table et une musique assortis."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada pack también añade un tema de mesa y música a juego."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "각 팩에는 어울리는 테이블 테마와 음악도 포함됩니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cada pacote também inclui um tema de mesa e música combinando."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ogni pacchetto aggiunge anche un tema del tavolo e una musica abbinati."
           }
         }
       }
@@ -6996,64 +6706,6 @@
         }
       }
     },
-    "Get it all for %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get it all for %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "以 %@ 全部获取"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ ですべて手に入れる"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles für %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout avoir pour %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consíguelo todo por %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@에 모두 받기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leve tudo por %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prendi tutto a %@"
-          }
-        }
-      }
-    },
     "Goals": {
       "localizations": {
         "de": {
@@ -7316,64 +6968,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "触感反馈"
-          }
-        }
-      }
-    },
-    "Hear it": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hear it"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "试听"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "聴いてみる"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anhören"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écouter"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escuchar"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "들어보기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvir"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ascolta"
           }
         }
       }
@@ -8172,64 +7766,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Igloo"
-          }
-        }
-      }
-    },
-    "Includes every pack we add later, at no extra cost.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Includes every pack we add later, at no extra cost."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "包含我们日后新增的每一个包，无需额外付费。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今後追加されるすべてのパックも、追加料金なしで含まれます。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enthält jedes Paket, das wir später hinzufügen, ohne Aufpreis."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inclut chaque pack ajouté plus tard, sans frais supplémentaires."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Incluye todos los packs que añadamos en el futuro, sin coste extra."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앞으로 추가되는 모든 팩이 추가 비용 없이 포함됩니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inclui todos os pacotes que adicionarmos depois, sem custo extra."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Include ogni pacchetto che aggiungeremo in futuro, senza costi extra."
           }
         }
       }
@@ -10930,64 +10466,6 @@
         }
       }
     },
-    "One-time purchases, yours on every device signed in to your Apple Account. No subscription is needed.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One-time purchases, yours on every device signed in to your Apple Account. No subscription is needed."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一次性购买，在登录你的 Apple 账户的所有设备上都可使用。无需订阅。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "買い切りで、Apple Accountでサインインしているすべてのデバイスで使えます。サブスクリプションは不要です。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einmalkäufe, auf jedem Gerät nutzbar, das mit deinem Apple-Account angemeldet ist. Kein Abo nötig."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Achats uniques, disponibles sur tous les appareils connectés à votre compte Apple. Aucun abonnement requis."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras únicas, tuyas en todos los dispositivos con la sesión de tu cuenta de Apple. No hace falta suscripción."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "한 번만 구입하면 Apple 계정으로 로그인한 모든 기기에서 사용할 수 있습니다. 구독은 필요하지 않습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras únicas, suas em todos os dispositivos conectados à sua conta Apple. Nenhuma assinatura é necessária."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acquisti singoli, tuoi su ogni dispositivo con l'accesso al tuo account Apple. Non serve alcun abbonamento."
-          }
-        }
-      }
-    },
     "Only free tiles": {
       "localizations": {
         "de": {
@@ -12342,64 +11820,6 @@
         }
       }
     },
-    "Preview": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preview"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "预览"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プレビュー"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorschau"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aperçu"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vista previa"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "미리보기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prévia"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anteprima"
-          }
-        }
-      }
-    },
     "Privacy": {
       "localizations": {
         "de": {
@@ -12448,64 +11868,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "隐私"
-          }
-        }
-      }
-    },
-    "Privacy Policy": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy Policy"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐私政策"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プライバシーポリシー"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenschutzerklärung"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Politique de confidentialité"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Política de privacidad"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "개인정보 처리방침"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Política de Privacidade"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informativa sulla privacy"
           }
         }
       }
@@ -13140,64 +12502,6 @@
         }
       }
     },
-    "Restore Purchase": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kauf wiederherstellen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore Purchase"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar compra"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurer l'achat"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ripristina acquisto"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入を復元"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구입 복원"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar compra"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "恢复购买"
-          }
-        }
-      }
-    },
     "Resume": {
       "localizations": {
         "de": {
@@ -13738,64 +13042,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saturno"
-          }
-        }
-      }
-    },
-    "Save %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "节省 %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ おトク"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spare %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Économisez %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ahorra %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 절약"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Economize %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Risparmia %@"
           }
         }
       }
@@ -15374,64 +14620,6 @@
         }
       }
     },
-    "Stop": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停止"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停止"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stopp"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detener"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "정지"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parar"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ferma"
-          }
-        }
-      }
-    },
     "Strict": {
       "localizations": {
         "de": {
@@ -15808,64 +14996,6 @@
         }
       }
     },
-    "Take this one free": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take this one free"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "免费领取这个"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "これを無料で受け取る"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses gratis nehmen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prendre celui-ci gratuitement"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Llevarme este gratis"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이것을 무료로 받기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Levar este de graça"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prendi questo gratis"
-          }
-        }
-      }
-    },
     "Tap any two matching tiles to remove them. Most tiles need to look exactly the same.": {
       "localizations": {
         "de": {
@@ -15966,64 +15096,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击配对"
-          }
-        }
-      }
-    },
-    "Terms of Use": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terms of Use"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用条款"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "利用規約"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutzungsbedingungen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conditions d'utilisation"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Términos de uso"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이용 약관"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Termos de Uso"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Termini di utilizzo"
           }
         }
       }
@@ -16342,64 +15414,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "主题"
-          }
-        }
-      }
-    },
-    "Themed board shapes. Everything already in Tilebreak stays included.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Themed board shapes. Everything already in Tilebreak stays included."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主题棋盘形状。Tilebreak 中已有的所有内容都保持包含在内。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "テーマ別の盤面の形。Tilebreakにすでにあるものはすべてそのまま含まれます。"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thematische Brettformen. Alles, was schon in Tilebreak steckt, bleibt enthalten."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Des formes de plateau thématiques. Tout ce qui est déjà dans Tilebreak reste inclus."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formas de tablero temáticas. Todo lo que ya incluye Tilebreak sigue incluido."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "테마별 보드 모양. Tilebreak에 이미 있는 모든 것은 그대로 포함됩니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formatos de tabuleiro temáticos. Tudo o que já está no Tilebreak continua incluído."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forme di tavola a tema. Tutto ciò che è già in Tilebreak resta incluso."
           }
         }
       }
@@ -17773,64 +16787,6 @@
         }
       }
     },
-    "Unlocked": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlocked"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已解锁"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アンロック済み"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freigeschaltet"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Débloqué"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desbloqueado"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잠금 해제됨"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desbloqueado"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sbloccato"
-          }
-        }
-      }
-    },
     "Unlocked %@": {
       "localizations": {
         "de": {
@@ -17931,64 +16887,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已解锁。"
-          }
-        }
-      }
-    },
-    "Use this theme": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use this theme"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用此主题"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このテーマを使う"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Design nutzen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser ce thème"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar este tema"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 테마 사용"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar este tema"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa questo tema"
           }
         }
       }
@@ -19167,470 +18065,6 @@
     "x3": {
       "shouldTranslate": false
     },
-    "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kostenpflichtige Funktionen sind völlig freiwillig. Dies ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitberuf. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und Software-Update erfordert. Wenn du die App nützlich findest, freut mich deine Unterstützung, und die App funktioniert so oder so weiter."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las funciones de pago son totalmente opcionales. Esta es una de más de 24 apps que una sola persona crea como proyecto de afición, no como trabajo a tiempo completo. Tu apoyo financia nuevas funciones y las correcciones que exige cada nuevo dispositivo y actualización de software. Si te resulta útil, se agradece, y la app seguirá funcionando en cualquier caso."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les fonctionnalités payantes sont entièrement facultatives. Il s’agit de l’une des plus de 24 apps qu’une seule personne crée comme projet de loisir, et non comme emploi à temps plein. Votre soutien finance de nouvelles fonctionnalités et les correctifs qu’exige chaque nouvel appareil et chaque mise à jour logicielle. Si elle vous est utile, votre soutien est apprécié, et l’app continue de fonctionner dans tous les cas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le funzioni a pagamento sono del tutto facoltative. Questa è una delle oltre 24 app che una sola persona realizza come progetto per hobby, non come lavoro a tempo pieno. Il tuo sostegno finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Se la trovi utile, il sostegno è apprezzato, e l’app continua a funzionare in ogni caso."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有料機能の利用は完全に任意です。これは、一人の開発者が本業ではなく趣味のプロジェクトとして作っている24本以上のアプリのひとつです。ご支援は、新機能の開発や、新しいデバイスやソフトウェアアップデートのたびに必要となる修正の費用になります。役に立つと感じていただけたら、ご支援に感謝します。どちらの場合も、アプリはこれからも使えます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "유료 기능은 전적으로 선택 사항입니다. 이 앱은 한 사람이 본업이 아닌 취미 프로젝트로 만드는 24개 이상의 앱 중 하나입니다. 여러분의 후원은 새로운 기능과, 새 기기 및 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. 유용하다고 느끼신다면 후원에 감사드리며, 어느 쪽이든 앱은 계속 작동합니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os recursos pagos são totalmente opcionais. Este é um dos mais de 24 apps que uma única pessoa faz como projeto de hobby, e não como trabalho em tempo integral. Seu apoio financia novos recursos e as correções que cada novo aparelho e atualização de software exigem. Se você achar útil, o apoio é bem-vindo, e o app continua funcionando de qualquer forma."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "付费功能完全自愿。这是一个人作为业余爱好项目（而非全职工作）开发的 24 款以上 App 之一。你的支持用于开发新功能，以及应对每次新设备和软件更新所需的修复。如果你觉得它有用，非常感谢你的支持；无论如何，App 都会照常可用。"
-          }
-        }
-      }
-    },
-    "One payment, no subscription and nothing to cancel. It unlocks every app and game in the Miller Suite and Player Won, including ones added later. Gifts arrive as an offer code you can redeem here.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einmal zahlen, kein Abo, nichts zu kündigen. Schaltet jede App und jedes Spiel der Miller Suite und von Player Won frei, auch später hinzukommende. Geschenke kommen als Angebotscode, den du hier einlösen kannst."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One payment, no subscription and nothing to cancel. It unlocks every app and game in the Miller Suite and Player Won, including ones added later. Gifts arrive as an offer code you can redeem here."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un solo pago, sin suscripción y sin nada que cancelar. Desbloquea todas las apps y juegos de Miller Suite y Player Won, incluidos los que se añadan más adelante. Los regalos llegan como un código de oferta que puedes canjear aquí."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un seul paiement, sans abonnement ni résiliation. Il débloque toutes les apps et tous les jeux de la Miller Suite et de Player Won, y compris ceux ajoutés plus tard. Les cadeaux arrivent sous forme de code promotionnel à utiliser ici."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un solo pagamento, nessun abbonamento e nulla da disdire. Sblocca tutte le app e i giochi di Miller Suite e Player Won, compresi quelli aggiunti in seguito. I regali arrivano come codice offerta da riscattare qui."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1回のお支払いのみ。サブスクリプションではないので解約も不要です。後から追加されるものを含め、Miller SuiteとPlayer Wonのすべてのアプリとゲームが使えるようになります。ギフトはここで使えるオファーコードとして届きます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "한 번만 결제하며, 구독이 아니므로 해지할 것이 없습니다. 나중에 추가되는 것을 포함해 Miller Suite와 Player Won의 모든 앱과 게임이 잠금 해제됩니다. 선물은 여기에서 사용할 수 있는 오퍼 코드로 전달됩니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um único pagamento, sem assinatura e sem nada para cancelar. Libera todos os apps e jogos do Miller Suite e do Player Won, inclusive os adicionados depois. Presentes chegam como um código de oferta que você resgata aqui."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一次付费，无订阅，无需取消。解锁 Miller Suite 和 Player Won 中的所有应用和游戏，包括以后新增的。赠礼会以优惠代码的形式送达，可在此处兑换。"
-          }
-        }
-      }
-    },
-    "A subscription. Cancel any time in your Apple Account settings; a one-time unlock inside each app remains available.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Abonnement. Du kannst jederzeit in den Einstellungen deines Apple-Accounts kündigen; ein einmaliges Freischalten in jeder App bleibt weiterhin möglich."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A subscription. Cancel any time in your Apple Account settings; a one-time unlock inside each app remains available."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una suscripción. Cancela cuando quieras en los ajustes de tu cuenta de Apple; el desbloqueo único dentro de cada app sigue disponible."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un abonnement. Résiliez à tout moment dans les réglages de votre compte Apple ; un déblocage unique dans chaque app reste disponible."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un abbonamento. Puoi annullarlo in qualsiasi momento dalle impostazioni del tuo account Apple; lo sblocco una tantum all'interno di ogni app resta disponibile."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サブスクリプションです。Apple アカウントの設定からいつでも解約できます。各アプリ内での 1 回限りのアンロックも引き続きご利用いただけます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구독 상품입니다. Apple 계정 설정에서 언제든지 해지할 수 있으며, 각 앱 안에서 한 번만 결제하는 잠금 해제도 계속 이용할 수 있습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma assinatura. Cancele quando quiser nos ajustes da sua Conta Apple; o desbloqueio único dentro de cada app continua disponível."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这是订阅服务。你可以随时在 Apple 账户设置中取消；每款应用内的一次性解锁仍然可用。"
-          }
-        }
-      }
-    },
-    "Redeem offer code": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Angebotscode einlösen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redeem offer code"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canjear código de oferta"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser un code promotionnel"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riscatta codice offerta"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オファーコードを使う"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오퍼 코드 사용"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resgatar código de oferta"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "兑换优惠代码"
-          }
-        }
-      }
-    },
-    "Ultimate Monthly": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate monatlich"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate Monthly"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate mensual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate mensuel"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate mensile"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 月額"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 월간"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate mensal"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 月度"
-          }
-        }
-      }
-    },
-    "Ultimate Yearly": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate jährlich"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate Yearly"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate anual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate annuel"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate annuale"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 年額"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 연간"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate anual"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate 年度"
-          }
-        }
-      }
-    },
-    "Billed monthly": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monatliche Abrechnung"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Billed monthly"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facturación mensual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facturation mensuelle"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Addebito mensile"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月額請求"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "월 단위 청구"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cobrança mensal"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按月收费"
-          }
-        }
-      }
-    },
-    "Billed yearly": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jährliche Abrechnung"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Billed yearly"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cobro anual"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facturation annuelle"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Addebito annuale"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎年請求"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "매년 청구"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cobrança anual"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按年扣费"
-          }
-        }
-      }
-    },
     "%lld-day free trial, then yearly": {
       "localizations": {
         "de": {
@@ -19685,528 +18119,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 天免费试用，之后按年扣费"
-          }
-        }
-      }
-    },
-    "One payment. Every app and game, for good.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einmal zahlen. Jede App und jedes Spiel, für immer."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One payment. Every app and game, for good."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un solo pago. Todas las apps y juegos, para siempre."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un seul paiement. Toutes les apps et tous les jeux, pour toujours."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un solo pagamento. Ogni app e gioco, per sempre."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一度のお支払いで、すべてのアプリとゲームをずっと。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "한 번 결제로 모든 앱과 게임을 영구히."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um pagamento só. Todos os apps e jogos, para sempre."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一次付费，所有应用和游戏，永久使用。"
-          }
-        }
-      }
-    },
-    "Subscribe": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abonnieren"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subscribe"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suscribirse"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "S'abonner"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abbonati"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "登録する"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구독하기"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assinar"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "订阅"
-          }
-        }
-      }
-    },
-    "Buy for %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für %@ kaufen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buy for %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprar por %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acheter pour %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acquista per %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@で購入"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@에 구입"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprar por %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "以 %@ 购买"
-          }
-        }
-      }
-    },
-    "Try %lld days free": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Tage kostenlos testen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try %lld days free"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probar %lld días gratis"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essayer %lld jours gratuitement"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prova gratis per %lld giorni"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld日間無料で試す"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld일 무료 체험"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testar %lld dias grátis"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "免费试用 %lld 天"
-          }
-        }
-      }
-    },
-    "Done": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fertig"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fine"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完了"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "완료"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
-          }
-        }
-      }
-    },
-    "Purchases restored.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Käufe wiederhergestellt."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Purchases restored."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras restauradas."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Achats restaurés."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acquisti ripristinati."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入を復元しました。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구입 항목을 복원했습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compras restauradas."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已恢复购买。"
-          }
-        }
-      }
-    },
-    "The purchase is waiting for approval.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Kauf wartet auf Genehmigung."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The purchase is waiting for approval."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La compra está pendiente de aprobación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’achat est en attente d’approbation."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’acquisto è in attesa di approvazione."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入は承認待ちです。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구입이 승인 대기 중입니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A compra está aguardando aprovação."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "购买正在等待批准。"
-          }
-        }
-      }
-    },
-    "Purchases are not available right now.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Käufe sind derzeit nicht verfügbar."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Purchases are not available right now."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las compras no están disponibles ahora."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les achats ne sont pas disponibles pour le moment."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gli acquisti non sono disponibili al momento."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "現在は購入できません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금은 구입할 수 없습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As compras não estão disponíveis no momento."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "目前无法购买。"
-          }
-        }
-      }
-    },
-    "The purchase did not complete.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Kauf wurde nicht abgeschlossen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The purchase did not complete."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La compra no se ha completado."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’achat n’a pas abouti."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’acquisto non è stato completato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "購入は完了しませんでした。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "구입이 완료되지 않았습니다."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A compra não foi concluída."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "购买未完成。"
           }
         }
       }
@@ -20269,411 +18181,1152 @@
         }
       }
     },
-    "Ultimate Lifetime": {
+    "The full game and every layout pack, including new ones.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "Das volle Spiel und alle Layout-Pakete, auch neue."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "El juego completo y todos los paquetes de diseños, incluidos los nuevos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "Le jeu complet et tous les packs de plateaux, y compris les nouveaux."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "Il gioco completo e tutti i pacchetti di schemi, compresi quelli nuovi."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "フルゲームとすべてのレイアウトパック（今後の追加分も含む）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "전체 게임과 새로 나올 것까지 모든 레이아웃 팩."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "O jogo completo e todos os pacotes de layouts, inclusive os novos."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ultimate Lifetime"
+            "value": "完整游戏和所有布局包，包括新推出的。"
           }
         }
       }
     },
-    "Player Won Monthly": {
+    "Full game": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won monatlich"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Player Won Monthly"
+            "value": "Volles Spiel"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won mensual"
+            "value": "Juego completo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won mensuel"
+            "value": "Jeu complet"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won mensile"
+            "value": "Gioco completo"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 月額"
+            "value": "フルゲーム"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 월간"
+            "value": "전체 게임"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won mensal"
+            "value": "Jogo completo"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 月度"
+            "value": "完整游戏"
           }
         }
       }
     },
-    "Player Won Yearly": {
+    "Thank you for buying Tilebreak when it was a paid app. Everything is yours.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won jährlich"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Player Won Yearly"
+            "value": "Danke, dass du Tilebreak als kostenpflichtige App gekauft hast. Alles gehört dir."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won anual"
+            "value": "Gracias por comprar Tilebreak cuando era de pago. Todo es tuyo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won annuel"
+            "value": "Merci d’avoir acheté Tilebreak quand l’app était payante. Tout est à vous."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won annuale"
+            "value": "Grazie per aver comprato Tilebreak quando era a pagamento. È tutto tuo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 年額"
+            "value": "有料アプリだったTilebreakを購入していただき、ありがとうございます。すべてご利用いただけます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 연간"
+            "value": "유료 앱이었을 때 Tilebreak를 구매해 주셔서 감사합니다. 모든 콘텐츠를 사용할 수 있습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won anual"
+            "value": "Obrigado por comprar o Tilebreak quando ele era pago. Tudo é seu."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 年度"
+            "value": "感谢您在 Tilebreak 还是付费应用时购买。所有内容都归您。"
           }
         }
       }
     },
-    "Player Won and Ultimate": {
+    "One pack comes with your unlock. It can't be changed later.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won und Ultimate"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Player Won and Ultimate"
+            "value": "Zur Freischaltung gehört ein Paket. Die Wahl kann später nicht geändert werden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won y Ultimate"
+            "value": "Tu desbloqueo incluye un paquete. No se puede cambiar después."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won et Ultimate"
+            "value": "Votre déblocage comprend un pack. Ce choix ne peut pas être modifié ensuite."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won e Ultimate"
+            "value": "Lo sblocco include un pacchetto. La scelta non può essere cambiata."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won と Ultimate"
+            "value": "アンロックにはパックが1つ含まれます。あとから変更できません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 및 Ultimate"
+            "value": "잠금 해제에는 팩 하나가 포함됩니다. 나중에 바꿀 수 없습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won e Ultimate"
+            "value": "O desbloqueio inclui um pacote. Não dá para trocar depois."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Player Won 和 Ultimate"
+            "value": "解锁内容附带一个布局包，选定后无法更改。"
           }
         }
       }
     },
-    "Every layout pack, including new ones, in Tilebreak and the other Player Won games while you are subscribed. Ultimate adds every app too. Packs you buy outright are always yours.": {
+    "Get the full game": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Layout-Pakete, auch neue, in Tilebreak und den anderen Player-Won-Spielen, solange dein Abo läuft. Ultimate enthält zusätzlich alle Apps. Einzeln gekaufte Pakete gehören dir immer."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every layout pack, including new ones, in Tilebreak and the other Player Won games while you are subscribed. Ultimate adds every app too. Packs you buy outright are always yours."
+            "value": "Volles Spiel holen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos los paquetes de diseños, incluidos los nuevos, en Tilebreak y los demás juegos de Player Won mientras tengas la suscripción. Ultimate añade además todas las apps. Los paquetes que compres son tuyos para siempre."
+            "value": "Consigue el juego completo"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tous les packs de dispositions, y compris les nouveaux, dans Tilebreak et les autres jeux Player Won tant que vous êtes abonné. Ultimate ajoute aussi toutes les apps. Les packs achetés restent à vous."
+            "value": "Obtenir le jeu complet"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutti i pacchetti di layout, compresi quelli nuovi, in Tilebreak e negli altri giochi Player Won finché sei abbonato. Ultimate aggiunge anche tutte le app. I pacchetti acquistati restano tuoi per sempre."
+            "value": "Ottieni il gioco completo"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "登録中は、新しいものを含むすべてのレイアウトパックを、TilebreakやほかのPlayer Wonのゲームで使えます。Ultimateはすべてのアプリも含みます。個別に購入したパックはずっとあなたのものです。"
+            "value": "フルゲームを入手"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "구독하는 동안 Tilebreak와 다른 Player Won 게임에서 새 팩을 포함한 모든 레이아웃 팩을 이용할 수 있습니다. Ultimate에는 모든 앱도 포함됩니다. 직접 구입한 팩은 계속 사용할 수 있습니다."
+            "value": "전체 게임 받기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os pacotes de layouts, inclusive os novos, no Tilebreak e nos outros jogos Player Won enquanto durar a assinatura. O Ultimate inclui também todos os apps. Os pacotes que você compra são seus para sempre."
+            "value": "Obter o jogo completo"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "订阅期间，可在 Tilebreak 和其他 Player Won 游戏中使用所有布局包（包括新增的）。Ultimate 还包含所有应用。单独购买的布局包永久属于你。"
+            "value": "获取完整游戏"
           }
         }
       }
     },
-    "Your plan is active: every pack is unlocked": {
+    "Keep %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Abo ist aktiv: Alle Pakete sind freigeschaltet"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your plan is active: every pack is unlocked"
+            "value": "%@ behalten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu plan está activo: todos los paquetes están desbloqueados"
+            "value": "Quedarme con %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre formule est active : tous les packs sont débloqués"
+            "value": "Garder %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo piano è attivo: tutti i pacchetti sono sbloccati"
+            "value": "Tieni %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プランが有効です：すべてのパックが使えます"
+            "value": "%@を受け取る"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "플랜이 활성화되어 모든 팩이 잠금 해제되었습니다"
+            "value": "%@ 받기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seu plano está ativo: todos os pacotes estão liberados"
+            "value": "Ficar com %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的方案已生效：所有布局包均已解锁"
+            "value": "保留 %@"
           }
         }
       }
     },
-    "Every pack, here and in the other Player Won games. See the plans.": {
+    "Locked": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alle Pakete, hier und in den anderen Player-Won-Spielen. Abos ansehen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every pack, here and in the other Player Won games. See the plans."
+            "value": "Gesperrt"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos los paquetes, aquí y en los demás juegos de Player Won. Ver los planes."
+            "value": "Bloqueado"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tous les packs, ici et dans les autres jeux Player Won. Voir les formules."
+            "value": "Verrouillé"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutti i pacchetti, qui e negli altri giochi Player Won. Guarda i piani."
+            "value": "Bloccato"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このゲームとほかのPlayer Wonのゲームですべてのパックを。プランを見る。"
+            "value": "ロック中"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여기와 다른 Player Won 게임에서 모든 팩을. 플랜 보기."
+            "value": "잠김"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todos os pacotes, aqui e nos outros jogos Player Won. Veja os planos."
+            "value": "Bloqueado"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在本游戏和其他 Player Won 游戏中使用所有布局包。查看方案。"
+            "value": "已锁定"
           }
         }
       }
+    },
+    "Every board,\nevery look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Brett,\njeder Look"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los tableros,\ntodos los estilos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les plateaux,\ntous les styles"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni schema,\nogni stile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての盤面、\nすべてのデザイン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 보드,\n모든 디자인"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os tabuleiros,\ntodos os visuais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有牌局，\n所有外观"
+          }
+        }
+      }
+    },
+    "Plus one pack": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus ein Paket"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más un paquete"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus un pack"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più un pacchetto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パック1つ付き"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팩 1개 포함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais um pacote"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附赠一个布局包"
+          }
+        }
+      }
+    },
+    "Your unlock includes one pack. Tap the one you like best.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Freischaltung enthält ein Paket. Tippe auf dein Lieblingspaket."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu desbloqueo incluye un paquete. Toca el que más te guste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre déblocage comprend un pack. Touchez celui que vous préférez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo sblocco include un pacchetto. Tocca quello che preferisci."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アンロックにはパックが1つ含まれます。お好きなものをタップしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 해제에 팩 하나가 포함되어 있습니다. 가장 마음에 드는 팩을 탭하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu desbloqueio inclui um pacote. Toque no seu preferido."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁内容附带一个布局包，请点按您最喜欢的一个。"
+          }
+        }
+      }
+    },
+    "Unlock the full game once, and keep one layout pack of your choice.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte das volle Spiel einmalig frei und behalte ein Layout-Paket deiner Wahl."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea el juego completo una vez y quédate con el paquete de diseños que elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquez le jeu complet une fois et gardez le pack de plateaux de votre choix."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca il gioco completo una volta e tieni un pacchetto di schemi a tua scelta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルゲームを一度アンロックすると、好きなレイアウトパックが1つもらえます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 게임을 한 번 잠금 해제하고 원하는 레이아웃 팩 하나를 가지세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueie o jogo completo uma vez e fique com um pacote de layouts à sua escolha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性解锁完整游戏，并任选一个布局包。"
+          }
+        }
+      }
+    },
+    "The full game": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das volle Spiel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El juego completo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jeu complet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il gioco completo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルゲーム"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 게임"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O jogo completo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整游戏"
+          }
+        }
+      }
+    },
+    "Free for everyone: the Turtle, Garden and Blossom boards, the Ivory and Jade themes, and the Classic and Icons tile sets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für alle kostenlos: die Bretter Schildkröte, Garten und Blüte, die Designs Elfenbein und Jade und die Steinsätze Klassik und Symbole."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis para todos: los tableros Tortuga, Jardín y Flor, los temas Marfil y Jade y los juegos de fichas Clásico y Iconos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratuit pour tous : les plateaux Tortue, Jardin et Fleur, les thèmes Ivoire et Jade et les jeux de tuiles Classique et Icônes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis per tutti: gli schemi Tartaruga, Giardino e Fiore, i temi Avorio e Giada e i set di tessere Classica e Icone."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "誰でも無料：盤面「タートル」「ガーデン」「花」、テーマ「アイボリー」「翡翠」、牌セット「クラシック」「アイコン」。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "누구나 무료: 거북, 정원, 꽃 보드, 아이보리, 비취 테마, 클래식, 아이콘 타일 세트."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grátis para todos: os tabuleiros Tartaruga, Jardim e Flor, os temas Marfim e Jade e os conjuntos de peças Clássico e Ícones."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有人免费：“龟背”“花园”“花开”牌局、“象牙”“翡翠”主题，以及“经典”“图标”牌面。"
+          }
+        }
+      }
+    },
+    "All 23 boards, 6 themes and 4 tile sets, plus one layout pack you choose.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle 23 Bretter, 6 Designs und 4 Steinsätze, dazu ein Layout-Paket deiner Wahl."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los 23 tableros, 6 temas y 4 juegos de fichas, más un paquete de diseños que elijas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les 23 plateaux, 6 thèmes et 4 jeux de tuiles, plus un pack de plateaux au choix."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti i 23 schemi, 6 temi e 4 set di tessere, più un pacchetto di schemi a scelta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全23盤面、6テーマ、4種類の牌セットに、選べるレイアウトパック1つ。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "23개 보드, 6개 테마, 4개 타일 세트 전체와 원하는 레이아웃 팩 1개."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os 23 tabuleiros, 6 temas e 4 conjuntos de peças, mais um pacote de layouts à sua escolha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部 23 个牌局、6 个主题和 4 套牌面，外加任选一个布局包。"
+          }
+        }
+      }
+    },
+    "%lld boards": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Bretter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tableros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld plateaux"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld schemi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld盤面"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보드 %lld개"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tabuleiros"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个牌局"
+          }
+        }
+      }
+    },
+    "Six boards in each: three quick, three classic.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Je sechs Bretter: drei schnelle, drei klassische."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seis tableros en cada uno: tres rápidos y tres clásicos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Six plateaux dans chacun : trois rapides, trois classiques."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sei tavoli in ognuno: tre veloci, tre classici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "それぞれ6面：クイック3面とクラシック3面。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "각각 보드 6개: 빠른 3개, 클래식 3개."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seis tabuleiros em cada: três rápidos, três clássicos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "每包六个牌局：三个快速，三个经典。"
+          }
+        }
+      }
+    },
+    "Every app and every game.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jede App und jedes Spiel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todas las apps y todos los juegos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toutes les apps et tous les jeux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tutte le app e tutti i giochi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべてのアプリとゲーム。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "모든 앱과 모든 게임."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos os apps e todos os jogos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "所有 App 和所有游戏。"
+          }
+        }
+      }
+    },
+    "Pick a world": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle eine Welt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elige un mundo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez un monde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scegli un mondo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "世界を選ぼう"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "세계를 고르세요"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escolha um mundo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "选择一个世界"
+          }
+        }
+      }
+    },
+    "Tilebreak and every game.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak und jedes Spiel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak y todos los juegos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak et tous les jeux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak e tutti i giochi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreakとすべてのゲーム。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak과 모든 게임."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak e todos os jogos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tilebreak 和所有游戏。"
+          }
+        }
+      }
+    },
+    "Or unlock every game I make": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oder schalte alle meine Spiele frei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O desbloquea todos mis juegos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ou débloquez tous mes jeux"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oppure sblocca tutti i miei giochi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "または、私のゲームをすべて解放"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "또는 제가 만든 모든 게임을 잠금 해제"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ou desbloqueie todos os meus jogos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "或解锁我制作的所有游戏"
+          }
+        }
+      }
+    },
+    "The Complete Collection": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die komplette Sammlung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La colección completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La collection complète"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La collezione completa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コンプリートコレクション"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "전체 컬렉션"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A coleção completa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完整合集"
+          }
+        }
+      }
+    },
+    "Everything": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tutto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "すべて"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "전부"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tudo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "全部"
+          }
+        }
+      }
+    },
+    "Ultimate": {
+      "shouldTranslate": false
     }
   },
   "version": "1.0"

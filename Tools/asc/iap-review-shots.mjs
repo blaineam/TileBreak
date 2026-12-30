@@ -1,4 +1,4 @@
-// Attaches an App Review screenshot to each Tilebreak pack IAP + the Complete Collection (file <slug>.png in <dir>). Dry run unless --apply.
+// Attaches an App Review screenshot to each Tilebreak pack IAP, the full-game unlock + the Complete Collection (file <slug>.png in <dir>). Dry run unless --apply.
 //   node Tools/asc/iap-review-shots.mjs <dir> [--apply]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +10,9 @@ const dir = process.argv[2]; const APPLY = process.argv.includes('--apply');
 const cfg = await loadConfig();
 const a = asc(await makeToken({ keyPath: resolveKeyPath(cfg), keyId: cfg.ascKeyId, issuerId: cfg.ascIssuerId }));
 const rec = await resolveApp(a, cfg.apps.find((x) => x.name === 'Tilebreak').bundleId);
-const prods = (await listProducts(a, rec.id)).filter((p) => /\.(pack\.[a-z]+|collection)$/.test(p.productId));
+const prods = (await listProducts(a, rec.id)).filter((p) => /\.(pack\.[a-z]+|collection|fullgame)$/.test(p.productId));
 for (const p of prods) {
-  const slug = p.productId.endsWith('collection') ? 'collection' : p.productId.split('.').pop();
+  const slug = p.productId.split('.').pop();
   const png = path.join(dir, `${slug}.png`);
   const ex = await a.get(`/v2/inAppPurchases/${p.id}/appStoreReviewScreenshot`).catch(() => null);
   if (ex?.data) { console.log(`${p.productId}: already has one`); continue; }

@@ -5,6 +5,18 @@ All notable changes to Tilebreak are documented here.
 ## [1.7.1] - Unreleased
 
 ### Changed
+- **Tilebreak is free to play** (build 47 on). Free: the Turtle, Garden and
+  Blossom boards, the Ivory and Jade themes, the Classic and Icons tile sets,
+  both rule variants. "Random" picks only from boards you have.
+- **Full game, $4.99 once** (new purchase `com.blainemiller.Tilebreak.fullgame`):
+  the other 20 boards, 4 themes and 2 tile sets, plus one layout pack you
+  choose. This replaces the free pack pick for everyone. Packs stay $1.99; the
+  Complete Collection ($14.99), Player Won and Ultimate include everything.
+- **Anyone who bought Tilebreak before it was free keeps everything**: every
+  board, theme, tile set and pack, including packs added later.
+- **One picture-led paywall** replaces the pack store and the plans screen.
+  Locked boards, themes and tile sets open it. Pack music preview and
+  "Use this theme" left with the old store.
 - The optional-support note now ends "the app keeps working either way", in all nine languages.
 
 ### Added

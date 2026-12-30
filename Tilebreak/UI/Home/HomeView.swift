@@ -6,7 +6,7 @@ struct HomeView: View {
 
     @Bindable private var settings = GameSettings.shared
     @State private var titleAppeared = false
-    @State private var showPacks = false
+    @State private var paywall: PaywallRequest?
     private let store = CollectionStore.shared
 
     var body: some View {
@@ -35,7 +35,7 @@ struct HomeView: View {
             }
         }
         .navigationBarHidden(true)
-        .sheet(isPresented: $showPacks) { CollectionSheet(isPresented: $showPacks) }
+        .sheet(item: $paywall) { PaywallSheet(focus: $0.focus) }
         .onAppear {
             Haptics.shared.prepare()
             titleAppeared = true
@@ -144,9 +144,10 @@ struct HomeView: View {
             if store.showsStore {
                 Button {
                     Haptics.shared.tileTap()
-                    showPacks = true
+                    paywall = .store
                 } label: {
-                    Label("Layout Packs", systemImage: "square.grid.3x3.square")
+                    Label(store.access.fullGame ? "Layout Packs" : "Get the full game",
+                          systemImage: store.access.fullGame ? "square.grid.3x3.square" : "lock.open.fill")
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.85))
                         .padding(.horizontal, 16)

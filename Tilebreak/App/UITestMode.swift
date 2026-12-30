@@ -1,6 +1,8 @@
 #if DEBUG
 import Foundation
 import MillerKit
+import MillerSuite
+import StoreKit
 import UIKit
 
 /// Debug-only deterministic mode for the XCUITest suite (`TilebreakUITests`).
@@ -30,6 +32,9 @@ import UIKit
 enum UITestMode {
     static let launchFlag = "-UITestMode"
     static let fixtureFlag = "-UITestFixture"
+    /// `-UITestAccess free` launches as a new free player. Without it the
+    /// player bought the app while it was paid, so every board is open.
+    static let accessFlag = "-UITestAccess"
 
     static let isActive: Bool = ProcessInfo.processInfo.arguments.contains(launchFlag)
 
@@ -84,6 +89,38 @@ enum UITestMode {
         case .deadEnd:
             PersistenceStore.saveGame(DeadEndDebugPreview.buriedLastPair)
         }
+    }
+
+    // MARK: - Purchases
+
+    /// Real StoreKit products and transactions (a test drives them with
+    /// `SKTestSession`), with throwaway caches. Who bought the app while it was
+    /// paid comes from the launch arguments, never from StoreKit.
+    private struct Purchases: CollectionEntitlementSource {
+        let paidBefore: Bool
+        private let store = StoreKitCollectionSource()
+        func ownedProductIDs() async -> Set<String> { await store.ownedProductIDs() }
+        func products(_ ids: [String]) async -> [Product] { await store.products(ids) }
+        func purchase(_ productID: String) async throws -> Bool { try await store.purchase(productID) }
+        func sync() async { await store.sync() }
+        func earlierBuyer() async -> SuiteGrandfather.Answer { paidBefore ? .yes : .no }
+    }
+
+    private final class MemoryClaim: FreeClaimStore {
+        var slug: String?
+        func read() -> String? { slug }
+        func write(_ slug: String) { self.slug = slug }
+    }
+
+    @MainActor
+    static func makeCollectionStore() -> CollectionStore {
+        let args = ProcessInfo.processInfo.arguments
+        let free = args.firstIndex(of: accessFlag).map { $0 + 1 < args.count && args[$0 + 1] == "free" } ?? false
+        let name = "uitest-store-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name) ?? .standard
+        // Seeded so the first frame already shows the right locks.
+        defaults.set(!free, forKey: "tilebreak.earlierBuyer")
+        return CollectionStore(source: Purchases(paidBefore: !free), defaults: defaults, claimStore: MemoryClaim())
     }
 
     // MARK: - Settings

@@ -88,7 +88,7 @@ final class CrossPlayModelTests: XCTestCase {
 
     private func makeModel(_ name: String) -> CrossPlayModel {
         let lobby = Lobby(baseURL: base, displayName: name, transport: relay, pingInterval: 3600, invitePath: "/tilebreak/")
-        return CrossPlayModel(baseURL: base, lobby: lobby, settings: GameSettings(defaults: defaults), defaults: defaults)
+        return CrossPlayModel(baseURL: base, lobby: lobby, settings: GameSettings(defaults: defaults, access: { .full }), defaults: defaults)
     }
 
     private func until(_ what: String = "", timeout: TimeInterval = 5, _ cond: () -> Bool,
@@ -127,7 +127,7 @@ final class CrossPlayModelTests: XCTestCase {
 
     func test_defaultInit_usesSavedNameAndSettings() {
         defaults.set("Saved", forKey: CrossPlayModel.nameKey)
-        let m = CrossPlayModel(lobby: nil, settings: GameSettings(defaults: defaults), defaults: defaults)
+        let m = CrossPlayModel(lobby: nil, settings: GameSettings(defaults: defaults, access: { .full }), defaults: defaults)
         XCTAssertEqual(m.lobby.displayName, "Saved")
         XCTAssertEqual(m.lobby.invitePath, "/tilebreak/")
         XCTAssertEqual(m.phase, .lobby)
@@ -178,6 +178,27 @@ final class CrossPlayModelTests: XCTestCase {
         m.begin(); m.begin()
         await m.leave()
         XCTAssertEqual(m.phase, .lobby)
+    }
+
+    func test_freeHostOnlyStartsBoardsTheyHave() async {
+        let lobby = Lobby(baseURL: base, displayName: "Free", transport: relay, pingInterval: 3600, invitePath: "/tilebreak/")
+        let m = CrossPlayModel(baseURL: base, lobby: lobby,
+                               settings: GameSettings(defaults: defaults, access: { .free }), defaults: defaults)
+        m.begin()
+        _ = await m.lobby.join(code: "ABCD")
+        await until("welcome") { m.lobby.myId != nil && m.lobby.hostId != nil }
+        m.identityChanged()
+        m.selectMode(.arcade)
+        for choice in [Layout.ID.arcadeRandom, .kite] {
+            m.layoutChoice = choice
+            m.hostStart()
+            XCTAssertEqual(m.session.setup?.layout, .blossom, choice.rawValue)
+        }
+        m.selectMode(.classic)
+        m.layoutChoice = .pyramid
+        m.hostStart()
+        XCTAssertTrue([Layout.ID.garden, .turtle].contains(m.session.setup?.layout ?? .random))
+        await m.leave()
     }
 
     // MARK: end to end over the mock relay
