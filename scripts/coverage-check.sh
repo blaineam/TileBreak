@@ -57,6 +57,13 @@ SCHEME="Tilebreak"
 TEST_TARGET="TilebreakTests"
 DD="/tmp/tilebreak-coverage-dd"
 XCRESULT="/tmp/tilebreak-coverage-$$.xcresult"
+# In the QA guest the build output belongs on the data disk.
+if [[ -n "${GATE_IN_GUEST:-}" && -d /Volumes/QA/tmp ]]; then
+  export TMPDIR=/Volumes/QA/tmp/tilebreak-gate/tmp/
+  mkdir -p "$TMPDIR"
+  DD=/Volumes/QA/tmp/tilebreak-gate/cov-dd
+  XCRESULT="/Volumes/QA/tmp/tilebreak-gate/coverage-$$.xcresult"
+fi
 
 echo "=== Tilebreak app-logic coverage gate (min ${MIN_COVERAGE}%) ==="
 
