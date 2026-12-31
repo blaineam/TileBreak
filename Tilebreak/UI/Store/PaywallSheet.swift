@@ -108,7 +108,7 @@ extension SuiteShowcaseContent {
             Pack(productID: CollectionAccess.productID(forPack: slug),
                  title: PackCatalog.shared.pack(slug: slug)?.name ?? slug.capitalized,
                  included: store.isUnlocked(pack: slug),
-                 art: AnyViewBox(SuiteFill(Image("Paywall-pack-\(slug)"))))
+                 art: AnyViewBox(SuiteFill(Image("Paywall-pack-\(slug)")).overlay { PaywallEmojiLayer(picture: "Paywall-pack-\(slug)") }))
         }
         let freeNote = store.earlierBuyer
             ? String(localized: "Thank you for buying Tilebreak when it was a paid app. Everything is yours.")
