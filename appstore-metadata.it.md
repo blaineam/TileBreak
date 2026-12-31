@@ -44,7 +44,7 @@ solitario,mahjong,rompicapo,shanghai,onet,zen,offline,relax,cinese,majong,connet
 Abbina. Combo. Elimina. Mahjong solitario con schemi sempre risolvibili — Classica e Arcade, 23 layout, musica procedurale, zero pubblicità. Puro puzzle.
 
 ## whats_new
-Tilebreak ora è gratis, con un acquisto una tantum per il gioco completo. Se l'avevi già comprato, è tutto tuo, compresi tutti i pacchetti. Sei nuovi pacchetti di schemi con 36 nuovi tavoli, ognuno con il suo tema e la sua musica. I pacchetti sono ora nella schermata iniziale, con i piani facoltativi Player Won e Ultimate e il riscatto dei codici offerta. Corretto anche un arresto all'avvio di un tavolo alto di un pacchetto.
+Tilebreak ora è gratis, con un acquisto una tantum per il gioco completo. Se l'avevi già comprato, è tutto tuo, compresi tutti i pacchetti. Sei nuovi pacchetti di schemi con 36 nuovi tavoli, ognuno con il suo tema e la sua musica. Un nuovo pulsante a forma di gemma nella schermata iniziale apre pacchetti e piani, con i piani facoltativi Player Won e Ultimate e il riscatto dei codici offerta. Corretto anche un arresto all'avvio di un tavolo alto di un pacchetto.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

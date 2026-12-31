@@ -44,7 +44,7 @@ paciência,mahjong,combinar,pares,zen,clássico,offline,relaxar,quebra-cabeça,c
 Combine. Encaixe. Limpe. Mahjong solitaire com tabuleiros sempre solucionáveis — Clássico e Arcade, 23 layouts, música procedural, sem anúncios.
 
 ## whats_new
-Agora o Tilebreak é grátis, com uma compra única para o jogo completo. Se você já comprou, tudo é seu, incluindo todos os pacotes. Seis novos pacotes de layouts com 36 tabuleiros, cada um com tema de mesa e música próprios. Os pacotes agora ficam na tela inicial, com os planos opcionais Player Won e Ultimate e o resgate de códigos de oferta. Também corrige uma falha ao iniciar um tabuleiro alto de um pacote.
+Agora o Tilebreak é grátis, com uma compra única para o jogo completo. Se você já comprou, tudo é seu, incluindo todos os pacotes. Seis novos pacotes de layouts com 36 tabuleiros, cada um com tema de mesa e música próprios. Um novo botão de gema na tela inicial abre os pacotes e planos, com os planos opcionais Player Won e Ultimate e o resgate de códigos de oferta. Também corrige uma falha ao iniciar um tabuleiro alto de um pacote.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

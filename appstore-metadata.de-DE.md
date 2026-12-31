@@ -44,7 +44,7 @@ mahjong,solitär,puzzle,shanghai,zen,klassisch,offline,entspannen,gehirn,denkspi
 Match. Combo. Clear. Mahjong-Solitaire, jedes Board garantiert lösbar – Klassik und Arcade, 23 Layouts, prozedurale Musik, keine Werbung. Pures Puzzle.
 
 ## whats_new
-Tilebreak ist jetzt kostenlos spielbar, das volle Spiel gibt es als Einmalkauf. Wenn du es schon gekauft hast, gehört dir alles, auch jedes Layout-Paket. Sechs neue Layout-Pakete mit 36 neuen Feldern, jedes mit eigenem Tisch-Design und eigener Musik. Die Layout-Pakete findest du jetzt auf dem Startbildschirm, mit optionalen Abos Player Won und Ultimate und dem Einlösen von Angebotscodes. Außerdem ist ein Absturz beim Start hoher Paket-Felder behoben.
+Tilebreak ist jetzt kostenlos spielbar, das volle Spiel gibt es als Einmalkauf. Wenn du es schon gekauft hast, gehört dir alles, auch jedes Layout-Paket. Sechs neue Layout-Pakete mit 36 neuen Feldern, jedes mit eigenem Tisch-Design und eigener Musik. Ein neuer Edelstein-Knopf auf dem Startbildschirm öffnet Pakete und Abos, mit den optionalen Abos Player Won und Ultimate und dem Einlösen von Angebotscodes. Außerdem ist ein Absturz beim Start hoher Paket-Felder behoben.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

@@ -44,7 +44,7 @@ mahjong,fichas,solitario,puzle,relax,zen,offline,cerebro,conectar,clásico,chino
 Combina. Encadena. Despeja. Mahjong solitario con tableros siempre resolubles: Clásico y Arcade, 23 diseños, música procedural, cero anuncios. Puro puzle.
 
 ## whats_new
-Tilebreak ahora es gratis, con un pago único para el juego completo. Si ya lo compraste, todo es tuyo, incluidos todos los packs. Seis packs de diseños nuevos con 36 tableros, cada uno con su tema de mesa y música. Los packs ya están en la pantalla de inicio, con los planes opcionales Player Won y Ultimate y el canje de códigos de oferta. Además, se corrige un cierre al empezar un tablero alto de un pack.
+Tilebreak ahora es gratis, con un pago único para el juego completo. Si ya lo compraste, todo es tuyo, incluidos todos los packs. Seis packs de diseños nuevos con 36 tableros, cada uno con su tema de mesa y música. Un nuevo botón con una gema en la pantalla de inicio abre los packs y los planes, con los planes opcionales Player Won y Ultimate y el canje de códigos de oferta. Además, se corrige un cierre al empezar un tablero alto de un pack.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak

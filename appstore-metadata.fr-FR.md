@@ -44,7 +44,7 @@ solitaire,mahjong,puzzle,zen,relaxant,hors-ligne,cerveau,paires,chinois,classiqu
 Enchaînez. Combinez. Videz. Mahjong solitaire où chaque plateau est prouvé solvable — Classique et Arcade, 23 dispositions, musique procédurale, zéro pub. Du pur puzzle.
 
 ## whats_new
-Tilebreak est désormais gratuit, avec un achat unique pour le jeu complet. Si vous l'aviez acheté, tout est à vous, tous les packs compris. Six nouveaux packs de dispositions et 36 nouveaux plateaux, chacun avec son thème de table et sa musique. Les packs sont désormais sur l'écran d'accueil, avec les formules facultatives Player Won et Ultimate et l'utilisation des codes promotionnels. Corrige aussi un plantage au lancement d'un grand plateau de pack.
+Tilebreak est désormais gratuit, avec un achat unique pour le jeu complet. Si vous l'aviez acheté, tout est à vous, tous les packs compris. Six nouveaux packs de dispositions et 36 nouveaux plateaux, chacun avec son thème de table et sa musique. Un nouveau bouton en forme de gemme sur l'écran d'accueil ouvre les packs et les formules, avec les formules facultatives Player Won et Ultimate et l'utilisation des codes promotionnels. Corrige aussi un plantage au lancement d'un grand plateau de pack.
 
 ## marketing_url
 https://wemiller.com/apps/tilebreak
