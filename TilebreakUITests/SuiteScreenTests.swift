@@ -24,6 +24,8 @@ final class SuiteScreenTests: TilebreakUITestCase {
     }
 
     private func shot(_ name: String) {
+        // The panel cross-fades between plans; a shot taken at once shows both.
+        Thread.sleep(forTimeInterval: 1.5)
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
