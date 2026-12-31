@@ -34,10 +34,23 @@ final class SuiteScreenTests: TilebreakUITestCase {
         launch(route: route, settings: settings, extraArgs: ["-UITestAccess", "free"])
     }
 
-    /// Scrolls the page until `element` can be tapped.
+    /// Scrolls the page until `element` can be tapped, clear of the buying panel pinned to the bottom of a phone's
+    /// screen: a tile whose top edge peeks out counts as hittable, but a tap on its middle would land on the panel.
     private func reveal(_ element: XCUIElement) -> XCUIElement {
-        for _ in 0..<14 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0..<14 where !(element.exists && element.isHittable && !isUnderPanel(element)) { app.swipeUp(velocity: .slow) }
         return waitFor(element)
+    }
+
+    private func isUnderPanel(_ element: XCUIElement) -> Bool {
+        let buy = button("SuiteShowcaseBuy")
+        guard buy.exists else { return false }
+        let bar = buy.frame, frame = element.frame
+        // On a wide screen the panel is a column beside the page.
+        guard frame.minX < bar.maxX, bar.minX < frame.maxX else { return false }
+        let offer = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'SuiteOffer.'")).firstMatch
+        let top = min(bar.minY, offer.exists ? offer.frame.minY : bar.minY)
+        return frame.midY > top - 12
     }
 
     /// Reveals a pack and selects it. A tap that lands while the page is still
