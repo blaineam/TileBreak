@@ -1,0 +1,16 @@
+name: coverage (try)
+on: { push: { branches: [claude/coverage-try] } }
+permissions: { contents: read }
+jobs:
+  coverage:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: Tilebreak, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: blaineam/Tether, path: Tether, persist-credentials: false }
+      - run: command -v xcodegen >/dev/null || brew install xcodegen
+      - working-directory: Tilebreak
+        env: { GATE_LOCAL: "1" }
+        run: SIM_ID=$(xcrun simctl create 'Tests iPhone' 'iPhone 17 Pro') ./scripts/coverage-check.sh
