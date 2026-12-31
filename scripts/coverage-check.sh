@@ -117,8 +117,6 @@ EXCLUDE = [
     # GitHub); its sources are not Tilebreak app logic and only appear in
     # the report nondeterministically depending on checkout location.
     "*/MillerKit/*", "*/SourcePackages/*", "*/checkouts/*",
-    # The vendored shared package (plans and paywall) has its own tests, run by CI's MillerSuite job.
-    "*/Packages/MillerSuite/*",
     # Sibling Tether package (TetherKit, with its own tests) is shared cross-play transport, not Tilebreak app logic.
     "*/Tether/swift/*",
     # The vendored MillerSuite package (plans screen, shared by all apps) has its own tests, run by the MillerSuite job.
