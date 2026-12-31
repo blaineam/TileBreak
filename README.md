@@ -111,6 +111,9 @@ node ../_shared/soren/soren.mjs run Tilebreak ui ui-ipad
 ./scripts/coverage-check.sh
 ```
 
+GitHub runs lint, build, unit, qa and e2e on its Macs (`.github/pipeline.json`). The same stages by hand on a Mac:
+`node ../_shared/ci/pipeline/pipeline.mjs run [stage] [--full | --skip-tests]`.
+
 ## Tooling
 
 - `Tools/generate_icon.swift` — procedural app icon, regenerable
