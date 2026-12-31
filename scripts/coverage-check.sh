@@ -23,6 +23,8 @@
 #     AudioSessionSetup, GameSettings): thin wrappers over AVFoundation /
 #     GameKit / UIKit feedback — device-framework-bound
 #   - generated code (*/DerivedSources/*, *GeneratedAssetSymbols*)
+#   - shared packages (MillerKit, TetherKit, the vendored MillerSuite), which
+#     are tested in their own right
 # Everything in Game/Model, Game/Rules, Game/Scoring, and Persistence/
 # COUNTS. Known counted gaps: HighScores.swift (0%, GameCenter-adjacent
 # local store) and Tile.swift asset-name mapping (~21%).
@@ -115,6 +117,8 @@ EXCLUDE = [
     # GitHub); its sources are not Tilebreak app logic and only appear in
     # the report nondeterministically depending on checkout location.
     "*/MillerKit/*", "*/SourcePackages/*", "*/checkouts/*",
+    # The vendored shared package (plans and paywall) has its own tests, run by CI's MillerSuite job.
+    "*/Packages/MillerSuite/*",
     # Sibling Tether package (TetherKit, with its own tests) is shared cross-play transport, not Tilebreak app logic.
     "*/Tether/swift/*",
     # The vendored MillerSuite package (plans screen, shared by all apps) has its own tests, run by the MillerSuite job.
