@@ -117,6 +117,8 @@ EXCLUDE = [
     "*/MillerKit/*", "*/SourcePackages/*", "*/checkouts/*",
     # Sibling Tether package (TetherKit, with its own tests) is shared cross-play transport, not Tilebreak app logic.
     "*/Tether/swift/*",
+    # The vendored MillerSuite package (plans screen, shared by all apps) has its own tests, run by the MillerSuite job.
+    "*/Packages/MillerSuite/*",
 ]
 files = {}
 for t in d["targets"]:
