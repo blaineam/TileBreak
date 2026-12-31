@@ -110,7 +110,7 @@ final class SuiteScreenTests: TilebreakUITestCase {
             shot("\(base)pack.\(pack)")
         }
 
-        reveal(element("SuiteBundle.playerWon")).tap()
+        reveal(element("SuiteBundle.playerwon")).tap()
         for (id, price) in [("playerwon.monthly", "5.99"), ("playerwon.yearly", "49.99")] {
             let plan = element("SuiteOffer.\(base)suite.\(id)")
             XCTAssertTrue(plan.waitForExistence(timeout: 30), id)
