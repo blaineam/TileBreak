@@ -34,8 +34,7 @@ jobs:
       - name: Boot a simulator
         id: sim
         run: |
-          runtime=$(xcrun simctl list runtimes available | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]+' | sort -V | tail -1)
-          udid=$(xcrun simctl create 'Tests ${{ matrix.device }}' "${{ matrix.device == 'iPhone' && 'iPhone 17 Pro' || 'iPad Pro 13-inch (M5)' }}" "$runtime")
+          udid=$(xcrun simctl create 'Tests ${{ matrix.device }}' "${{ matrix.device == 'iPhone' && 'iPhone 17 Pro' || 'iPad Pro 13-inch (M5)' }}")   # the newest runtime
           xcrun simctl bootstatus "$udid" -b
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
       - name: Test
