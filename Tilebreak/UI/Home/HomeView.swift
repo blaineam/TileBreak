@@ -1,3 +1,4 @@
+import MillerSuite
 import SwiftUI
 
 struct HomeView: View {
@@ -141,22 +142,13 @@ struct HomeView: View {
                     onNavigate(.settings)
                 }
             }
-            if store.showsStore {
-                Button {
-                    Haptics.shared.tileTap()
-                    paywall = .store
-                } label: {
-                    Label(store.access.fullGame ? "Layout Packs" : "Get the full game",
-                          systemImage: store.access.fullGame ? "square.grid.3x3.square" : "lock.open.fill")
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.85))
-                        .padding(.horizontal, 16)
-                        .frame(minHeight: 44)
-                        .background(Capsule().fill(Color.white.opacity(0.08)))
-                        .overlay(Capsule().strokeBorder(.white.opacity(0.15), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("home.packs")
+            // Always here, without waiting for the App Store; quiet once
+            // anything is owned.
+            SuitePlansButton(owned: store.ownsAnything,
+                             colors: settings.theme.gemColors,
+                             onColor: settings.theme.gemOnColor) {
+                Haptics.shared.tileTap()
+                paywall = .store
             }
         }
     }

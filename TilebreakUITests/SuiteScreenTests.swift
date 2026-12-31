@@ -54,7 +54,7 @@ final class SuiteScreenTests: TilebreakUITestCase {
 
     private func openPaywall() {
         waitForHome()
-        waitFor(button("home.packs"), timeout: 30).tap()
+        waitFor(button("SuitePlansButton"), timeout: 30).tap()
         waitFor(text("SuiteShowcaseHeadline"))
     }
 
@@ -62,6 +62,18 @@ final class SuiteScreenTests: TilebreakUITestCase {
         let buy = waitFor(button("SuiteShowcaseBuy"), timeout: 30)
         let priced = expectation(for: NSPredicate(format: "label CONTAINS %@", price), evaluatedWith: buy)
         wait(for: [priced], timeout: 30)
+    }
+
+    /// The two free themes are the only ones a player who has bought nothing
+    /// sees the gem tile in; the shots are for checking it against each.
+    func testHomeShowsTheGemInEveryFreeTheme() {
+        for theme in ["ivory", "jade"] {
+            launchFree(settings: ["theme": theme])
+            waitForHome()
+            waitFor(button("SuitePlansButton"), timeout: 30)
+            shot("home-gem-\(theme)")
+            app.terminate()
+        }
     }
 
     func testPaywallShowsEveryPurchaseAndPlan() {
@@ -120,7 +132,7 @@ final class SuiteScreenTests: TilebreakUITestCase {
         waitForGone(element("SuiteShowcaseFreePickNote"))
         button("SuiteShowcaseClose").tap()
         waitForHome()
-        XCTAssertEqual(button("home.packs").label, "Layout Packs")
+        shot("home-gem-owned")
         button("home.settings").tap()
         waitFor(button("settings.theme.pack.zen"))
         XCTAssertFalse(element("settings.theme.pack.ocean").exists)
@@ -151,7 +163,6 @@ final class SuiteScreenTests: TilebreakUITestCase {
         // The collection closes the paywall by itself.
         waitForGone(text("SuiteShowcaseHeadline"))
         waitForHome()
-        XCTAssertEqual(button("home.packs").label, "Layout Packs")
         button("home.settings").tap()
         waitFor(button("settings.theme.pack.zen"))
         XCTAssertTrue(element("settings.theme.pack.pixel").exists)
@@ -165,8 +176,7 @@ final class SuiteScreenTests: TilebreakUITestCase {
         _ = try await session.buyProduct(identifier: "\(base)pack.ocean")
         launchFree()
         waitForHome()
-        let packs = waitFor(button("home.packs"), timeout: 30)
-        waitForLabel(packs, "Layout Packs")
+        let packs = waitFor(button("SuitePlansButton"))
         packs.tap()
         waitFor(button("SuiteShowcaseRestore"), timeout: 30).tap()
         XCTAssertFalse(app.staticTexts["No earlier purchase was found for this Apple Account."]

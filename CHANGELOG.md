@@ -19,6 +19,8 @@ All notable changes to Tilebreak are documented here.
   Tilebreak too.
 - Fixed: with two plans, the one that ends later could hide the one that covers
   this game.
+- **A gem button on the home screen** for packs and plans, there at once and small once
+  something is owned. The plans screen no longer waits forever on the App Store.
 - **One picture-led paywall** replaces the pack store and the plans screen.
   Locked boards, themes and tile sets open it. Pack music preview and
   "Use this theme" left with the old store.

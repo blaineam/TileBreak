@@ -214,6 +214,17 @@ final class CollectionStoreTests: XCTestCase {
         XCTAssertEqual(offline.access, .full)
     }
 
+    func testThePlansButtonGoesQuietOnceAnythingIsOwned() async {
+        let fresh = make(FakeSource())
+        await fresh.refresh()
+        XCTAssertFalse(fresh.ownsAnything)
+        await fresh.buy(pack: "zen")
+        XCTAssertTrue(fresh.ownsAnything)
+        let earlier = make(FakeSource(earlier: .yes))
+        await earlier.refresh()
+        XCTAssertTrue(earlier.ownsAnything)
+    }
+
     func testUnreadablePurchaseRecordUnlocksNothing() async {
         let store = make(FakeSource(earlier: .unknown))
         await store.refresh()

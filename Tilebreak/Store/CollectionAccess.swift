@@ -263,6 +263,11 @@ final class CollectionStore {
     var suitePlansAvailable: Bool { PlayerWonEntitlement.sellableProductIDs.contains { products[$0] != nil } }
 
     /// Whether the store has any reason to be reachable from the menus.
+    /// Any pack or plan is owned, or the app was bought when it was paid.
+    var ownsAnything: Bool {
+        earlierBuyer || !ownedProductIDs.isEmpty || freeClaim != nil || bundleActive
+    }
+
     var showsStore: Bool {
         earlierBuyer || CollectionAccess.showsStore(productsLoaded: !products.isEmpty, ownedProductIDs: ownedProductIDs,
                                                     freeClaim: freeClaim, bundleActive: bundleActive)

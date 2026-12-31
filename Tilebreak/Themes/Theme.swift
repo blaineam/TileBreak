@@ -56,6 +56,22 @@ struct Theme: Sendable, Identifiable, Hashable {
     let musicCharacter: MusicCharacter
 
     var accentColor: Color { Color(accent) }
+
+    /// The gem button's tile, from what the home screen already shows: the
+    /// accent of its main buttons. Where that accent is a gold or amber, the
+    /// theme's own tile face stands in, so the gem is never a gold one.
+    var gemColors: [Color] {
+        accentIsGold ? [Color(tileFace), Color(tileBevel)]
+                     : [accentColor, accentColor.opacity(0.75)]
+    }
+    var gemOnColor: Color {
+        accentIsGold ? Color(tileStroke.withAlphaComponent(1)) : Color(textOnAccent)
+    }
+    var accentIsGold: Bool {
+        var hue: CGFloat = 0, saturation: CGFloat = 0
+        accent.getHue(&hue, saturation: &saturation, brightness: nil, alpha: nil)
+        return saturation > 0.3 && (25.0 / 360 ... 65.0 / 360).contains(hue)
+    }
     var backgroundGradient: LinearGradient {
         LinearGradient(
             colors: [Color(backgroundTop), Color(backgroundMid), Color(backgroundBottom)],

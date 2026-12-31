@@ -50,7 +50,7 @@ This version changes the app from paid to free with in-app purchases. Everyone w
 Tilebreak is a free, offline Mahjong solitaire game. No account or login is needed. Free: the Turtle, Garden and Blossom boards, 2 themes, 2 tile sets.
 
 Where each in-app purchase is sold (one screen):
-- Home screen > "Get the full game" (also Settings > Layout, or tap any locked board, theme or tile set in Settings). Buttons appear once the App Store has returned the products.
+- Home screen > the gem button under the other buttons (VoiceOver: "Packs and plans"), also Settings > Layout, or tap any locked board, theme or tile set in Settings. Once something is owned the gem becomes a small gray outline in the same place.
 - On that screen: Full game, Complete Collection ("Everything"), each of the 12 layout packs (tap a pack), and "See plans" on Player Won (monthly, yearly) and Ultimate (monthly, yearly, lifetime).
 - After buying the full game, tap any pack and then "Keep <pack>" to choose the included pack.
 Restore, Redeem code, Terms and Privacy are on the same screen. Nothing is offered during play. Invited players never need a purchase to join a friend's game.
