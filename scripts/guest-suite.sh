@@ -7,6 +7,8 @@ set -euo pipefail
 
 if [[ -z "${GATE_IN_GUEST:-}" && -z "${GATE_LOCAL:-}" ]]; then
     [ -x "$HOME/.local/bin/gate-in-guest" ] || { echo "no gate-in-guest helper; not running simulators here (GATE_LOCAL=1 to force)"; exit 2; }
+    # The guest has no xcodegen: regenerate the project here (no build, no tests).
+    ( cd "$(dirname "$0")/.." && xcodegen generate >/dev/null )
     exec "$HOME/.local/bin/gate-in-guest" "$0" "$@"
 fi
 
@@ -27,7 +29,7 @@ B="${TMPDIR:-/tmp}/tilebreak-gate"
 mkdir -p "$B/tmp"
 export TMPDIR="$B/tmp/"
 cd "$ROOT"
-xcodegen generate >/dev/null
+if command -v xcodegen >/dev/null 2>&1; then xcodegen generate >/dev/null; fi
 
 # A fresh simulator of the suite's device type, removed afterwards.
 SIM="$(xcrun simctl create "Tilebreak gate $SUITE" "$MODEL")"
