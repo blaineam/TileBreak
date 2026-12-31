@@ -88,4 +88,6 @@ jobs:
         with: { persist-credentials: false }
       - name: Select the newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
-      - run: swift test --package-path Packages/MillerSuite
+      # xcodebuild, not `swift test`: only it turns the string catalog into the per-language files the tests read.
+      - working-directory: Packages/MillerSuite
+        run: xcodebuild test -scheme MillerSuite -destination 'platform=macOS' -collect-test-diagnostics never
