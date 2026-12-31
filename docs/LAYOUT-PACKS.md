@@ -3,7 +3,7 @@
 **Owner decision 2026-12-30: Tilebreak is part free.** This replaces the paid base, the free pick for everyone, and every "stays paid" line below.
 
 - Free: boards Turtle, Garden, Blossom; themes Ivory, Jade; tile sets Classic, Icons (`Store/FreeTier.swift` is the only list). "Random" picks from owned boards only.
-- **Full game $4.99 once** (`com.blainemiller.Tilebreak.fullgame`, non-consumable, family shareable): the other 20 boards, all themes and tile sets, plus **one pack the buyer chooses** (claim kept in keychain + iCloud; counts only while the unlock is owned).
+- **Full game $4.99 once** (`com.blainemiller.Tilebreak.fullgame`, non-consumable, family shareable): the other 20 boards, all themes and tile sets, plus **one pack the buyer chooses** (claim kept in defaults + iCloud key-value; counts only while the unlock is owned).
 - Packs $1.99. Complete Collection $14.99: everything, including later packs. Player Won and Ultimate: everything while active.
 - **Bought while it was paid: everything, every pack, later ones too.** Decided by original build (see section 7): highest build ever uploaded was 46, so `FreeTier.firstFreeBuild` is 47 and the version cut-off 1.7.1.
 - Release: submit build 47 or higher with the new purchase, and flip the price to free with that same release, never earlier. A build from 47 up sold while still paid would be treated as free.

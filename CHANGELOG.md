@@ -14,6 +14,9 @@ All notable changes to Tilebreak are documented here.
   Complete Collection ($14.99), Player Won and Ultimate include everything.
 - **Anyone who bought Tilebreak before it was free keeps everything**: every
   board, theme, tile set and pack, including packs added later.
+- **A Player Won or Ultimate plan is shared the standard way** (keychain groups
+  and iCloud), so one bought in another game, on this device or another, opens
+  Tilebreak too.
 - **One picture-led paywall** replaces the pack store and the plans screen.
   Locked boards, themes and tile sets open it. Pack music preview and
   "Use this theme" left with the old store.

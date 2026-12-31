@@ -5,17 +5,17 @@
 //  Player Won (and Ultimate) coverage from the shared MillerSuite package
 //  (vendored in Packages/MillerSuite). Same pattern as the other Miller games:
 //  `SuiteAccess` verifies Apple's own signed transactions, this app's plus the
-//  one another suite app left in the shared keychain group, and this wrapper
-//  caches the answer so the pack gate stays synchronous and works offline.
+//  one another suite app left in the shared places (keychain groups and iCloud,
+//  chosen by the package from `MillerSuiteIdentifier`), and this wrapper caches
+//  the answer so the pack gate stays synchronous and works offline.
 //
 
 import Foundation
 import MillerSuite
+import OSLog
 
 final class PlayerWonEntitlement: PackEntitlementSource, @unchecked Sendable {
     static let bundleID = "com.blainemiller.Tilebreak"
-    static let keychainAccessGroup = "8ZVSPZYSVF.com.blainemiller.suite"
-    static let keychainService = "com.blainemiller.suite.entitlement"
     private static let cacheKey = "tilebreak.playerWon.cached"
 
     private let lock = NSLock()
@@ -58,14 +58,21 @@ final class PlayerWonEntitlement: PackEntitlementSource, @unchecked Sendable {
               let der = try? Data(contentsOf: url) else {
             return PlayerWonEntitlement(access: nil)
         }
-        let verifier = SuiteVerifier.forThisBuild(trust: AppleChainTrust(rootCertificateDER: der),
-                                                  allowedBundleIDs: catalog.sellingBundleIDs)
-        let access = SuiteAccess(
-            verifier: verifier,
-            stores: [KeychainEntitlementStore(accessGroup: keychainAccessGroup, service: keychainService)],
-            own: StoreKitSuiteSource(bundleID: bundleID),
-            catalog: catalog)
-        return PlayerWonEntitlement(access: access)
+        let trust = AppleChainTrust(rootCertificateDER: der)
+        #if DEBUG
+        for problem in SuiteSharing.configurationProblems() {
+            Logger(subsystem: bundleID, category: "suite").warning("\(problem, privacy: .public)")
+        }
+        // UI tests never touch the shared keychain or iCloud.
+        if UITestMode.isActive {
+            let verifier = SuiteVerifier.forThisBuild(trust: trust,
+                                                      allowedBundleIDs: catalog.sellingBundleIDs.union([bundleID]))
+            return PlayerWonEntitlement(access: SuiteAccess(verifier: verifier, stores: [],
+                                                            own: StoreKitSuiteSource(bundleID: bundleID),
+                                                            catalog: catalog))
+        }
+        #endif
+        return PlayerWonEntitlement(access: .standard(bundleID: bundleID, catalog: catalog, trust: trust))
     }
 
     /// Player Won and Ultimate monthly and yearly, plus Ultimate Lifetime.
