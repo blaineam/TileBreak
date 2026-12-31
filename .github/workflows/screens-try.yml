@@ -1,0 +1,71 @@
+# Tilebreak's tests, on GitHub's xcode-27 Macs. All of them run here (or in a VM), never on a developer's own Mac.
+name: screens (try)
+
+on:
+  push:
+    branches: [claude/screens-try]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: try-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.suite }} (${{ matrix.device }})
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [TilebreakUITests]
+        device: [iPhone]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: Tilebreak, persist-credentials: false }
+      # project.yml links ../Tether/swift/TetherKit.
+      - uses: actions/checkout@v4
+        with: { repository: blaineam/Tether, path: Tether, persist-credentials: false }
+      - run: xcodebuild -version && (command -v xcodegen >/dev/null || brew install xcodegen)
+      - name: Boot a simulator
+        id: sim
+        run: |
+          udid=$(xcrun simctl create 'Tests ${{ matrix.device }}' "${{ matrix.device == 'iPhone' && 'iPhone 17 Pro' || 'iPad Pro 13-inch (M5)' }}")   # the newest runtime
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      - name: Test
+        working-directory: Tilebreak
+        run: |
+          xcodegen generate
+          sim='${{ steps.sim.outputs.udid }}'
+          run() { xcodebuild "$@" -project Tilebreak.xcodeproj -scheme Tilebreak -destination "platform=iOS Simulator,id=$sim" \
+            -only-testing:TilebreakUITests/SuiteScreenTests/testPaywallShowsEveryPurchaseAndPlan -derivedDataPath "$RUNNER_TEMP/dd" -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=; }
+          run build-for-testing
+          # A fresh simulator's very first launch can take minutes: get it over with before anything is timed.
+          xcrun simctl install "$sim" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Tilebreak.app"
+          xcrun simctl launch "$sim" com.blainemiller.Tilebreak; sleep 30; xcrun simctl terminate "$sim" com.blainemiller.Tilebreak
+          run test-without-building -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900 \
+            -collect-test-diagnostics never -resultBundlePath "$RUNNER_TEMP/result.xcresult" || F=1
+          xcrun simctl spawn "$sim" log show --last 15m --style compact --predicate 'subsystem == "probe" OR (process == "Tilebreak" AND subsystem == "com.apple.storekit" AND messageType >= 16)' | tail -80
+          [ -z "${F:-}" ]
+      - name: Coverage gate
+        if: matrix.suite == 'TilebreakTests' && matrix.device == 'iPhone'
+        working-directory: Tilebreak
+        env: { GATE_LOCAL: "1" }
+        run: SIM_ID=${{ steps.sim.outputs.udid }} ./scripts/coverage-check.sh
+      - name: Pack the result bundle
+        if: always() && matrix.suite == 'TilebreakUITests'
+        run: cd "$RUNNER_TEMP" && [ -d result.xcresult ] && zip -qr result.zip result.xcresult || true
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.suite == 'TilebreakUITests'
+        with:
+          name: ui-${{ matrix.device }}-result
+          path: ${{ runner.temp }}/result.zip
+          retention-days: 7
+          if-no-files-found: ignore
+

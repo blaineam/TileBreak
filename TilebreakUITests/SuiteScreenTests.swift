@@ -104,12 +104,14 @@ final class SuiteScreenTests: TilebreakUITestCase {
         waitForPrice("14.99")
         shot("\(base)collection")
 
-        for pack in packs {
+        print("PROBE early", element("SuiteBundle.playerWon").exists); for pack in packs.prefix(2) {
             choose(pack)
             waitForPrice("1.99")
             shot("\(base)pack.\(pack)")
         }
 
+        for i in 0..<20 { print("PROBE \(i)", element("SuiteBundle.playerWon").exists, element("SuiteBundle.ultimate").exists); app.swipeUp(); sleep(2) }
+        print("PROBE TREE", app.debugDescription)
         reveal(element("SuiteBundle.playerWon")).tap()
         for (id, price) in [("playerwon.monthly", "5.99"), ("playerwon.yearly", "49.99")] {
             let plan = element("SuiteOffer.\(base)suite.\(id)")

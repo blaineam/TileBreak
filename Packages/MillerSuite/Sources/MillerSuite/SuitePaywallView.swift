@@ -1,5 +1,7 @@
 #if canImport(SwiftUI) && canImport(StoreKit)
 import SwiftUI
+import OSLog
+let probeLog = Logger(subsystem: "probe", category: "plans")
 import StoreKit
 
 /// Type-erased view slot so apps can hand in artwork or a live preview of their paid features.
@@ -66,6 +68,7 @@ public final class SuitePaywallModel {
     /// Tiers shown, best first; the yearly plan of the first tier is selected by default.
     public func load() async {
         busy = true; defer { busy = false }
+        let t0 = Date(); defer { probeLog.notice("PROBE load end \(Date().timeIntervalSince(t0), privacy: .public) plans=\(self.plans.map(\.id), privacy: .public) message=\(self.message ?? "-", privacy: .public)") }
         var ids = StoreKitSuiteSource.productIDs(bundleID: bundleID, family: family)
         if let l = lifetimeProductID { ids.append(l) }
         ids.append(contentsOf: ownSubscriptionIDs)
@@ -73,6 +76,7 @@ public final class SuitePaywallModel {
             // StoreKit can leave a request unanswered; without a limit the screen would wait on it forever.
             let wanted = ids
             let products = try await SuiteDeadline.run(Self.patience) { try await Product.products(for: wanted) }
+            probeLog.notice("PROBE asked=\(wanted, privacy: .public) got=\(products.map(\.id), privacy: .public) after \(Date().timeIntervalSince(t0), privacy: .public)")
             var built: [Plan] = []
             for p in products {
                 if p.id == lifetimeProductID { built.append(Plan(id: p.id, tier: nil, kind: .lifetime, displayPrice: p.displayPrice, price: p.price, trialDays: nil, product: p)); continue }
@@ -82,6 +86,7 @@ public final class SuitePaywallModel {
                 if !own, let shape = Self.suiteShape(of: p.id), shape.kind == .lifetime {
                     built.append(Plan(id: p.id, tier: shape.tier, kind: .lifetime, displayPrice: p.displayPrice, price: p.price, trialDays: nil, product: p)); continue
                 }
+                defer { probeLog.notice("PROBE trial of \(p.id, privacy: .public) known after \(Date().timeIntervalSince(t0), privacy: .public)") }
                 let days = (try? await SuiteDeadline.run(Self.patience) { await Self.freeTrialDays(of: p) }) ?? nil
                 let yearly = own ? p.subscription?.subscriptionPeriod.unit == .year : SuiteProductID.parse(p.id)?.period == .yearly
                 built.append(Plan(id: p.id, tier: own ? nil : SuiteProductID.parse(p.id)?.tier, kind: yearly ? .yearly : .monthly, displayPrice: p.displayPrice, price: p.price, trialDays: days, product: p))
@@ -89,7 +94,7 @@ public final class SuitePaywallModel {
             plans = built.sorted { (($0.tier?.rawValue ?? "~"), $0.kind.rawValue) < (($1.tier?.rawValue ?? "~"), $1.kind.rawValue) }
             if selected == nil { selected = plans.first(where: { $0.kind == .yearly })?.id ?? plans.first?.id }
             message = plans.isEmpty ? "Purchases are not available right now." : nil
-        } catch { message = "Could not reach the App Store. Try again later." }
+        } catch { probeLog.notice("PROBE failed \(String(describing: error), privacy: .public) after \(Date().timeIntervalSince(t0), privacy: .public)"); message = "Could not reach the App Store. Try again later." }
     }
 
     /// How long one App Store question may take before the screen says it could not reach the store.
