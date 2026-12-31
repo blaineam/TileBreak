@@ -45,6 +45,8 @@ Match. Combo. Clear. Mahjong solitaire where every board is provably solvable â€
 Tilebreak is now free to play, with a one-time purchase for the full game. If you bought it before, everything is yours, including every layout pack. Six more layout packs with 36 new boards, each with its own table theme and music: Desert Oasis, Arctic Aurora, Carnival, Pirate Cove, Dinosaur Valley and Pixel Arcade. Layout Packs is now on the home screen, with optional Player Won and Ultimate plans and offer code redemption. Also fixes a crash that could happen when starting a tall pack board.
 
 ## review_notes
+This version changes the app from paid to free with in-app purchases. Everyone who bought it while it was paid keeps everything, including every layout pack.
+
 Tilebreak is a free, offline Mahjong solitaire game. No account or login is needed. Free: the Turtle, Garden and Blossom boards, 2 themes, 2 tile sets.
 
 Where each in-app purchase is sold (one screen):
