@@ -77,3 +77,15 @@ jobs:
           path: ${{ runner.temp }}/result.zip
           retention-days: 7
           if-no-files-found: ignore
+
+  # The vendored shared package, including which plan counts when someone holds two.
+  package:
+    name: MillerSuite
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Select the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer"
+      - run: swift test --package-path Packages/MillerSuite

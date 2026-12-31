@@ -17,6 +17,8 @@ All notable changes to Tilebreak are documented here.
 - **A Player Won or Ultimate plan is shared the standard way** (keychain groups
   and iCloud), so one bought in another game, on this device or another, opens
   Tilebreak too.
+- Fixed: with two plans, the one that ends later could hide the one that covers
+  this game.
 - **One picture-led paywall** replaces the pack store and the plans screen.
   Locked boards, themes and tile sets open it. Pack music preview and
   "Use this theme" left with the old store.
