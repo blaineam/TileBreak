@@ -139,6 +139,7 @@
 		F9311DD9E33D584FD3FDFC22 /* tilebreak-golden.json in Resources */ = {isa = PBXBuildFile; fileRef = DF2B8E972368A22A0814B483 /* tilebreak-golden.json */; };
 		FB73F3A84511F92995ADD986 /* HighScoresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECBE7140F092C02473F45B1 /* HighScoresView.swift */; };
 		FD8BB9A693CCDC723E49ABB8 /* TileFaceSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA8583B0FBD3D0D675A74BD /* TileFaceSet.swift */; };
+		AEF841CBAAE7D4BEEF293BE3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 98782A20FF7265BC653F0C58 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -316,6 +317,7 @@
 		F9278F020CE85F849ED1119C /* GameSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSettingsTests.swift; sourceTree = "<group>"; };
 		FBEF82211E96CF55F65B38E2 /* AudioSessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionSetup.swift; sourceTree = "<group>"; };
 		FEAA781E504EB74539CEF82F /* GameCenterID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterID.swift; sourceTree = "<group>"; };
+		98782A20FF7265BC653F0C58 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -371,6 +373,7 @@
 				9F573FC12987C8B9A7148344 /* Localizable.xcstrings */,
 				1A088629471E8AFBDAA59957 /* Tilebreak.entitlements */,
 				529CE0E68EE4D363C1928C17 /* Packs */,
+				98782A20FF7265BC653F0C58 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -834,6 +837,7 @@
 				AF065F855610E411B5F62455 /* neon.json in Resources */,
 				ECBD954013C59241B8346A9E /* ocean.json in Resources */,
 				1434E93B4B5E7DA4130EC1C1 /* zen.json in Resources */,
+				AEF841CBAAE7D4BEEF293BE3 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
