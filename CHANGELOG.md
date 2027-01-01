@@ -2,6 +2,13 @@
 
 All notable changes to Tilebreak are documented here.
 
+## 1.7.1 (48)
+
+### Security
+
+- Refunded Suite plans and Ultimate Lifetime purchases stop unlocking, and purchases are checked more strictly (Apple's own signing marks are required).
+- The app ships Apple's privacy manifest.
+
 ## [1.7.1] - Unreleased
 
 ### Changed

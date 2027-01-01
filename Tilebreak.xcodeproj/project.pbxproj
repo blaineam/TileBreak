@@ -156,6 +156,8 @@
 		F9311DD9E33D584FD3FDFC22 /* tilebreak-golden.json in Resources */ = {isa = PBXBuildFile; fileRef = DF2B8E972368A22A0814B483 /* tilebreak-golden.json */; };
 		FB73F3A84511F92995ADD986 /* HighScoresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECBE7140F092C02473F45B1 /* HighScoresView.swift */; };
 		FD8BB9A693CCDC723E49ABB8 /* TileFaceSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA8583B0FBD3D0D675A74BD /* TileFaceSet.swift */; };
+		BBA16C4036B208BEF57AE139 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BDF2F22F2695387ACB07B96D /* PrivacyInfo.xcprivacy */; };
+		81CF0619EFC35D140BC140A6 /* PrivacyManifestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86074B1D06B227BEC8833708 /* PrivacyManifestTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -350,6 +352,8 @@
 		F947D3C4E60C45CDCD62E3A9 /* Tilebreak.storekit */ = {isa = PBXFileReference; path = Tilebreak.storekit; sourceTree = "<group>"; };
 		FBEF82211E96CF55F65B38E2 /* AudioSessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionSetup.swift; sourceTree = "<group>"; };
 		FEAA781E504EB74539CEF82F /* GameCenterID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCenterID.swift; sourceTree = "<group>"; };
+		BDF2F22F2695387ACB07B96D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		86074B1D06B227BEC8833708 /* PrivacyManifestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyManifestTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -419,6 +423,7 @@
 				56C75BB523DA178C29712EE1 /* Tilebreak paywall.xcassets */,
 				1A088629471E8AFBDAA59957 /* Tilebreak.entitlements */,
 				529CE0E68EE4D363C1928C17 /* Packs */,
+				BDF2F22F2695387ACB07B96D /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -664,6 +669,7 @@
 				8E8DC5764C3D814F5E919CE3 /* UITestModeFixtureTests.swift */,
 				AC62A42AB8380EA75FC64205 /* UndoRedrawTests.swift */,
 				1A04D242D714FF05596509CE /* Fixtures */,
+				86074B1D06B227BEC8833708 /* PrivacyManifestTests.swift */,
 			);
 			path = TilebreakTests;
 			sourceTree = "<group>";
@@ -909,6 +915,7 @@
 				849D84B0AF641AA5A2D2865A /* pirate.json in Resources */,
 				6E55C55E2CD422A746C46784 /* pixel.json in Resources */,
 				1434E93B4B5E7DA4130EC1C1 /* zen.json in Resources */,
+				BBA16C4036B208BEF57AE139 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1071,6 +1078,7 @@
 				2BC5553616A433F8D50AF803 /* TileFaceAndThemeTests.swift in Sources */,
 				7DF0357032D1353695284B23 /* UITestModeFixtureTests.swift in Sources */,
 				A9AC055B86C5A3227E96CDC5 /* UndoRedrawTests.swift in Sources */,
+				81CF0619EFC35D140BC140A6 /* PrivacyManifestTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
