@@ -1,0 +1,29 @@
+{
+  "app": "Tilebreak",
+  "xcodegen": true,
+  "siblings": [
+    { "repo": "blaineam/Tether", "ref": "aed5599feb1ecf245f0068e6895514286bcea0d4", "path": "Tether" }
+  ],
+  "simulators": [
+    { "os": "iOS", "type": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro", "name": "Tilebreak UI iPhone 17 Pro" },
+    { "os": "iOS", "type": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB", "name": "Tilebreak UI iPad Pro 13-inch (M5)" }
+  ],
+  "builds": {"ios": {"suite": "ios"}},
+  "lint": "no check that only reads files yet",
+  "unit": [
+    { "name": "iphone", "suites": ["ios"], "build": "ios" },
+    { "name": "ipad", "suites": ["ipad"], "build": "ios" }
+  ],
+  "qa": [{"name": "coverage", "suites": ["coverage"]}],
+  "e2e": [
+    { "name": "iphone", "suites": ["ui"], "build": "ios" },
+    { "name": "ipad", "suites": ["ui-ipad"], "build": "ios" }
+  ],
+  "cross-device": "Tilebreak never talks to another device",
+  "changes": [
+    { "paths": ["*.md", "LICENSE", "docs/**", "appstore-creative/**", ".local-ci.conf", ".local-screenshots.conf", "knox.config.mjs", ".github/workflows/semgrep.yml", "AppStore/**", "screenshots/**", "Tools/**", "scripts/update-screenshots.sh"], "jobs": [] },
+    { "paths": ["TilebreakUITests/**"], "jobs": ["e2e/*"] },
+    { "paths": ["TilebreakTests/**"], "jobs": ["unit/*", "qa/coverage"] },
+    { "paths": ["scripts/coverage-check.sh"], "jobs": ["qa/coverage"] }
+  ]
+}
